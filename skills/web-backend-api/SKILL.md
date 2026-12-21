@@ -51,4 +51,4 @@ Ship server behavior that is predictable under invalid input, retries, concurren
 - Unbounded list endpoints or missing timeouts.
 - Trusting a role in a token without checking object ownership.
 
-See [API review checklist](references/api-checklist.md) before handoff, [payments and commerce](references/payments-checklist.md) when the API takes money or integrates a payment provider, and [email and messaging](references/email-messaging.md) when it sends transactional mail or notifications.
+See [API review checklist](references/api-checklist.md) before handoff, [payments and commerce](references/payments-checklist.md) when the API takes money or integrates a payment provider, [email and messaging](references/email-messaging.md) when it sends transactional mail or notifications, and [real-time and queues](references/realtime-queues.md) for live updates or background jobs.

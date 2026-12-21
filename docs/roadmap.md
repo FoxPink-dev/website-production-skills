@@ -38,15 +38,12 @@ Purpose: track what the suite covers well, what is partial, and what is missing,
 
 ## Known gaps
 
-Completed in v1.10.0: CMS implementation (`cms-implementation.md`), site search (`site-search.md`), and content migration (`content-migration.md`).
+Completed in v1.10.0: CMS implementation, site search, content migration.
+Completed in v1.11.0: usability testing, feature flags, real-time and queues.
 
 ### P1 - next candidates (reference-level)
 
-| Gap | Why it matters | Proposed home |
-|-----|----------------|---------------|
-| Usability testing | Validating flows with real users before build or launch | `web-information-architecture` + `web-qa-strategy` |
-| Feature flag platform patterns | Flags are referenced across release and devops but not designed in depth | `web-devops-deployment` |
-| Real-time and queues | WebSockets, SSE, outbox, and job reliability appear in booking and checkout flows | `web-backend-api` |
+None open. New P1 items must come from L3 evidence or repeated client work, per the rules below.
 
 ### P2 - later, only with evidence
 

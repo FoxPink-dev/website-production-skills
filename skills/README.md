@@ -1,9 +1,9 @@
-# Website Production Skills Suite (v1.10.0)
+# Website Production Skills Suite (v1.11.0)
 
 An original set of **27 Agent Skills** covering the full website delivery lifecycle: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance.
 
 - **Language**: repository content (skills, references, scripts, documentation) is written in English; the suite does not set or restrict the language an agent uses when replying to users.
-- **Size**: 27 `SKILL.md` files, 45 support files (41 references + 4 helper scripts), ~27.3k total tokens of skill content; **median ~1004 tokens/skill** (max ~1,196), **description median ~48 tokens** (max ~59), ~1,299 description tokens per step if all 26 skills are installed.
+- **Size**: 27 `SKILL.md` files, 48 support files (44 references + 4 helper scripts), ~27.4k total tokens of skill content; **median ~1006 tokens/skill** (max ~1,196), **description median ~48 tokens** (max ~59), ~1,299 description tokens per step if all 26 skills are installed.
 - **Trigger boundaries**: every `description` starts with `Use when ...` and includes a concise `Skip when ...` or `Skip for ...` boundary so near-miss tasks route elsewhere.
 - **Completion contract**: every skill has an `## Output, Handoff, and Stop` section stating what it produces, where it hands off, and when to stop.
 - **Agent-ready operating model**: optional `task-packet.md`, `agent-operating-rules.md`, `repo-memory.md`, and `change-review.md` references under `web-orchestrator` cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, human approval gates, durable memory, change review, and escalation; linked from `web-orchestrator` and `web-context-efficiency` with no always-on description cost.
@@ -67,7 +67,7 @@ Legend: **Ref** = reference file under `references/`, **Script** = executable sc
 
 | Skill ID | When to use | Tokens | Support |
 |----------|-------------|------:|---------|
-| `web-information-architecture` | Sitemap, URLs, navigation, user flows, page states, wireframe specs | ~966 | Ref: ux-spec, site-search |
+| `web-information-architecture` | Sitemap, URLs, navigation, user flows, page states, wireframe specs | ~988 | Ref: ux-spec, site-search, usability-testing |
 | `web-visual-design-system` | Art direction, design tokens, component states, responsive rules, anti-AI-slop review | ~968 | Ref: design-review |
 | `web-content-ux-writing` | CMS content model, microcopy, error/empty states, SEO/accessibility content, localization | ~926 | Ref: content-model, i18n-localization, cms-implementation |
 
@@ -85,7 +85,7 @@ Legend: **Ref** = reference file under `references/`, **Script** = executable sc
 | Skill ID | When to use | Tokens | Support |
 |----------|-------------|------:|---------|
 | `web-database-design` | Data models, schemas, constraints, indexes, migrations, backups, retention | ~1007 | Ref: schema-review |
-| `web-backend-api` | API contracts, validation, authz, idempotency, concurrency, jobs, caching, reliability | ~1071 | Ref: api-checklist, payments-checklist, email-messaging |
+| `web-backend-api` | API contracts, validation, authz, idempotency, concurrency, jobs, caching, reliability | ~1094 | Ref: api-checklist, payments-checklist, email-messaging, realtime-queues |
 | `web-auth-access` | Login, sessions, OAuth/OIDC, MFA, RBAC, multi-tenancy, audit logs | ~965 | Ref: authorization-matrix |
 | `web-application-security` | Threat modeling, OWASP, secrets, headers, uploads, SSRF, findings and retesting | ~1128 | Ref: threat-checklist |
 | `web-privacy-compliance` | Data inventory, consent/cookies, retention, DSAR, processors, privacy notices | ~1142 | Ref: data-inventory; Script: scan-trackers.mjs |
@@ -103,7 +103,7 @@ Legend: **Ref** = reference file under `references/`, **Script** = executable sc
 
 | Skill ID | When to use | Tokens | Support |
 |----------|-------------|------:|---------|
-| `web-devops-deployment` | Environments, CI/CD, secrets, CDN/TLS, backup/restore, deployments | ~1004 | Ref: deployment-checklist |
+| `web-devops-deployment` | Environments, CI/CD, secrets, CDN/TLS, backup/restore, deployments | ~1027 | Ref: deployment-checklist, feature-flags |
 | `web-observability-incident` | Logs/metrics/traces, SLOs/alerts, runbooks, incident response, postmortems | ~986 | Ref: incident-runbook |
 | `web-analytics` | KPI trees, event taxonomy, consent-aware tags, UTM rules, dashboards | ~1008 | Ref: event-taxonomy, experimentation |
 | `web-maintenance-handover` | Transfer assets/accounts, documentation, SLAs, maintenance calendar, client training | ~962 | Ref: handover-checklist |

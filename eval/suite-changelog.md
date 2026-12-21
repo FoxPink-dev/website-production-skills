@@ -1,5 +1,24 @@
 # Changelog - Website Production Skills Suite
 
+## v1.11.0 - 2026-12-21
+
+### Added
+- `web-information-architecture/references/usability-testing.md`: research questions, recruiting, moderated task scripts, analysis with severity, reporting, and consent/privacy.
+- `web-devops-deployment/references/feature-flags.md`: flag types, server-side evaluation and safe defaults, lifecycle, progressive delivery, experiment and canary use, console security, verification.
+- `web-backend-api/references/realtime-queues.md`: transport choice (SSE, WebSocket, polling, webhooks), connection auth and tenant scoping, outbox and idempotent jobs, dead letters, consistency, observability, testing.
+
+### Changed
+- The three skills link the new references; `docs/roadmap.md` now has no open P1 gaps (P2 remains evidence-gated).
+- Updated `README.md`, `skills/README.md`, `docs/suite-blueprint.md`, `docs/agent-compatibility.md`, and `eval/suite-eval-plan.md` for 48 support files and refreshed metrics (median ~1,006 tokens/SKILL.md, max ~1,196).
+- Version bumped to `1.11.0` in `package.json` and suite documentation.
+
+### Verified
+- Static audit: PASS 27/27; 0 errors, 0 warnings; 48 support files (44 references + 4 scripts); 54 trigger cases; description total ~1,299 tokens.
+- Installer CLI tests: 13/13 passed. Tool tests: 9/9 passed. Eval checker tests: 13/13 passed.
+
+### Not Yet Run
+- L3/L4 real-model runs for the new references.
+
 ## v1.10.0 - 2026-12-21
 
 ### Added

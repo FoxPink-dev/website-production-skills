@@ -1,12 +1,12 @@
 # Blueprint: Website Production Skills Suite
 
-Version: **v1.10.0** - released 2026-12-21. This document describes the end-to-end website workflow, the corresponding skills, the design principles behind the suite, the coverage added by the suite, multi-agent portability, the agent-ready operating model (task packets, operating rules, repository memory, and change review), copyright rules, and the testing/upgrade process.
+Version: **v1.11.0** - released 2026-12-21. This document describes the end-to-end website workflow, the corresponding skills, the design principles behind the suite, the coverage added by the suite, multi-agent portability, the agent-ready operating model (task packets, operating rules, repository memory, and change review), copyright rules, and the testing/upgrade process.
 
 ## 1. Goals and design principles
 
 1. **Full lifecycle**: from brief, architecture, design, code, and testing through launch, operations, and handover - not just FE/BE.
 2. **Original work**: all 27 skills in `skills/` are written from scratch in English for this repository. No third-party skill text, code, checklists, or assets are bundled.
-3. **Progressive disclosure**: each `SKILL.md` is concise (~800-1,196 tokens, median ~1,004); detailed checklists/templates and agent operating guidance live in `references/` and load only when needed. All 27 bodies total ~27.3k tokens if every skill is loaded, but an agent normally loads only 1-3 skills per phase.
+3. **Progressive disclosure**: each `SKILL.md` is concise (~800-1,196 tokens, median ~1,006); detailed checklists/templates and agent operating guidance live in `references/` and load only when needed. All 27 bodies total ~27.4k tokens if every skill is loaded, but an agent normally loads only 1-3 skills per phase.
 4. **Token hygiene**: short `description` fields (~32-59 tokens, median ~48), totaling ~1,299 tokens if all 27 skills are installed; installing by phase is recommended. Every skill has a clear `Use when ...` trigger and a concise `Skip` boundary.
 5. **Evidence over slogans**: each skill has a numbered Workflow, Rules/Guardrails, Example, Output/Handoff/Stop contract, Verification checklist, and Anti-patterns; a gate passes only with an artifact + owner + evidence.
 6. **Safe defaults**: never run destructive actions on production unasked, never copy secrets/PII, never promise legal compliance in place of counsel, and stop when approval/rollback is missing.

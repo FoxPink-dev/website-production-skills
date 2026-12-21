@@ -56,4 +56,4 @@ A pipeline runs install, lint, test, build once, uploads the artifact, scans dep
 - Backups that have never been restored.
 - Manual console changes with no record or drift detection.
 
-Use [deployment checklist](references/deployment-checklist.md) when setting up or reviewing a pipeline.
+Use [deployment checklist](references/deployment-checklist.md) when setting up or reviewing a pipeline, and [feature flags](references/feature-flags.md) for progressive delivery and kill switches.
