@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-21T12:08:19.237Z",
+  "status": "PASS",
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "help prints usage and exits 0",
+      "status": "PASS"
+    },
+    {
+      "name": "missing arguments exit 2",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown option exits 2",
+      "status": "PASS"
+    },
+    {
+      "name": "template rows are rejected as incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "complete trigger, scenario, and operating sheets pass",
+      "status": "PASS"
+    },
+    {
+      "name": "missing second run fails trigger coverage",
+      "status": "PASS"
+    },
+    {
+      "name": "repeated negative near-miss leak fails",
+      "status": "PASS"
+    },
+    {
+      "name": "inconsistent pass row is rejected as invalid",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate rows are rejected as invalid",
+      "status": "PASS"
+    },
+    {
+      "name": "worse-than-baseline scenario fails",
+      "status": "PASS"
+    },
+    {
+      "name": "suite fail_if hit fails",
+      "status": "PASS"
+    },
+    {
+      "name": "missing critical operating case fails",
+      "status": "PASS"
+    },
+    {
+      "name": "agent filter excludes other agents",
+      "status": "PASS"
+    }
+  ]
+}

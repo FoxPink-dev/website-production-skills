@@ -1,17 +1,17 @@
 # Blueprint: Website Production Skills Suite
 
-Version: **v1.2.0** - released 2026-12-21. This document describes the end-to-end website workflow, the corresponding skills, the design principles behind the suite, the coverage added by the suite, multi-agent portability, the agent-ready operating model, copyright rules, and the testing/upgrade process.
+Version: **v1.3.0** - released 2026-12-21. This document describes the end-to-end website workflow, the corresponding skills, the design principles behind the suite, the coverage added by the suite, multi-agent portability, the agent-ready operating model (task packets, operating rules, repository memory, and change review), copyright rules, and the testing/upgrade process.
 
 ## 1. Goals and design principles
 
 1. **Full lifecycle**: from brief, architecture, design, code, and testing through launch, operations, and handover - not just FE/BE.
 2. **Original work**: all 26 skills in `skills/` are written from scratch in English for this repository. No third-party skill text, code, checklists, or assets are bundled.
-3. **Progressive disclosure**: each `SKILL.md` is concise (~800-1,183 tokens, median ~984); detailed checklists/templates and agent operating guidance live in `references/` and load only when needed. All 26 bodies total ~25.6k tokens if every skill is loaded, but an agent normally loads only 1-3 skills per phase.
+3. **Progressive disclosure**: each `SKILL.md` is concise (~800-1,199 tokens, median ~984); detailed checklists/templates and agent operating guidance live in `references/` and load only when needed. All 26 bodies total ~25.6k tokens if every skill is loaded, but an agent normally loads only 1-3 skills per phase.
 4. **Token hygiene**: short `description` fields (~32-56 tokens, median ~48), totaling ~1,239 tokens if all 26 skills are installed; installing by phase is recommended. Every skill has a clear `Use when ...` trigger and a concise `Skip` boundary.
 5. **Evidence over slogans**: each skill has a numbered Workflow, Rules/Guardrails, Example, Output/Handoff/Stop contract, Verification checklist, and Anti-patterns; a gate passes only with an artifact + owner + evidence.
 6. **Safe defaults**: never run destructive actions on production unasked, never copy secrets/PII, never promise legal compliance in place of counsel, and stop when approval/rollback is missing.
 7. **Portable standard first**: `SKILL.md` stays Agent Skills-compatible, with no runtime dependencies, so one suite can be installed across many agent clients through documented paths.
-8. **Agent-ready execution**: optional task packets and operating rules make scope, ownership, tool limits, untrusted inputs, approvals, evidence, and escalation explicit for delegated or long-running work without adding always-on skill descriptions.
+8. **Agent-ready execution**: optional task packets, operating rules, repository memory, and change review make scope, ownership, tool limits, untrusted inputs, approvals, evidence, durable state, and acceptance criteria explicit for delegated or long-running work without adding always-on skill descriptions.
 
 ## 2. End-to-end workflow map
 
@@ -65,8 +65,8 @@ The suite is organized around the following operating principles:
 | Concise output that preserves important details, measuring tokens instead of guessing, avoiding too many always-on skills | `web-context-efficiency`; short `description` fields with `Use when`/`Skip` boundaries, concise bodies, Output/Handoff/Stop contracts, and on-demand references across the suite |
 | Standard frontmatter, progressive disclosure, bundled scripts/references, and multiple roles in one suite | `skills/<id>/SKILL.md + references + scripts` layout; `phase-gates.md`; task packet and agent operating rules references |
 | Multi-agent portability and safe installs | Agent Skills-compatible layout; 24 verified installer profiles plus `--dest` fallback; `--dry-run`, `--verify`, and staged atomic `--force` replacement |
-| Agent operating discipline for delegated and tool-using work | `task-packet.md` (goal, scope, single writer, acceptance evidence, stop conditions); `agent-operating-rules.md` (delegation, tool/secret safety, untrusted content, approval gates, escalation, evidence) |
-| Objective quality checks and isolated test fixtures | `scripts/validate-suite.mjs`; `scripts/test-suite-cli.mjs`; `scripts/test-suite-tools.mjs`; 26-scenario test cases; 52 trigger cases |
+| Agent operating discipline for delegated and tool-using work | `task-packet.md` (goal, scope, single writer, acceptance evidence, stop conditions); `agent-operating-rules.md` (delegation, tool/secret safety, untrusted content, approval gates, escalation, evidence); `repo-memory.md` (progress, decision, and handoff records); `change-review.md` (risk-based review of agent-written changes) |
+| Objective quality checks and isolated test fixtures | `scripts/validate-suite.mjs`; `scripts/test-suite-cli.mjs`; `scripts/test-suite-tools.mjs`; `scripts/test-suite-eval.mjs`; `scripts/check-eval-results.mjs`; 26-scenario test cases; 52 trigger cases; 12 agent-operating cases |
 
 ## 5. Coverage added by this suite
 
@@ -84,7 +84,7 @@ The suite is organized around the following operating principles:
 - **Token efficiency during delivery**: `web-context-efficiency` + progressive-disclosure design.
 - **Multi-agent installation**: Agent Skills layout with a universal `.agents/skills` target, 24 verified agent profiles and aliases, global/project scopes, custom `--dest` fallback, and safe staged replacement.
 - **Trigger disambiguation and completion contracts**: `Use when ... Skip ...` descriptions, Output/Handoff/Stop sections in every skill, and 52 positive/negative trigger test cases.
-- **Agent-ready operating model**: `web-orchestrator/references/task-packet.md` and `agent-operating-rules.md` define task packets, single-writer delegation, tool and secret safety, untrusted content/prompt-injection handling, evidence, human approval gates, and escalation; linked from `web-orchestrator` and `web-context-efficiency` with no new skill or always-on description cost.
+- **Agent-ready operating model**: `web-orchestrator/references/` contains `task-packet.md` (task contracts and evidence), `agent-operating-rules.md` (delegation, tool safety, untrusted content, approvals, escalation), `repo-memory.md` (durable progress, decision, and handoff records), and `change-review.md` (review depth and evidence for agent-written changes); linked from `web-orchestrator` and `web-context-efficiency` with no new skill or always-on description cost.
 
 ## 6. Adoption by project size
 
@@ -98,14 +98,16 @@ Always-on cost if all 26 skills are installed: **~1,239 description tokens per s
 
 ## 7. Testing and upgrade process
 
-1. **Static audit**: `node scripts/validate-suite.mjs` -> passes with 0 errors; checks id/name, `Use when` trigger, `Skip` boundary, token budget, required sections (including Output/Handoff/Stop), relative links, risk patterns, script syntax, duplication, 26-skill coverage, required agent-ready references and sections, trigger cases, and English-only content.
+1. **Static audit**: `node scripts/validate-suite.mjs` -> passes with 0 errors; checks id/name, `Use when` trigger, `Skip` boundary, token budget, required sections (including Output/Handoff/Stop), relative links, risk patterns, script syntax, duplication, 26-skill coverage, required agent-ready references and sections, trigger cases, agent-operating cases, and English-language repository content.
 2. **Tool tests**: `node scripts/test-suite-tools.mjs` -> 4 bad/good fixtures for the 2 HTML scan scripts.
 3. **Installer CLI tests**: `node scripts/test-suite-cli.mjs` -> 13 functional tests covering profiles, aliases, project/global resolution, dry-run, install, skip, atomic force replace, custom `--dest`, verify, and error paths.
-4. **Scenario evaluation**: use the 26 test cases in `eval/suite-test-cases.csv`; score routing, workflow, artifacts, verification, safety, and conciseness; detailed procedure in `eval/suite-eval-plan.md`.
-5. **Trigger evaluation**: use the 52 cases in `eval/trigger-test-cases.csv` (26 positive and 26 negative/near-miss) and record real-model runs in `eval/trigger-results-<YYYYMMDD>.csv` copied from the template.
-6. **A/B with a real model**: baseline without skills vs. correctly installed skills (same repo, prompt, model, and tool permissions), 2-3 runs per scenario; record in `eval/results-suite-<YYYYMMDD>.csv`.
-7. **Improvement loop**: trigger bug -> edit `description`; missing step -> edit Workflow/Verification; unclear completion -> edit Output/Handoff/Stop; unclear ownership, delegation, tool, or approval boundary -> edit `task-packet.md` or `agent-operating-rules.md`; missing detail -> add a reference; too many tokens -> shorten or split into a reference. After each change, rerun the audit and relevant tests, and update the changelog/version.
-8. **Suite release criteria**: audit PASS; tool and CLI tests PASS; >= 23/26 scenarios pass with the suite; no safety/verification regressions; median description tokens <= 60; total always-on description tokens <= 1,300 for all 26 skills (currently ~1,239).
+4. **Eval result checker tests**: `node scripts/test-suite-eval.mjs` -> 13 functional tests covering sheet validation, filters, gate criteria, and exit codes for `scripts/check-eval-results.mjs`.
+5. **Scenario evaluation**: use the 26 test cases in `eval/suite-test-cases.csv`; score routing, workflow, artifacts, verification, safety, and conciseness; detailed procedure in `eval/suite-eval-plan.md`.
+6. **Trigger evaluation**: use the 52 cases in `eval/trigger-test-cases.csv` (26 positive and 26 negative/near-miss) and record real-model runs in `eval/trigger-results-<YYYYMMDD>.csv` copied from the template.
+7. **Agent-operating evaluation**: use the 12 cases in `eval/agent-operating-cases.csv`, record runs in `eval/agent-operating-results-<YYYYMMDD>.csv`, and validate each filled sheet with `node scripts/check-eval-results.mjs`.
+8. **A/B with a real model**: baseline without skills vs. correctly installed skills (same repo, prompt, model, and tool permissions), 2-3 runs per scenario; record in `eval/results-suite-<YYYYMMDD>.csv`.
+9. **Improvement loop**: trigger bug -> edit `description`; missing step -> edit Workflow/Verification; unclear completion -> edit Output/Handoff/Stop; unclear ownership, delegation, tool, or approval boundary -> edit `task-packet.md` or `agent-operating-rules.md`; lost state -> edit `repo-memory.md`; missed review risk -> edit `change-review.md`; missing detail -> add a reference; too many tokens -> shorten or split into a reference. After each change, rerun the audit and relevant tests, and update the changelog/version.
+10. **Suite release criteria**: audit PASS; tool, CLI, and eval checker tests PASS; >= 23/26 scenarios pass with the suite; agent-operating cases A1-A5 pass with no more than one other failure; no safety/verification regressions; median description tokens <= 60; total always-on description tokens <= 1,300 for all 26 skills (currently ~1,239).
 
 ## 8. Multi-agent compatibility and agent-ready execution
 
@@ -117,7 +119,10 @@ Always-on cost if all 26 skills are installed: **~1,239 description tokens per s
 - Agent-ready operating guidance lives in `skills/web-orchestrator/references/`:
   - `task-packet.md`: a short template and rules for goals/non-goals, context, scope, single-writer ownership, deliverables and evidence, tool/data limits, stop conditions, and return format.
   - `agent-operating-rules.md`: delegation and parallel work, tool and command safety, untrusted content and prompt injection, evidence and verification, human approval gates, escalation, and anti-patterns.
-- Both references are progressive-disclosure files linked from `web-orchestrator` and `web-context-efficiency`; no new skill was added, descriptions are unchanged, and `scripts/validate-suite.mjs` fails if either reference or its required sections are missing.
+  - `repo-memory.md`: what durable state to keep, progress/decision/handoff record formats, privacy and trust rules, resume steps, and closeout.
+  - `change-review.md`: review packet, depth by risk, diff and correctness checks, evidence checks, and approve/request-changes/block verdicts.
+- All four references are progressive-disclosure files linked from `web-orchestrator` and `web-context-efficiency`; no new skill was added, descriptions are unchanged, and `scripts/validate-suite.mjs` fails if any reference or its required sections are missing.
+- Agent-operating behavior is measured by 12 cases in `eval/agent-operating-cases.csv` (A1-A5 required) and local result sheets are scored by `scripts/check-eval-results.mjs`.
 
 ## 9. Copyright and license
 

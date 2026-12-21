@@ -11,3 +11,4 @@ Thumbs.db
 eval/results-[0-9]*.csv
 eval/results-suite-*.csv
 eval/trigger-results-[0-9]*.csv
+eval/agent-operating-results-[0-9]*.csv

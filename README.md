@@ -1,16 +1,16 @@
 # Website Production Skills
 
-An original, English-only suite of **26 Agent Skills** for delivering websites end to end: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance.
+An original suite of **26 Agent Skills** for delivering websites end to end: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance. Repository content is written in English.
 
-- **Version**: v1.2.0 (2026-12-21)
+- **Version**: v1.3.0 (2026-12-21)
 - **License**: MIT (see [`LICENSE`](LICENSE))
-- **Coverage**: 26 skills in 7 groups, 28 reference checklists/templates, and 2 zero-dependency HTML scanners (30 support files)
+- **Coverage**: 26 skills in 7 groups, 30 reference checklists/templates, and 2 zero-dependency HTML scanners (32 support files)
 - **Multi-agent support**: 24 built-in installer profiles, aliases, project/global scopes, `--dest` fallback for any other client, plus `--dry-run`, `--verify`, and verified atomic replacement
-- **Token profile**: median ~984 tokens per `SKILL.md` (max ~1,183), ~48-token median and ~56-token maximum description, ~1,239 always-on description tokens per step if all 26 skills are installed (est.)
+- **Token profile**: median ~984 tokens per `SKILL.md` (max ~1,199), ~48-token median and ~56-token maximum description, ~1,239 always-on description tokens per step if all 26 skills are installed (est.)
 - **Trigger hygiene**: every description starts with `Use when ...` and includes a concise `Skip` boundary; every skill ends its workflow with documented `Output`, `Handoff`, and `Stop` conditions
-- **Agent-ready operating model**: optional task packet and agent operating rules cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, evidence, and human approval gates
-- **Language**: all skills, references, scripts, and documentation are English only
-- **Static checks**: PASS 26/26, 0 errors, 0 warnings; CLI tests PASS 13/13; tool tests PASS 4/4; English-only language check PASS
+- **Agent-ready operating model**: optional task packet, agent operating rules, repository memory, and agent-change review cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, evidence, human approval gates, and long-running work
+- **Language**: repository content (skills, references, scripts, documentation) is written in English; the suite does not set or restrict the language an agent uses when replying to users
+- **Static checks**: PASS 26/26, 0 errors, 0 warnings; CLI tests PASS 13/13; tool tests PASS 4/4; eval checker tests PASS 13/13; English-language repository check PASS
 
 > Static checks validate structure, token budget, links, scripts, and safety patterns. They do not replace real-model evaluation. The 26-scenario A/B plan and 52 trigger cases are in [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md); real-model runs have not been executed yet.
 
@@ -32,7 +32,9 @@ The domain workflows stay separate from agent operating discipline:
 
 - [`skills/web-orchestrator/references/task-packet.md`](skills/web-orchestrator/references/task-packet.md) defines a compact task packet for delegated or multi-step work: goal and non-goals, source-of-truth context, writable scope and single-writer ownership, deliverables with acceptance checks and evidence, tool/secret limits, stop conditions, and a return format.
 - [`skills/web-orchestrator/references/agent-operating-rules.md`](skills/web-orchestrator/references/agent-operating-rules.md) covers delegation and parallel work, tool and command safety, untrusted content and prompt injection, evidence and verification, human approval gates, escalation, and anti-patterns.
-- Both references are linked from `web-orchestrator` and `web-context-efficiency`, load only when needed, add no always-on description tokens, and are checked for required sections by `scripts/validate-suite.mjs`. Planned real-model checks A1-A5 (task packet, untrusted content, approval gate, failing verification, parallel work) are defined in [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md).
+- [`skills/web-orchestrator/references/repo-memory.md`](skills/web-orchestrator/references/repo-memory.md) defines durable progress, decision, and handoff records for long-running work, including what to store, privacy and trust rules, resume steps, and closeout.
+- [`skills/web-orchestrator/references/change-review.md`](skills/web-orchestrator/references/change-review.md) sets review depth by risk and checks scope, contracts, security, data safety, tests, UI evidence, and verdicts before accepting agent-written changes.
+- All four references are linked from `web-orchestrator` and `web-context-efficiency`, load only when needed, add no always-on description tokens, and are checked for required sections by `scripts/validate-suite.mjs`. The agent-operating cases and the local result checker are described in [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md).
 
 ## Installation
 
@@ -87,6 +89,7 @@ npm test
 # Or run each layer directly
 node scripts/test-suite-cli.mjs
 node scripts/test-suite-tools.mjs
+node scripts/test-suite-eval.mjs
 node scripts/validate-suite.mjs
 ```
 
@@ -95,6 +98,7 @@ Outputs:
 - `eval/suite-audit.json`: per-skill metrics and audit status
 - `eval/suite-cli-test.json`: installer CLI test results
 - `eval/suite-tools-test.json`: scanner fixture test results
+- `eval/suite-eval-test.json`: eval checker test results
 
 CI runs `npm test` on Node 20 and 22 across Ubuntu, Windows, and macOS in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
@@ -103,10 +107,16 @@ CI runs `npm test` on Node 20 and 22 across Ubuntu, Windows, and macOS in [`.git
 - 26-scenario routing and A/B evaluation procedure: [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md)
 - Scenario definitions: [`eval/suite-test-cases.csv`](eval/suite-test-cases.csv)
 - 52 trigger cases (26 positive + 26 negative/near-miss): [`eval/trigger-test-cases.csv`](eval/trigger-test-cases.csv)
-- Result sheet templates: [`eval/results-template.csv`](eval/results-template.csv), [`eval/trigger-results-template.csv`](eval/trigger-results-template.csv)
+- 12 agent-operating cases (delegation, untrusted content, approval, verification, memory, review, and safety): [`eval/agent-operating-cases.csv`](eval/agent-operating-cases.csv)
+- Result sheet templates: [`eval/results-template.csv`](eval/results-template.csv), [`eval/trigger-results-template.csv`](eval/trigger-results-template.csv), [`eval/agent-operating-results-template.csv`](eval/agent-operating-results-template.csv)
 - Version history: [`eval/suite-changelog.md`](eval/suite-changelog.md)
 
-Copy a result template to a local `eval/results-suite-<YYYYMMDD>.csv` or `eval/trigger-results-<YYYYMMDD>.csv` file for each evaluation round. Local result files are gitignored.
+Copy a result template to a local `eval/results-suite-<YYYYMMDD>.csv`, `eval/trigger-results-<YYYYMMDD>.csv`, or `eval/agent-operating-results-<YYYYMMDD>.csv` file for each evaluation round. Local result files are gitignored. Check a filled sheet against the release criteria before recording it:
+
+```powershell
+node scripts/check-eval-results.mjs --triggers eval/trigger-results-20261221.csv `
+  --scenarios eval/results-suite-20261221.csv --operating eval/agent-operating-results-20261221.csv --out eval/eval-check.json
+```
 
 ## Repository layout
 
@@ -122,18 +132,23 @@ website-production-skills/
 |   |-- agent-compatibility.md     # 24 profiles, paths, quirks, fallback, official sources
 |   `-- suite-blueprint.md         # workflow, gates, roles, design principles, coverage, testing
 |-- eval/
+|   |-- agent-operating-cases.csv  # 12 agent-operating cases (A1-A12)
+|   |-- agent-operating-results-template.csv # operating result sheet template
 |   |-- results-template.csv       # A/B result sheet template
 |   |-- suite-audit.json           # static audit output
 |   |-- suite-changelog.md         # version history
 |   |-- suite-cli-test.json        # installer CLI test output
 |   |-- suite-eval-plan.md         # L1-L4 evaluation plan
+|   |-- suite-eval-test.json       # eval checker test output
 |   |-- suite-test-cases.csv       # 26 routing + A/B scenarios
 |   |-- suite-tools-test.json      # HTML scanner test output
 |   |-- trigger-results-template.csv # trigger evaluation result template
 |   `-- trigger-test-cases.csv     # 52 positive and negative trigger cases
 |-- scripts/
+|   |-- check-eval-results.mjs     # validate and score local real-model result sheets
 |   |-- install-suite.mjs          # multi-agent list/install/verify CLI
 |   |-- test-suite-cli.mjs         # installer CLI tests
+|   |-- test-suite-eval.mjs        # eval checker tests
 |   |-- test-suite-tools.mjs       # fixture tests for the 2 HTML scanners
 |   `-- validate-suite.mjs         # static suite audit
 `-- skills/`
@@ -143,7 +158,9 @@ website-production-skills/
     |   `-- references/
     |       |-- phase-gates.md
     |       |-- task-packet.md      # agent task packet template and evidence rules
-    |       `-- agent-operating-rules.md # delegation, tool safety, approvals, escalation
+    |       |-- agent-operating-rules.md # delegation, tool safety, approvals, escalation
+    |       |-- repo-memory.md      # progress, decision, and handoff records
+    |       `-- change-review.md    # review depth and evidence for agent-written changes
     `-- web-<id>/
         |-- SKILL.md               # trigger, workflow, rules, example, verification, anti-patterns, output/handoff/stop
         |-- references/*.md        # checklists/templates loaded on demand

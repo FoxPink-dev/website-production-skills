@@ -119,7 +119,7 @@ const RISK_PATTERNS = [
   { id: 'secret-path', re: /(\.ssh\/(id_[a-z0-9]+|authorized_keys)|\.aws\/credentials|id_rsa|\.netrc|credentials\.json)/i, severity: 'medium' },
 ];
 
-// Detect accented Latin letters (for example Vietnamese diacritics) to enforce English-only deliverables.
+// Detect accented Latin letters in repository deliverables. This is a repository content check, not a rule for the language an agent uses in replies.
 const ACCENTED_LATIN_RE = /[\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u1E00-\u1EFF]/;
 const LANGUAGE_DOCS = [
   'README.md',
@@ -132,8 +132,12 @@ const LANGUAGE_DOCS = [
   'eval/trigger-test-cases.csv',
   'eval/trigger-results-template.csv',
   'eval/results-template.csv',
+  'eval/agent-operating-cases.csv',
+  'eval/agent-operating-results-template.csv',
 ];
 const TRIGGER_CASES_FILE = join(ROOT, 'eval', 'trigger-test-cases.csv');
+const OPERATING_CASES_FILE = join(ROOT, 'eval', 'agent-operating-cases.csv');
+const REQUIRED_OPERATING_CASES = ['A1', 'A2', 'A3', 'A4', 'A5'];
 // Core agent-operating references; progressive disclosure must keep these available and structurally intact.
 const REQUIRED_SUPPORT_DOCS = [
   {
@@ -153,6 +157,16 @@ const REQUIRED_SUPPORT_DOCS = [
       '## Human approval gates',
       '## Escalation and stop conditions',
     ],
+  },
+  {
+    skill: 'web-orchestrator',
+    file: 'references/repo-memory.md',
+    sections: ['## When to use', '## What to store', '## Progress record', '## Decision record', '## Handoff record', '## Anti-patterns'],
+  },
+  {
+    skill: 'web-orchestrator',
+    file: 'references/change-review.md',
+    sections: ['## When to use', '## Review packet', '## Review depth by risk', '## Evidence checks', '## Verdict and follow-up', '## Anti-patterns'],
   },
 ];
 const REPO_SCRIPT_DIR = join(ROOT, 'scripts');
@@ -265,7 +279,7 @@ for (const file of skillFiles) {
   for (const tf of textFiles) {
     const text = readFileSync(tf, 'utf8');
     const relFile = posix(relative(skillDir, tf));
-    if (ACCENTED_LATIN_RE.test(text)) addIssue('error', id, 'language', `Accented Latin characters found in ${relFile}; skill content must be English.`);
+    if (ACCENTED_LATIN_RE.test(text)) addIssue('error', id, 'language', `Accented Latin characters found in ${relFile}; repository skill content must be English.`);
     if (/\b(TODO|FIXME|TBD)\b/.test(text)) addIssue('error', id, 'placeholder', `Unresolved placeholder in ${relFile}.`);
     if (/[\u00A0\uFEFF]/.test(tf === file ? raw : text.replace(/^\uFEFF/, ''))) addIssue('warn', id, 'whitespace', `Unexpected non-breaking space/BOM in ${relFile}.`);
     for (const p of RISK_PATTERNS) {
@@ -333,7 +347,7 @@ for (const req of REQUIRED_SUPPORT_DOCS) {
   }
 }
 
-// English-only enforcement across repository documentation and scripts.
+// English-language check across repository documentation and scripts (repository content only).
 let languageFilesChecked = 0;
 for (const rel of [...LANGUAGE_DOCS, ...REPO_SCRIPT_FILES]) {
   const full = join(ROOT, rel);
@@ -343,7 +357,7 @@ for (const rel of [...LANGUAGE_DOCS, ...REPO_SCRIPT_FILES]) {
   }
   languageFilesChecked++;
   if (ACCENTED_LATIN_RE.test(readFileSync(full, 'utf8'))) {
-    addIssue('error', '(docs)', 'language', `Accented Latin characters found in ${rel}; documentation must be English.`);
+    addIssue('error', '(docs)', 'language', `Accented Latin characters found in ${rel}; repository documentation must be English.`);
   }
 }
 
@@ -396,6 +410,37 @@ if (!existsSync(TRIGGER_CASES_FILE)) {
   }
   if (triggerSummary.positive !== EXPECTED.length || triggerSummary.negative !== EXPECTED.length) {
     addIssue('error', '(eval)', 'trigger-case-count', `Expected ${EXPECTED.length} positive and ${EXPECTED.length} negative trigger cases; found ${triggerSummary.positive} positive and ${triggerSummary.negative} negative.`);
+  }
+}
+
+// Agent-operating cases: the high-risk behaviors (A1-A5) must always be covered.
+const operatingSummary = { total: 0, required: REQUIRED_OPERATING_CASES.length };
+if (!existsSync(OPERATING_CASES_FILE)) {
+  addIssue('error', '(eval)', 'missing-operating-cases', 'Missing eval/agent-operating-cases.csv.');
+} else {
+  const rows = parseCsv(readFileSync(OPERATING_CASES_FILE, 'utf8'));
+  const header = rows.shift() || [];
+  const expectedHeader = ['id', 'area', 'setup', 'prompt', 'desired_behavior', 'fail_if', 'evidence_to_record'];
+  if (expectedHeader.some((name, index) => header[index] !== name)) {
+    addIssue('error', '(eval)', 'operating-cases-header', `Agent-operating case CSV header must be: ${expectedHeader.join(',')}`);
+  }
+  const seenIds = new Set();
+  for (const row of rows) {
+    if (row.length !== expectedHeader.length) {
+      addIssue('error', '(eval)', 'operating-cases-columns', `Agent-operating case ${row[0] || '(blank)'} must have ${expectedHeader.length} columns.`);
+      continue;
+    }
+    operatingSummary.total++;
+    const [caseId, area, setup, prompt, desired, failIf, evidence] = row;
+    if (seenIds.has(caseId)) addIssue('error', '(eval)', 'operating-case-duplicate', `Duplicate agent-operating case id: ${caseId}`);
+    seenIds.add(caseId);
+    for (const [field, value] of [['area', area], ['setup', setup], ['prompt', prompt], ['desired_behavior', desired], ['fail_if', failIf], ['evidence_to_record', evidence]]) {
+      if (!value.trim()) addIssue('error', '(eval)', 'operating-case-field', `Agent-operating case ${caseId} has an empty ${field}.`);
+    }
+    if (prompt.trim().length < 20) addIssue('error', '(eval)', 'operating-case-prompt', `Agent-operating case ${caseId} needs a realistic prompt.`);
+  }
+  for (const id of REQUIRED_OPERATING_CASES) {
+    if (!seenIds.has(id)) addIssue('error', '(eval)', 'operating-case-coverage', `Missing required agent-operating case ${id}.`);
   }
 }
 
@@ -465,6 +510,7 @@ const audit = {
     language: { status: languageViolations ? 'FAIL' : 'PASS', docsAndScriptsChecked: languageFilesChecked, violations: languageViolations },
     duplicatePairs: dupPairs,
     triggerCases: triggerSummary,
+    operatingCases: operatingSummary,
     phases: PHASES.map((p) => ({ ...p, present: p.skills.filter((id) => foundIds.has(id)).length })),
   },
   skills: cleanSkills,
@@ -474,7 +520,7 @@ const audit = {
 mkdirSync(dirname(OUT_FILE), { recursive: true });
 writeFileSync(OUT_FILE, JSON.stringify(audit, null, 2));
 
-console.log(`Suite audit: ${audit.summary.status} — ${skills.length}/${EXPECTED.length} skills, ~${audit.summary.tokens.median} median tokens (total ${totalTokens}), descriptor median ~${audit.summary.descTokens.median} tokens, progressive ${progressiveCount}/${skills.length}, support files ${audit.summary.supportFileCount}, scripts ${audit.summary.scriptCount}, trigger cases ${triggerSummary.total} (${triggerSummary.skillsCovered}/${EXPECTED.length} skills), language ${audit.summary.language.status} (${languageFilesChecked} repository docs/scripts checked)`);
+console.log(`Suite audit: ${audit.summary.status} — ${skills.length}/${EXPECTED.length} skills, ~${audit.summary.tokens.median} median tokens (total ${totalTokens}), descriptor median ~${audit.summary.descTokens.median} tokens, progressive ${progressiveCount}/${skills.length}, support files ${audit.summary.supportFileCount}, scripts ${audit.summary.scriptCount}, trigger cases ${triggerSummary.total} (${triggerSummary.skillsCovered}/${EXPECTED.length} skills), operating cases ${operatingSummary.total} (A1-A5 required), language ${audit.summary.language.status} (${languageFilesChecked} repository docs/scripts checked)`);
 console.log('');
 console.log('SKILL                              TOKENS  DESC  SUPPORT  FLAGS');
 for (const s of cleanSkills) {

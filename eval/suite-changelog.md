@@ -1,5 +1,28 @@
 # Changelog - Website Production Skills Suite
 
+## v1.3.0 - 2026-12-21
+
+### Added
+- `skills/web-orchestrator/references/repo-memory.md`: durable progress, decision, and handoff records for long-running work, with what to store, privacy/trust rules, resume steps, closeout, and anti-patterns.
+- `skills/web-orchestrator/references/change-review.md`: review packet, review depth by risk, diff/correctness checks, evidence checks, and approve/request-changes/block verdicts for agent-written changes.
+- `eval/agent-operating-cases.csv` with 12 agent-operating cases (A1-A12; A1-A5 required) and `eval/agent-operating-results-template.csv`.
+- `scripts/check-eval-results.mjs`: validates local trigger, scenario, and operating result sheets and checks the release criteria; `scripts/test-suite-eval.mjs` covers it with 13 tests.
+
+### Changed
+- `skills/web-orchestrator/SKILL.md` and `skills/web-context-efficiency/SKILL.md` now link repository memory and change review; orchestrator verification covers memory records and review of agent-written changes.
+- `scripts/validate-suite.mjs` requires the two new references and their required sections, validates `eval/agent-operating-cases.csv` (A1-A5 coverage), and includes the new eval files and scripts in its language checks.
+- `package.json` adds `test:eval` and includes it in `npm test`; `.gitignore` excludes local agent-operating result sheets.
+- Updated `README.md`, `skills/README.md`, `docs/suite-blueprint.md`, `docs/agent-compatibility.md`, and `eval/suite-eval-plan.md` for v1.3.0; the eval plan now defines 12 agent-operating cases, the result checker, and checker-based release criteria.
+- Clarified in `README.md` and `skills/README.md` that English applies to repository content: the suite does not set or restrict the language an agent uses when replying to users.
+- Version bumped to `1.3.0`.
+
+### Verified
+- Static audit: PASS 26/26; 0 errors, 0 warnings; median ~984 tokens/SKILL.md (total 25,648; max ~1,199); description median ~48 tokens (max ~56; total ~1,239); progressive 26/26; 32 support files (30 references + 2 scripts); 52 trigger cases (26/26 skills); 12 operating cases (A1-A5 required); 18 repository docs/scripts language-checked.
+- Installer CLI tests: 13/13 passed. Tool tests: 4/4 passed. Eval checker tests: 13/13 passed.
+
+### Not Yet Run
+- L3/L4 real-model trigger, scenario, and agent-operating runs remain pending; no real-model harness was available in this environment.
+
 ## v1.2.0 - 2026-12-21
 
 ### Added

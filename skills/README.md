@@ -1,14 +1,14 @@
-# Website Production Skills Suite (v1.2.0)
+# Website Production Skills Suite (v1.3.0)
 
 An original set of **26 Agent Skills** covering the full website delivery lifecycle: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance.
 
-- **Language**: all skills, references, scripts, and documentation are **English only**.
-- **Size**: 26 `SKILL.md` files, 30 support files (28 references + 2 HTML scan scripts), ~25.6k total tokens of skill content; **median ~984 tokens/skill** (max ~1,183), **description median ~48 tokens** (max ~56), ~1,239 description tokens per step if all 26 skills are installed.
+- **Language**: repository content (skills, references, scripts, documentation) is written in English; the suite does not set or restrict the language an agent uses when replying to users.
+- **Size**: 26 `SKILL.md` files, 32 support files (30 references + 2 HTML scan scripts), ~25.6k total tokens of skill content; **median ~984 tokens/skill** (max ~1,199), **description median ~48 tokens** (max ~56), ~1,239 description tokens per step if all 26 skills are installed.
 - **Trigger boundaries**: every `description` starts with `Use when ...` and includes a concise `Skip when ...` or `Skip for ...` boundary so near-miss tasks route elsewhere.
 - **Completion contract**: every skill has an `## Output, Handoff, and Stop` section stating what it produces, where it hands off, and when to stop.
-- **Agent-ready operating model**: optional `task-packet.md` and `agent-operating-rules.md` references under `web-orchestrator` cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, human approval gates, evidence, and escalation; linked from `web-orchestrator` and `web-context-efficiency` with no always-on description cost.
+- **Agent-ready operating model**: optional `task-packet.md`, `agent-operating-rules.md`, `repo-memory.md`, and `change-review.md` references under `web-orchestrator` cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, human approval gates, durable memory, change review, and escalation; linked from `web-orchestrator` and `web-context-efficiency` with no always-on description cost.
 - **Original work**: independently authored and maintained in this repository.
-- **Static checks**: `PASS` 26/26, 0 errors, 0 warnings; installer CLI tests 13/13; both HTML scanners pass 4/4 fixtures; 52 trigger cases (26 positive + 26 negative) validate; required operating references and sections validate; English-only language check passed.
+- **Static checks**: `PASS` 26/26, 0 errors, 0 warnings; installer CLI tests 13/13; both HTML scanners pass 4/4 fixtures; eval checker tests 13/13; 52 trigger cases (26 positive + 26 negative) validate; 12 agent-operating cases (A1-A5 required) validate; required operating references and sections validate; English-language repository check passed.
 
 ## Installation
 
@@ -57,7 +57,7 @@ Legend: **Ref** = reference file under `references/`, **Script** = executable sc
 
 | Skill ID | When to use | Tokens | Support |
 |----------|-------------|------:|---------|
-| `web-orchestrator` | Start or coordinate a website project, route skills by phase, enforce gates | ~1183 | Ref: phase-gates, task-packet, agent-operating-rules |
+| `web-orchestrator` | Start or coordinate a website project, route skills by phase, enforce gates | ~1199 | Ref: phase-gates, task-packet, agent-operating-rules, repo-memory, change-review |
 | `web-discovery-scoping` | Clarify the idea, stakeholders, goals, scope, constraints, risks, KPIs | ~803 | Ref: discovery-brief |
 | `web-requirements-spec` | Turn the brief into user stories, acceptance criteria, NFRs, definition of ready | ~899 | Ref: acceptance-criteria |
 | `web-solution-architecture` | Choose the stack, system boundaries, integrations, hosting, write ADRs | ~898 | Ref: adr-template |
@@ -112,7 +112,7 @@ Legend: **Ref** = reference file under `references/`, **Script** = executable sc
 
 | Skill ID | When to use | Tokens | Support |
 |----------|-------------|------:|---------|
-| `web-context-efficiency` | Multi-file or long-session work: save tokens, avoid re-reading, prevent context drift | ~1046 | Ref: token-budget |
+| `web-context-efficiency` | Multi-file or long-session work: save tokens, avoid re-reading, prevent context drift | ~1064 | Ref: token-budget |
 
 ## Quick lifecycle flow
 
@@ -136,12 +136,13 @@ npm test
 # Or run each layer directly
 node scripts/test-suite-cli.mjs
 node scripts/test-suite-tools.mjs
+node scripts/test-suite-eval.mjs
 node scripts/validate-suite.mjs
 
-# Outputs: eval/suite-cli-test.json, eval/suite-tools-test.json, eval/suite-audit.json
+# Outputs: eval/suite-cli-test.json, eval/suite-tools-test.json, eval/suite-eval-test.json, eval/suite-audit.json
 ```
 
-26-scenario A/B test cases, the real-model procedure, agent-operating checks A1-A5, and 52 trigger cases: [`../eval/suite-eval-plan.md`](../eval/suite-eval-plan.md), [`../eval/suite-test-cases.csv`](../eval/suite-test-cases.csv), [`../eval/trigger-test-cases.csv`](../eval/trigger-test-cases.csv). Real-model L3/L4 runs are still pending.
+26-scenario A/B test cases, the real-model procedure, 12 agent-operating cases (A1-A12), the local result checker `scripts/check-eval-results.mjs`, and 52 trigger cases: [`../eval/suite-eval-plan.md`](../eval/suite-eval-plan.md), [`../eval/suite-test-cases.csv`](../eval/suite-test-cases.csv), [`../eval/agent-operating-cases.csv`](../eval/agent-operating-cases.csv), [`../eval/trigger-test-cases.csv`](../eval/trigger-test-cases.csv). Real-model L3/L4 runs are still pending.
 
 ## Anatomy of a skill
 
@@ -152,4 +153,4 @@ skills/<skill-id>/
 `-- scripts/*.mjs            # executable helpers with zero dependencies
 ```
 
-Each `description` starts with `Use when ...` and includes a concise `Skip` boundary; `name` matches the folder `id`; all skill and script content is English. No `TODO/TBD` placeholders and no dangerous command patterns. For delegated or multi-step work, start with the task packet and agent operating rules in `web-orchestrator/references/`.
+Each `description` starts with `Use when ...` and includes a concise `Skip` boundary; `name` matches the folder `id`; all repository content is written in English. No `TODO/TBD` placeholders and no dangerous command patterns. For delegated or multi-step work, start with the task packet and agent operating rules in `web-orchestrator/references/`.
