@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const A11Y = join(ROOT, 'skills', 'web-accessibility', 'scripts', 'scan-html-a11y.mjs');
 const SEO = join(ROOT, 'skills', 'web-seo', 'scripts', 'scan-html-seo.mjs');
+const TRACKERS = join(ROOT, 'skills', 'web-privacy-compliance', 'scripts', 'scan-trackers.mjs');
 
 const BAD_HTML = `<!doctype html>
 <html>
@@ -51,8 +52,43 @@ const GOOD_HTML = `<!doctype html>
 const workDir = mkdtempSync(join(tmpdir(), 'web-suite-tools-'));
 const badFile = join(workDir, 'bad.html');
 const goodFile = join(workDir, 'good.html');
+const trackerBadFile = join(workDir, 'trackers-bad.html');
+const trackerGoodFile = join(workDir, 'trackers-good.html');
 writeFileSync(badFile, BAD_HTML, 'utf8');
 writeFileSync(goodFile, GOOD_HTML, 'utf8');
+writeFileSync(trackerBadFile, `<!doctype html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ABC1234567"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('config', 'G-ABC1234567');
+  </script>
+</head>
+<body>
+  <script>
+    fbq('init', '1234567890');
+  </script>
+</body>
+</html>
+`, 'utf8');
+writeFileSync(trackerGoodFile, `<!doctype html>
+<html lang="en">
+<head>
+  <!-- cookie consent manager gates every non-essential tag -->
+  <script>
+    // injected only after the visitor opts in
+    function loadAnalytics() {
+      const s = document.createElement('script');
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ABC1234567';
+      document.head.appendChild(s);
+    }
+  </script>
+</head>
+<body></body>
+</html>
+`, 'utf8');
 
 function run(script, file) {
   const res = spawnSync(process.execPath, [script, file], { encoding: 'utf8' });
@@ -64,6 +100,9 @@ const cases = [
   { name: 'a11y-good', script: A11Y, file: goodFile, expectStatus: 0, expect: ['0 error(s)'] },
   { name: 'seo-bad', script: SEO, file: badFile, expectStatus: 1, expect: ['title', 'meta-description', 'canonical', 'og-title', 'og-image', 'html-lang', 'h1', 'img-alt', 'viewport'] },
   { name: 'seo-good', script: SEO, file: goodFile, expectStatus: 0, expect: ['0 error(s)'] },
+  { name: 'trackers-bad', script: TRACKERS, file: trackerBadFile, expectStatus: 1, expect: ['Google Analytics (gtag)', 'Meta Pixel', 'NOT consent-gated'] },
+  { name: 'trackers-good', script: TRACKERS, file: trackerGoodFile, expectStatus: 0, expect: ['consent-gated'] },
+  { name: 'trackers-clean', script: TRACKERS, file: goodFile, expectStatus: 0, expect: ['0 tracker hit(s)'] },
 ];
 
 const results = [];

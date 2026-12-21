@@ -50,4 +50,4 @@ A booking site wants marketing analytics. The tag manager is set to load only af
 - Collecting a field "just in case" with no purpose or retention.
 - Copying another company's privacy policy without checking actual practices.
 
-Use [data inventory template](references/data-inventory.md) as the working record.
+Use [data inventory template](references/data-inventory.md) as the working record. Run `node scripts/scan-trackers.mjs <file-or-dir>` to flag third-party tags that are not consent-gated.

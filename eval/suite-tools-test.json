@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-21T13:10:15.128Z",
-  "passed": 4,
+  "generatedAt": "2026-12-21T13:13:44.174Z",
+  "passed": 7,
   "failed": 0,
   "results": [
     {
@@ -26,6 +26,27 @@
     },
     {
       "name": "seo-good",
+      "ok": true,
+      "exitCode": 0,
+      "expectedExit": 0,
+      "missing": []
+    },
+    {
+      "name": "trackers-bad",
+      "ok": true,
+      "exitCode": 1,
+      "expectedExit": 1,
+      "missing": []
+    },
+    {
+      "name": "trackers-good",
+      "ok": true,
+      "exitCode": 0,
+      "expectedExit": 0,
+      "missing": []
+    },
+    {
+      "name": "trackers-clean",
       "ok": true,
       "exitCode": 0,
       "expectedExit": 0,

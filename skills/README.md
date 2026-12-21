@@ -1,14 +1,14 @@
-# Website Production Skills Suite (v1.5.0)
+# Website Production Skills Suite (v1.6.0)
 
 An original set of **27 Agent Skills** covering the full website delivery lifecycle: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance.
 
 - **Language**: repository content (skills, references, scripts, documentation) is written in English; the suite does not set or restrict the language an agent uses when replying to users.
-- **Size**: 27 `SKILL.md` files, 37 support files (35 references + 2 HTML scan scripts), ~27.1k total tokens of skill content; **median ~986 tokens/skill** (max ~1,196), **description median ~48 tokens** (max ~59), ~1,299 description tokens per step if all 26 skills are installed.
+- **Size**: 27 `SKILL.md` files, 38 support files (36 references + 3 scan scripts), ~27.1k total tokens of skill content; **median ~986 tokens/skill** (max ~1,196), **description median ~48 tokens** (max ~59), ~1,299 description tokens per step if all 26 skills are installed.
 - **Trigger boundaries**: every `description` starts with `Use when ...` and includes a concise `Skip when ...` or `Skip for ...` boundary so near-miss tasks route elsewhere.
 - **Completion contract**: every skill has an `## Output, Handoff, and Stop` section stating what it produces, where it hands off, and when to stop.
 - **Agent-ready operating model**: optional `task-packet.md`, `agent-operating-rules.md`, `repo-memory.md`, and `change-review.md` references under `web-orchestrator` cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, human approval gates, durable memory, change review, and escalation; linked from `web-orchestrator` and `web-context-efficiency` with no always-on description cost.
 - **Original work**: independently authored and maintained in this repository.
-- **Static checks**: `PASS` 27/27, 0 errors, 0 warnings; installer CLI tests 13/13; both HTML scanners pass 4/4 fixtures; eval checker tests 13/13; 54 trigger cases (27 positive + 27 negative) validate; 12 agent-operating cases (A1-A5 required) validate; required operating references and sections validate; English-language repository check passed.
+- **Static checks**: `PASS` 27/27, 0 errors, 0 warnings; installer CLI tests 13/13; the 3 scanners pass 7/7 fixtures; eval checker tests 13/13; 54 trigger cases (27 positive + 27 negative) validate; 12 agent-operating cases (A1-A5 required) validate; required operating references and sections validate; English-language repository check passed.
 
 ## Installation
 
@@ -88,7 +88,7 @@ Legend: **Ref** = reference file under `references/`, **Script** = executable sc
 | `web-backend-api` | API contracts, validation, authz, idempotency, concurrency, jobs, caching, reliability | ~1045 | Ref: api-checklist, payments-checklist |
 | `web-auth-access` | Login, sessions, OAuth/OIDC, MFA, RBAC, multi-tenancy, audit logs | ~965 | Ref: authorization-matrix |
 | `web-application-security` | Threat modeling, OWASP, secrets, headers, uploads, SSRF, findings and retesting | ~1128 | Ref: threat-checklist |
-| `web-privacy-compliance` | Data inventory, consent/cookies, retention, DSAR, processors, privacy notices | ~1116 | Ref: data-inventory |
+| `web-privacy-compliance` | Data inventory, consent/cookies, retention, DSAR, processors, privacy notices | ~1142 | Ref: data-inventory; Script: scan-trackers.mjs |
 
 ### 5. QA / QC / automation / release (4)
 

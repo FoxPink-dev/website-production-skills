@@ -1,5 +1,23 @@
 # Changelog - Website Production Skills Suite
 
+## v1.6.0 - 2026-12-21
+
+### Added
+- `web-privacy-compliance/scripts/scan-trackers.mjs`: zero-dependency scanner for known third-party trackers (GTM, GA, Meta Pixel, Hotjar, Segment, Mixpanel, Amplitude, Clarity, TikTok, LinkedIn, HubSpot, Intercom, FullStory, Heap, Drift, Plausible, Matomo) that reports whether each hit looks consent-gated and exits 1 when a non-essential tag is not.
+- Tracker fixtures in `scripts/test-suite-tools.mjs`: ungated tags, consent-gated tags, and a clean page (7/7 tool tests).
+
+### Changed
+- `web-privacy-compliance` now links the tracker scanner; `SKILL.md` is ~1,142 tokens.
+- Updated `README.md`, `skills/README.md`, `docs/suite-blueprint.md`, `docs/agent-compatibility.md`, and `eval/suite-eval-plan.md` for 38 support files (36 references + 3 scripts) and the 7/7 tool-test result.
+- Version bumped to `1.6.0` in `package.json` and suite documentation.
+
+### Verified
+- Static audit: PASS 27/27; 0 errors, 0 warnings; median ~986 tokens/SKILL.md (total 27,128; max ~1,196); description total ~1,299 tokens; 38 support files; 54 trigger cases.
+- Installer CLI tests: 13/13 passed. Tool tests: 7/7 passed. Eval checker tests: 13/13 passed.
+
+### Not Yet Run
+- L3/L4 real-model runs for the tracker scanner guidance and the red flags added in v1.5.0.
+
 ## v1.5.0 - 2026-12-21
 
 ### Added

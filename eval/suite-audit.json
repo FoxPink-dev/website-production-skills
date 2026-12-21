@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-21T13:10:16.421Z",
+  "generatedAt": "2026-12-21T13:13:45.417Z",
   "suiteDir": "skills",
   "summary": {
     "status": "PASS",
     "skillCount": 27,
     "expectedSkillCount": 27,
-    "supportFileCount": 37,
-    "scriptCount": 2,
+    "supportFileCount": 38,
+    "scriptCount": 3,
     "progressiveCount": 27,
     "progressiveRatio": 1,
     "tokens": {
-      "total": 27102,
+      "total": 27128,
       "median": 986,
       "max": 1196,
-      "avg": 1003.8
+      "avg": 1004.7
     },
     "descTokens": {
       "median": 48,
@@ -591,12 +591,12 @@
       "path": "web-privacy-compliance",
       "name": "web-privacy-compliance",
       "description": "Use when mapping personal data, consent and cookies, retention, third parties, privacy notices, or data subject requests. Skip for security hardening or tag implementation with no data-governance question.",
-      "tokens": 1116,
+      "tokens": 1142,
       "descTokens": 52,
       "lines": 54,
-      "supportFiles": 1,
+      "supportFiles": 2,
       "referenceFiles": 1,
-      "scriptFiles": 0,
+      "scriptFiles": 1,
       "progressive": true,
       "riskKinds": [],
       "checks": {
@@ -827,6 +827,12 @@
       "file": "web-accessibility/scripts/scan-html-a11y.mjs",
       "ok": true,
       "note": "Usage: node scan-html-a11y.mjs <file-or-dir> [...]"
+    },
+    {
+      "skill": "web-privacy-compliance",
+      "file": "web-privacy-compliance/scripts/scan-trackers.mjs",
+      "ok": true,
+      "note": "Usage: node scan-trackers.mjs <file-or-dir> [...]"
     },
     {
       "skill": "web-seo",

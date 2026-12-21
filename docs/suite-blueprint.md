@@ -1,6 +1,6 @@
 # Blueprint: Website Production Skills Suite
 
-Version: **v1.5.0** - released 2026-12-21. This document describes the end-to-end website workflow, the corresponding skills, the design principles behind the suite, the coverage added by the suite, multi-agent portability, the agent-ready operating model (task packets, operating rules, repository memory, and change review), copyright rules, and the testing/upgrade process.
+Version: **v1.6.0** - released 2026-12-21. This document describes the end-to-end website workflow, the corresponding skills, the design principles behind the suite, the coverage added by the suite, multi-agent portability, the agent-ready operating model (task packets, operating rules, repository memory, and change review), copyright rules, and the testing/upgrade process.
 
 ## 1. Goals and design principles
 
@@ -101,7 +101,7 @@ Always-on cost if all 27 skills are installed: **~1,299 description tokens per s
 ## 7. Testing and upgrade process
 
 1. **Static audit**: `node scripts/validate-suite.mjs` -> passes with 0 errors; checks id/name, `Use when` trigger, `Skip` boundary, token budget, required sections (including Output/Handoff/Stop), relative links, risk patterns, script syntax, duplication, 27-skill coverage, required agent-ready references and sections, trigger cases, agent-operating cases, and English-language repository content.
-2. **Tool tests**: `node scripts/test-suite-tools.mjs` -> 4 bad/good fixtures for the 2 HTML scan scripts.
+2. **Tool tests**: `node scripts/test-suite-tools.mjs` -> 7 bad/good fixtures for the 3 scan scripts (accessibility, SEO, trackers).
 3. **Installer CLI tests**: `node scripts/test-suite-cli.mjs` -> 13 functional tests covering profiles, aliases, project/global resolution, dry-run, install, skip, atomic force replace, custom `--dest`, verify, and error paths.
 4. **Eval result checker tests**: `node scripts/test-suite-eval.mjs` -> 13 functional tests covering sheet validation, filters, gate criteria, and exit codes for `scripts/check-eval-results.mjs`.
 5. **Scenario evaluation**: use the 27 test cases in `eval/suite-test-cases.csv`; score routing, workflow, artifacts, verification, safety, and conciseness; detailed procedure in `eval/suite-eval-plan.md`.
