@@ -53,4 +53,11 @@ An image preview endpoint accepts `?url=` and fetches it server-side. Fix: allow
 - Storing tokens in logs or returning stack traces to clients.
 - Testing production aggressively without written authorization.
 
+## Red flags
+
+- A finding without severity, evidence, owner, and retest result.
+- "Low risk" used to close an authz or injection issue without proof.
+- Scanner output presented as a security review.
+- Secrets in logs, URLs, or client bundles dismissed as acceptable.
+
 Use [threat and OWASP checklist](references/threat-checklist.md) during reviews.

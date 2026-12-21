@@ -55,4 +55,4 @@ For booking: unit tests for slot validation and price calculation; API tests for
 - Including third-party login/captcha in critical automation without a test strategy.
 - Increasing global timeouts to mask flakiness.
 
-Use [automation checklist](references/automation-checklist.md) when reviewing a test suite.
+Use [automation checklist](references/automation-checklist.md) when reviewing a test suite, and the [verification loop](references/verification-loop.md) before claiming a change is verified.

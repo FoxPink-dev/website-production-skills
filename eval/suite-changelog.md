@@ -1,5 +1,25 @@
 # Changelog - Website Production Skills Suite
 
+## v1.5.0 - 2026-12-21
+
+### Added
+- `web-orchestrator/references/execution-loop.md`: subagent execution model - one fresh worker per task with constructed context, per-task spec and quality review, integration ownership, final whole-branch review, rulings instead of stalls with four stop conditions, isolation and ownership rules, and failure handling.
+- `web-test-automation/references/verification-loop.md`: ordered verification phases using the project's pinned toolchain (build, types, lint, tests, security, web quality checks, diff review), stop rules, no-cheat rules, and a report format.
+- Red flags sections in `web-application-security` and `web-release-gates` for findings without evidence, scanner-only reviews, missing rollback, premature success claims, and self-sign-off.
+
+### Changed
+- `web-orchestrator` links the execution loop and stays within its 1,200-token target; `web-test-automation` links the verification loop.
+- `scripts/validate-suite.mjs` now requires the execution-loop reference and its sections.
+- Updated `README.md`, `skills/README.md`, `docs/suite-blueprint.md`, `docs/agent-compatibility.md`, and `eval/suite-eval-plan.md` for 37 support files and refreshed metrics (median ~986 tokens/SKILL.md, max ~1,196).
+- Version bumped to `1.5.0` in `package.json` and suite documentation.
+
+### Verified
+- Static audit: PASS 27/27; 0 errors, 0 warnings; 37 support files (35 references + 2 scripts); 54 trigger cases; description overhead ~1,299 tokens.
+- Installer CLI tests: 13/13 passed. Tool tests: 4/4 passed. Eval checker tests: 13/13 passed.
+
+### Not Yet Run
+- L3/L4 real-model runs for the new references and red flags.
+
 ## v1.4.0 - 2026-12-21
 
 ### Added

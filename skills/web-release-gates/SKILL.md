@@ -50,4 +50,12 @@ For a booking release: deploy migration adding nullable columns, deploy app with
 - Turning on all flags at once for all users.
 - Declaring success without checking real user journeys and logs.
 
+## Red flags
+
+- Go-live with no rollback path, or no one able to execute it.
+- Smoke tests skipped or run only after success is announced.
+- Success declared before the monitoring window closes.
+- A migration without rehearsal, backup, or restore proof.
+- Sign-off by the same person who wrote and deployed the change.
+
 Use [go-live checklist](references/go-live-checklist.md) for the sign-off record.

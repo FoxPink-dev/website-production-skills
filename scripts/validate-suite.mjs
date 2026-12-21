@@ -168,6 +168,11 @@ const REQUIRED_SUPPORT_DOCS = [
     file: 'references/change-review.md',
     sections: ['## When to use', '## Review packet', '## Review depth by risk', '## Evidence checks', '## Verdict and follow-up', '## Anti-patterns'],
   },
+  {
+    skill: 'web-orchestrator',
+    file: 'references/execution-loop.md',
+    sections: ['## Dispatch model', '## Per-task loop', '## Final review', '## Rulings, not stalls', '## Isolation and ownership', '## Failure handling', '## Anti-patterns'],
+  },
 ];
 const REPO_SCRIPT_DIR = join(ROOT, 'scripts');
 const REPO_SCRIPT_FILES = existsSync(REPO_SCRIPT_DIR)

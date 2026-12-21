@@ -1,12 +1,12 @@
 # Blueprint: Website Production Skills Suite
 
-Version: **v1.4.0** - released 2026-12-21. This document describes the end-to-end website workflow, the corresponding skills, the design principles behind the suite, the coverage added by the suite, multi-agent portability, the agent-ready operating model (task packets, operating rules, repository memory, and change review), copyright rules, and the testing/upgrade process.
+Version: **v1.5.0** - released 2026-12-21. This document describes the end-to-end website workflow, the corresponding skills, the design principles behind the suite, the coverage added by the suite, multi-agent portability, the agent-ready operating model (task packets, operating rules, repository memory, and change review), copyright rules, and the testing/upgrade process.
 
 ## 1. Goals and design principles
 
 1. **Full lifecycle**: from brief, architecture, design, code, and testing through launch, operations, and handover - not just FE/BE.
 2. **Original work**: all 27 skills in `skills/` are written from scratch in English for this repository. No third-party skill text, code, checklists, or assets are bundled.
-3. **Progressive disclosure**: each `SKILL.md` is concise (~800-1,199 tokens, median ~984); detailed checklists/templates and agent operating guidance live in `references/` and load only when needed. All 27 bodies total ~26.9k tokens if every skill is loaded, but an agent normally loads only 1-3 skills per phase.
+3. **Progressive disclosure**: each `SKILL.md` is concise (~800-1,196 tokens, median ~986); detailed checklists/templates and agent operating guidance live in `references/` and load only when needed. All 27 bodies total ~27.1k tokens if every skill is loaded, but an agent normally loads only 1-3 skills per phase.
 4. **Token hygiene**: short `description` fields (~32-59 tokens, median ~48), totaling ~1,299 tokens if all 27 skills are installed; installing by phase is recommended. Every skill has a clear `Use when ...` trigger and a concise `Skip` boundary.
 5. **Evidence over slogans**: each skill has a numbered Workflow, Rules/Guardrails, Example, Output/Handoff/Stop contract, Verification checklist, and Anti-patterns; a gate passes only with an artifact + owner + evidence.
 6. **Safe defaults**: never run destructive actions on production unasked, never copy secrets/PII, never promise legal compliance in place of counsel, and stop when approval/rollback is missing.
@@ -65,7 +65,7 @@ The suite is organized around the following operating principles:
 | Concise output that preserves important details, measuring tokens instead of guessing, avoiding too many always-on skills | `web-context-efficiency`; short `description` fields with `Use when`/`Skip` boundaries, concise bodies, Output/Handoff/Stop contracts, and on-demand references across the suite |
 | Standard frontmatter, progressive disclosure, bundled scripts/references, and multiple roles in one suite | `skills/<id>/SKILL.md + references + scripts` layout; `phase-gates.md`; task packet and agent operating rules references |
 | Multi-agent portability and safe installs | Agent Skills-compatible layout; 24 verified installer profiles plus `--dest` fallback; `--dry-run`, `--verify`, and staged atomic `--force` replacement |
-| Agent operating discipline for delegated and tool-using work | `task-packet.md` (goal, scope, single writer, acceptance evidence, stop conditions); `agent-operating-rules.md` (delegation, tool/secret safety, untrusted content, approval gates, escalation, evidence); `repo-memory.md` (progress, decision, and handoff records); `change-review.md` (risk-based review of agent-written changes) |
+| Agent operating discipline for delegated and tool-using work | `task-packet.md` (goal, scope, single writer, acceptance evidence, stop conditions); `agent-operating-rules.md` (delegation, tool/secret safety, untrusted content, approval gates, escalation, evidence); `repo-memory.md` (progress, decision, and handoff records); `change-review.md` (risk-based review of agent-written changes); `execution-loop.md` (subagent dispatch, per-task review, integration) |
 | Objective quality checks and isolated test fixtures | `scripts/validate-suite.mjs`; `scripts/test-suite-cli.mjs`; `scripts/test-suite-tools.mjs`; `scripts/test-suite-eval.mjs`; `scripts/check-eval-results.mjs`; 27-scenario test cases; 54 trigger cases; 12 agent-operating cases |
 
 ## 5. Coverage added by this suite
@@ -86,7 +86,7 @@ The suite is organized around the following operating principles:
 - **Trigger disambiguation and completion contracts**: `Use when ... Skip ...` descriptions, Output/Handoff/Stop sections in every skill, and 54 positive/negative trigger test cases.
 - **AI features on websites**: `web-ai-features` + `ai-feature-checklist.md` cover product fit, context and prompt design, prompt-injection defenses, output constraints, evals, cost and latency, privacy, observability, and release evidence.
 - **Localization and commerce depth**: `i18n-localization.md` (content and frontend) and `payments-checklist.md` (backend, auth, security, privacy) extend existing skills without new always-on descriptions.
-- **Agent-ready operating model**: `web-orchestrator/references/` contains `task-packet.md` (task contracts and evidence), `agent-operating-rules.md` (delegation, tool safety, untrusted content, approvals, escalation), `repo-memory.md` (durable progress, decision, and handoff records), and `change-review.md` (review depth and evidence for agent-written changes); linked from `web-orchestrator` and `web-context-efficiency` with no new skill or always-on description cost.
+- **Agent-ready operating model**: `web-orchestrator/references/` contains `task-packet.md` (task contracts and evidence), `agent-operating-rules.md` (delegation, tool safety, untrusted content, approvals, escalation), `repo-memory.md` (durable progress, decision, and handoff records), `change-review.md` (review depth and evidence for agent-written changes), and `execution-loop.md` (subagent execution, per-task review, rulings, isolation); linked from `web-orchestrator` and `web-context-efficiency` with no new skill or always-on description cost.
 
 ## 6. Adoption by project size
 
@@ -123,7 +123,8 @@ Always-on cost if all 27 skills are installed: **~1,299 description tokens per s
   - `agent-operating-rules.md`: delegation and parallel work, tool and command safety, untrusted content and prompt injection, evidence and verification, human approval gates, escalation, and anti-patterns.
   - `repo-memory.md`: what durable state to keep, progress/decision/handoff record formats, privacy and trust rules, resume steps, and closeout.
   - `change-review.md`: review packet, depth by risk, diff and correctness checks, evidence checks, and approve/request-changes/block verdicts.
-- All four references are progressive-disclosure files linked from `web-orchestrator` and `web-context-efficiency`; no new skill was added, descriptions are unchanged, and `scripts/validate-suite.mjs` fails if any reference or its required sections are missing.
+  - `execution-loop.md`: dispatch model, per-task loop, final review, rulings instead of stalls, isolation and ownership, and failure handling.
+- All five references are progressive-disclosure files linked from `web-orchestrator` and `web-context-efficiency`; no new skill was added, descriptions are unchanged, and `scripts/validate-suite.mjs` fails if any reference or its required sections are missing.
 - Agent-operating behavior is measured by 12 cases in `eval/agent-operating-cases.csv` (A1-A5 required) and local result sheets are scored by `scripts/check-eval-results.mjs`.
 
 ## 9. Copyright and license

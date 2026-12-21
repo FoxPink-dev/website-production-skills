@@ -22,13 +22,13 @@ Route a website engagement from brief to stable operations. Load only the skills
 6. Verify independently: run `web-qa-strategy` first, then `web-qc-testing`, `web-test-automation`, and `web-release-gates`. Gate G4 requires signed test evidence and a go/no-go decision.
 7. Launch with `web-devops-deployment` and `web-observability-incident`. Deploy stepwise, smoke-test production, and watch the monitoring window. Gate G5 requires verified production behavior.
 8. Operate and improve with `web-maintenance-handover`, `web-analytics`, and the incident process. Gate G6 requires accepted ownership, runbooks, support terms, and a maintenance calendar.
-9. Apply `web-context-efficiency` continuously. For delegated or multi-step work, use the [task packet](references/task-packet.md), [agent operating rules](references/agent-operating-rules.md), [repo memory](references/repo-memory.md), and [change review](references/change-review.md).
+9. Apply `web-context-efficiency` continuously. For delegated or multi-step work, use the [task packet](references/task-packet.md), [agent operating rules](references/agent-operating-rules.md), [repo memory](references/repo-memory.md), [change review](references/change-review.md), and [execution loop](references/execution-loop.md).
 
 ## Routing shortcuts
 
 - Marketing site: discovery, requirements, IA/visual/content, frontend, SEO, analytics, accessibility, QC, release.
 - Web app or portal: add architecture, database, backend API, authentication, security, and test automation.
-- Audit or rescue: start from the riskiest gate (security, performance, quality, or operations), then backfill missing artifacts.
+- Audit or rescue: start from the riskiest gate, then backfill missing artifacts.
 - Small change (lite path): inspect impact, implement, verify affected journeys, document rollback. Security, accessibility, and verification checks are never skipped.
 
 ## Output, Handoff, and Stop
@@ -43,7 +43,7 @@ Route a website engagement from brief to stable operations. Load only the skills
 
 ## Example
 
-For a clinic booking portal, route discovery to IA and visual design, load `web-auth-access` and `web-privacy-compliance` for patient data, then run database, API, security, QA, QC, automation, and release gates before launch.
+For a clinic booking portal, route discovery to IA and visual design, load `web-auth-access` and `web-privacy-compliance` for patient data, then run database, API, security, QA, QC, automation, and release gates.
 
 ## Verification
 

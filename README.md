@@ -2,13 +2,13 @@
 
 An original suite of **27 Agent Skills** for delivering websites end to end: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance. Repository content is written in English.
 
-- **Version**: v1.4.0 (2026-12-21)
+- **Version**: v1.5.0 (2026-12-21)
 - **License**: MIT (see [`LICENSE`](LICENSE))
-- **Coverage**: 27 skills in 7 groups, 33 reference checklists/templates, and 2 zero-dependency HTML scanners (35 support files)
+- **Coverage**: 27 skills in 7 groups, 35 reference checklists/templates, and 2 zero-dependency HTML scanners (37 support files)
 - **Multi-agent support**: 24 built-in installer profiles, aliases, project/global scopes, `--dest` fallback for any other client, plus `--dry-run`, `--verify`, and verified atomic replacement
-- **Token profile**: median ~984 tokens per `SKILL.md` (max ~1,199), ~48-token median and ~59-token maximum description, ~1,299 always-on description tokens per step if all 26 skills are installed (est.)
+- **Token profile**: median ~986 tokens per `SKILL.md` (max ~1,196), ~48-token median and ~59-token maximum description, ~1,299 always-on description tokens per step if all 26 skills are installed (est.)
 - **Trigger hygiene**: every description starts with `Use when ...` and includes a concise `Skip` boundary; every skill ends its workflow with documented `Output`, `Handoff`, and `Stop` conditions
-- **Agent-ready operating model**: optional task packet, agent operating rules, repository memory, and agent-change review cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, evidence, human approval gates, and long-running work
+- **Agent-ready operating model**: optional task packet, agent operating rules, repository memory, agent-change review, and subagent execution loop cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, evidence, human approval gates, and long-running work
 - **Language**: repository content (skills, references, scripts, documentation) is written in English; the suite does not set or restrict the language an agent uses when replying to users
 - **Static checks**: PASS 27/27, 0 errors, 0 warnings; CLI tests PASS 13/13; tool tests PASS 4/4; eval checker tests PASS 13/13; English-language repository check PASS
 
@@ -34,7 +34,8 @@ The domain workflows stay separate from agent operating discipline:
 - [`skills/web-orchestrator/references/agent-operating-rules.md`](skills/web-orchestrator/references/agent-operating-rules.md) covers delegation and parallel work, tool and command safety, untrusted content and prompt injection, evidence and verification, human approval gates, escalation, and anti-patterns.
 - [`skills/web-orchestrator/references/repo-memory.md`](skills/web-orchestrator/references/repo-memory.md) defines durable progress, decision, and handoff records for long-running work, including what to store, privacy and trust rules, resume steps, and closeout.
 - [`skills/web-orchestrator/references/change-review.md`](skills/web-orchestrator/references/change-review.md) sets review depth by risk and checks scope, contracts, security, data safety, tests, UI evidence, and verdicts before accepting agent-written changes.
-- All four references are linked from `web-orchestrator` and `web-context-efficiency`, load only when needed, add no always-on description tokens, and are checked for required sections by `scripts/validate-suite.mjs`. The agent-operating cases and the local result checker are described in [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md).
+- [`skills/web-orchestrator/references/execution-loop.md`](skills/web-orchestrator/references/execution-loop.md) defines how to execute a plan with subagents: one fresh worker per task, per-task spec and quality review, integration ownership, rulings instead of stalls, isolation, and failure handling.
+- All five references are linked from `web-orchestrator` and `web-context-efficiency`, load only when needed, add no always-on description tokens, and are checked for required sections by `scripts/validate-suite.mjs`. The agent-operating cases and the local result checker are described in [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md).
 
 ## Installation
 

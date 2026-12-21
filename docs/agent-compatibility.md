@@ -1,6 +1,6 @@
 # Agent Compatibility and Installation Paths
 
-Version: **v1.4.0** (2026-12-21)
+Version: **v1.5.0** (2026-12-21)
 
 The suite follows the open [Agent Skills](https://agentskills.io/specification) layout: one folder per skill, a `SKILL.md` with `name` and `description` frontmatter, references and helper scripts inside the skill folder, and no runtime dependencies. Because of that layout, the same 26 skills can be installed for many different coding agents.
 
