@@ -19,6 +19,17 @@ Use the checklist by principle, mark Pass / Fail / N/A, and attach evidence (scr
 - [ ] Flashing content stays below seizure thresholds.
 - [ ] Target sizes are at least 24×24 CSS px or have sufficient spacing (44×44 preferred on touch).
 
+## 2b. Dialog and modal focus
+
+- [ ] The dialog has `role="dialog"` (or `alertdialog`), `aria-modal="true"`, and an accessible name via `aria-labelledby`.
+- [ ] Opening moves focus to the first meaningful element or the dialog heading; focus never stays behind the overlay.
+- [ ] Tab and Shift+Tab cycle inside the dialog; background content is inert or `aria-hidden`.
+- [ ] Escape closes the dialog (unless unsaved data would be lost; then confirm), and focus returns to the trigger.
+- [ ] Date pickers and similar grids support arrow keys, Home/End, PageUp/PageDown, roving tabindex, and expose `aria-selected`/`aria-disabled` states.
+- [ ] Month or step changes are announced through a polite live region, including the selected date.
+- [ ] The backdrop closes only when safe, and the close button has a label.
+- [ ] Nested dialogs keep a single focus trap for the topmost dialog.
+
 ## 3. Understandable
 - [ ] Page language and language changes are programmatically identified.
 - [ ] Labels and instructions are visible and persist; errors identify the field and explain how to fix.

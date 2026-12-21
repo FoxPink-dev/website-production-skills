@@ -1,4 +1,4 @@
-# Website Production Skills Suite (v1.11.0)
+# Website Production Skills Suite (v1.12.0)
 
 An original set of **27 Agent Skills** covering the full website delivery lifecycle: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance.
 

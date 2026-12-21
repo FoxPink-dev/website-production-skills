@@ -1,5 +1,21 @@
 # Changelog - Website Production Skills Suite
 
+## v1.12.0 - 2026-12-21
+
+### Added
+- Threat model worksheet in `web-application-security/references/threat-checklist.md`: one row per abuse path with asset, actor, entry point, boundary crossed, abuse path, precondition, impact, control, evidence, and owner.
+- Dialog and modal focus subsection in `web-accessibility/references/wcag-checklist.md`: dialog semantics, focus move/return/trap, date-picker keyboard grid and states, live-region announcements, and nested dialogs.
+
+### Changed
+- `README.md` now has a table of contents and a three-step quick start, and keeps the detailed sections below.
+- Version bumped to `1.12.0` in `package.json` and suite documentation; `SKILL.md` token metrics are unchanged because only references and docs changed.
+
+### Verified
+- Static audit: PASS 27/27; 0 errors, 0 warnings. Installer CLI tests 13/13, tool tests 9/9, eval checker tests 13/13.
+
+### Not Yet Run
+- L3/L4 real-model runs for the updated checklists.
+
 ## v1.11.0 - 2026-12-21
 
 ### Added

@@ -1,6 +1,6 @@
 # Blueprint: Website Production Skills Suite
 
-Version: **v1.11.0** - released 2026-12-21. This document describes the end-to-end website workflow, the corresponding skills, the design principles behind the suite, the coverage added by the suite, multi-agent portability, the agent-ready operating model (task packets, operating rules, repository memory, and change review), copyright rules, and the testing/upgrade process.
+Version: **v1.12.0** - released 2026-12-21. This document describes the end-to-end website workflow, the corresponding skills, the design principles behind the suite, the coverage added by the suite, multi-agent portability, the agent-ready operating model (task packets, operating rules, repository memory, and change review), copyright rules, and the testing/upgrade process.
 
 ## 1. Goals and design principles
 

@@ -6,6 +6,25 @@
 - Trust boundaries: browser/server, tenant boundaries, public/private networks, third-party services, build/CI to production.
 - For each boundary ask: can an actor read, modify, replay, or deny something they should not?
 
+## Threat model worksheet
+
+For each feature or change, fill one row per abuse path:
+
+| Element | Prompt |
+|---------|--------|
+| Asset | What is valuable: data, money, access, availability, reputation? |
+| Actor | Who wants it: anonymous internet, authenticated user, other tenant, insider, bot, compromised dependency? |
+| Entry point | Where can they start: form, API, upload, preview fetch, webhook, admin, import, deep link? |
+| Boundary crossed | Browser to server, server to database, tenant A to tenant B, server to third party, CI to production? |
+| Abuse path | Concrete steps, e.g. user URL -> server fetch -> cloud metadata -> credentials. |
+| Precondition | What must be true: authenticated, flag on, weak config? |
+| Impact | Read, modify, delete, deny, impersonate, or spend money? |
+| Control | Prevention, detection, and recovery: least privilege, allowlist, rate limit, audit log. |
+| Evidence | Test or artifact proving the control, plus the retest result. |
+| Owner | One accountable person. |
+
+Prioritize paths that cross a boundary into credentials, personal data, money, or production access.
+
 ## OWASP-oriented checks
 - [ ] **Broken access control:** object-level checks on every ID; no admin routes relying on hidden links; tenant isolation tested; CORS not wildcard with credentials.
 - [ ] **Cryptographic failures:** TLS everywhere; passwords hashed with modern KDF; secrets managed; sensitive data not logged or cached publicly; cookies Secure/HttpOnly/SameSite.

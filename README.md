@@ -2,7 +2,7 @@
 
 An original suite of **27 Agent Skills** for delivering websites end to end: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance. Repository content is written in English.
 
-- **Version**: v1.11.0 (2026-12-21)
+- **Version**: v1.12.0 (2026-12-21)
 - **License**: MIT (see [`LICENSE`](LICENSE))
 - **Coverage**: 27 skills in 7 groups, 35 reference checklists/templates, and 4 zero-dependency scanners (48 support files)
 - **Multi-agent support**: 24 built-in installer profiles, aliases, project/global scopes, `--dest` fallback for any other client, plus `--dry-run`, `--verify`, and verified atomic replacement
@@ -13,6 +13,35 @@ An original suite of **27 Agent Skills** for delivering websites end to end: dis
 - **Static checks**: PASS 27/27, 0 errors, 0 warnings; CLI tests PASS 13/13; tool tests PASS 9/9; eval checker tests PASS 13/13; English-language repository check PASS
 
 > Static checks validate structure, token budget, links, scripts, and safety patterns. They do not replace real-model evaluation. The 27-scenario A/B plan and 52 trigger cases are in [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md); real-model runs have not been executed yet.
+
+## Contents
+
+- [Quick start](#quick-start)
+- [Skill groups](#skill-groups)
+- [Agent-ready operating model](#agent-ready-operating-model)
+- [Installation](#installation)
+- [Verification](#verification)
+- [Evaluation](#evaluation)
+- [Repository layout](#repository-layout)
+- [Design blueprint](#design-blueprint)
+- [License](#license)
+
+## Quick start
+
+```powershell
+# 1. See the agent profiles and skills
+node scripts/install-suite.mjs --list-agents
+node scripts/install-suite.mjs --list
+
+# 2. Install the planning phase into your project (portable shared path)
+node scripts/install-suite.mjs --agent universal `
+  --ids=web-orchestrator,web-discovery-scoping,web-requirements-spec
+
+# 3. Check this repository (CLI, scanner, eval checker, and static audit)
+npm test
+```
+
+More profiles, scopes, verification, and safe replacement options: [Installation](#installation).
 
 ## Skill groups
 
