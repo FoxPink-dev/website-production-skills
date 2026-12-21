@@ -2,7 +2,7 @@
 // Functional tests for scripts/install-suite.mjs: profiles, dry-run, install, force replace, verify, and errors.
 // Usage: node scripts/test-suite-cli.mjs
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,6 +39,12 @@ function assertEqual(actual, expected, message) {
 
 function norm(text) {
   return text.replace(/\\/g, '/');
+}
+
+// Resolve a relative profile path under an existing base directory. The base is
+// canonicalized because child processes see macOS /var as /private/var via getcwd().
+function canonicalTarget(base, rel) {
+  return join(realpathSync(base), ...rel.split('/').filter(Boolean));
 }
 
 function listAllFiles(dir, base = dir, out = []) {
@@ -139,10 +145,10 @@ test('profile map resolves every project and global target', () => {
   for (const [profile, [projectPath, globalPath]] of Object.entries(PROFILE_PATHS)) {
     const local = run(['--agent', profile, '--ids=web-seo', '--dry-run'], { cwd: project, home });
     assertEqual(local.status, 0, `${profile} project exit code`);
-    assert(local.output.includes(`Target skills directory: ${resolve(project, projectPath)}`), `${profile} project path: ${local.output}`);
+    assert(local.output.includes(`Target skills directory: ${canonicalTarget(project, projectPath)}`), `${profile} project path: ${local.output}`);
     const globalRun = run(['--agent', profile, '--ids=web-seo', '--scope', 'global', '--dry-run'], { cwd: project, home });
     assertEqual(globalRun.status, 0, `${profile} global exit code`);
-    assert(globalRun.output.includes(`Target skills directory: ${resolve(home, globalPath.slice(2))}`), `${profile} global path: ${globalRun.output}`);
+    assert(globalRun.output.includes(`Target skills directory: ${canonicalTarget(home, globalPath.slice(2))}`), `${profile} global path: ${globalRun.output}`);
   }
   assertEqual(readdirSync(project).length, 0, 'profile dry-runs must not write to project');
 });
