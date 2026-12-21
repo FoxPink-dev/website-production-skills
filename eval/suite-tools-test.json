@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-21T11:28:34.229Z",
+  "passed": 4,
+  "failed": 0,
+  "results": [
+    {
+      "name": "a11y-bad",
+      "ok": true,
+      "exitCode": 1,
+      "expectedExit": 1,
+      "missing": []
+    },
+    {
+      "name": "a11y-good",
+      "ok": true,
+      "exitCode": 0,
+      "expectedExit": 0,
+      "missing": []
+    },
+    {
+      "name": "seo-bad",
+      "ok": true,
+      "exitCode": 1,
+      "expectedExit": 1,
+      "missing": []
+    },
+    {
+      "name": "seo-good",
+      "ok": true,
+      "exitCode": 0,
+      "expectedExit": 0,
+      "missing": []
+    }
+  ]
+}

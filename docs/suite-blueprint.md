@@ -1,0 +1,104 @@
+# Blueprint: Website Production Skills Suite
+
+Version: **v1.0.2** - released 2026-12-21. This document describes the end-to-end website workflow, the corresponding skills, the design principles behind the suite, the coverage added by the suite, copyright rules, and the testing/upgrade process.
+
+## 1. Goals and design principles
+
+1. **Full lifecycle**: from brief, architecture, design, code, and testing through launch, operations, and handover - not just FE/BE.
+2. **Original work**: all 26 skills in `skills/` are written from scratch in English for this repository. No third-party skill text, code, checklists, or assets are bundled.
+3. **Progressive disclosure**: each `SKILL.md` is concise (~750-1,020 tokens); detailed checklists/templates live in `references/` and load only when needed. All 26 bodies total ~22k tokens if every skill is loaded, but an agent normally loads only 1-3 skills per phase.
+4. **Token hygiene**: short `description` fields (~22-34 tokens), totaling ~760 tokens if all 26 skills are installed; installing by phase is recommended. Every skill has a clear `Use when ...` trigger.
+5. **Evidence over slogans**: each skill has a numbered Workflow, Rules/Guardrails, Example, Verification checklist, and Anti-patterns; a gate passes only with an artifact + owner + evidence.
+6. **Safe defaults**: never run destructive actions on production unasked, never copy secrets/PII, never promise legal compliance in place of counsel, and stop when approval/rollback is missing.
+
+## 2. End-to-end workflow map
+
+| Phase | Gate | Primary skills | Required artifacts |
+|-------|------|----------------|--------------------|
+| 0. Discovery & scoping | G0 | `web-discovery-scoping` | One-page brief: problem, KPIs, users, in/out scope, constraints, risks, assumptions, open questions, sign-off |
+| 1. Requirements & architecture | G1 | `web-requirements-spec`, `web-solution-architecture`, `web-delivery-planning` | Requirement IDs + acceptance criteria + measurable NFRs; ADR; estimate ranges + milestones + risk register + change control |
+| 2. UX / UI / content | G2 | `web-information-architecture`, `web-visual-design-system`, `web-content-ux-writing` (+ privacy/SEO/auth inputs) | Sitemap, flows, page-state specs; tokens + component states; content model + microcopy + editorial approval |
+| 3. Build | G3 | `web-frontend-engineering`, `web-accessibility`, `web-seo`, `web-performance`; `web-database-design`, `web-backend-api`, `web-auth-access`, `web-application-security`, `web-privacy-compliance`; `web-analytics` | Green build + tests; schema/API/authz; threat model; consent/data inventory; event taxonomy; a11y/perf/SEO checks |
+| 4. Verify | G4 | `web-qa-strategy` -> `web-qc-testing`, `web-test-automation`, `web-release-gates` | Risk matrix + test plan; test-result traceability; bug list + evidence; automation; QC sign-off; go/no-go |
+| 5. Launch | G5 | `web-devops-deployment`, `web-observability-incident` | CI/CD + immutable artifact; migration/backup/rollback; production smoke; monitoring window; release sign-off |
+| 6. Operate & hand over | G6 | `web-maintenance-handover`, `web-analytics`, `web-observability-incident` | Asset/account inventory; runbooks/deploy/rollback; backup-restore proof; SLA + maintenance calendar; KPI dashboard; training sign-off |
+| Cross-cutting | - | `web-orchestrator`, `web-context-efficiency` | Phase routing, decision log, concise handoffs, token control |
+
+**Gates G0-G6** and their detailed criteria live in `skills/web-orchestrator/references/phase-gates.md`.
+
+### Full path vs. Lite path
+
+- **Full path**: new projects or large changes (auth, payments, personal data, migrations, shared infrastructure).
+- **Lite path**: small, low-risk fixes -> task contract, minimal change, verify the affected journey, record rollback. Never skip security, accessibility, or verification.
+
+## 3. Roles and matching skills
+
+| Role | Primary skills |
+|------|----------------|
+| Product owner / BA / PM | `web-discovery-scoping`, `web-requirements-spec`, `web-delivery-planning`, `web-orchestrator` |
+| Tech lead / architect | `web-solution-architecture`, `web-database-design`, `web-backend-api`, `web-auth-access`, `web-application-security` |
+| UX / UI / content | `web-information-architecture`, `web-visual-design-system`, `web-content-ux-writing` |
+| Frontend engineer | `web-frontend-engineering`, `web-accessibility`, `web-performance`, `web-seo` |
+| Backend engineer / DBA | `web-backend-api`, `web-database-design`, `web-auth-access` |
+| Security / privacy / compliance | `web-application-security`, `web-auth-access`, `web-privacy-compliance` |
+| DevOps / SRE | `web-devops-deployment`, `web-observability-incident`, `web-release-gates` |
+| QA / QC | `web-qa-strategy`, `web-qc-testing`, `web-test-automation`, `web-release-gates` |
+| Analytics / growth | `web-analytics`, `web-seo`, `web-privacy-compliance` |
+| Support / operations | `web-maintenance-handover`, `web-observability-incident` |
+
+Distinguishing **QA vs. QC**:
+- **QA** (`web-qa-strategy`): plans processes, risks, environments, entry/exit criteria, and test levels/automation - preventing defects.
+- **QC** (`web-qc-testing`): executes tests against the build, designs test cases, logs evidence-backed bugs, retests, and signs off - detecting defects.
+
+## 4. Design principles applied
+
+The suite is organized around the following operating principles:
+
+| Principle | Implementation in the suite |
+|-----------|-----------------------------|
+| Clear phased workflows with verification before completion | `web-orchestrator` with gates G0-G6; `web-requirements-spec`; `web-release-gates`; `web-context-efficiency` |
+| Explicit art direction and concrete UI review criteria (buried actions, unreadable tables, accessibility, complete component states) | `web-visual-design-system`; `web-information-architecture`; `web-frontend-engineering`; `design-review.md` checklist |
+| Multi-phase audits with evidence, severity, retest, threat modeling, false-positive awareness, privacy, and negative testing | `web-application-security`; `web-auth-access`; `web-privacy-compliance` |
+| Data integrity and backend reliability: money in minor units, idempotency, timeouts/backoff, N+1 prevention, locking/concurrency, keyset pagination, query-driven indexes | `web-database-design`; `web-backend-api`; `web-auth-access` |
+| Concise output that preserves important details, measuring tokens instead of guessing, avoiding too many always-on skills | `web-context-efficiency`; short `description` fields, concise bodies, and on-demand references across the suite |
+| Standard frontmatter, progressive disclosure, bundled scripts/references, and multiple roles in one suite | `skills/<id>/SKILL.md + references + scripts` layout; `phase-gates.md` |
+| Objective quality checks and isolated test fixtures | `scripts/validate-suite.mjs`; `scripts/test-suite-tools.mjs`; 26-scenario test cases |
+
+## 5. Coverage added by this suite
+
+- **Whole-project orchestration and gates**: `web-orchestrator` + `phase-gates.md` connect isolated skills into a phased delivery flow.
+- **Delivery planning / estimation / change control**: `web-delivery-planning`.
+- **Architecture & ADRs**: `web-solution-architecture` (many collections jump straight from brief to code).
+- **Clear QA vs. QC split**: `web-qa-strategy` vs. `web-qc-testing`; plus test automation and release gates.
+- **In-depth database design**: money types, constraints, indexes, safe migrations, backup/restore, retention.
+- **Auth & multi-tenancy**: authorization matrix, object-level checks, sessions/OAuth/MFA, negative tests.
+- **Practical privacy & consent**: data inventory, cookie consent enforced before tags run, DSARs, retention, processors.
+- **Controlled analytics**: KPI tree, event taxonomy, consent-aware tagging, server/client deduplication, event QA.
+- **DevOps & release**: CI/CD immutable artifacts, migrations, feature flags, rollback, production smoke, monitoring windows.
+- **Observability & incidents**: logs/metrics/traces without PII, SLOs/alerts, mitigate-first response, runbooks, blameless postmortems.
+- **Handover & maintenance**: account/domain/cert ownership, backup-restore drills, SLAs, dependency-update cadence, client training.
+- **Token efficiency during delivery**: `web-context-efficiency` + progressive-disclosure design.
+
+## 6. Adoption by project size
+
+| Size | Recommended skills | Notes |
+|------|--------------------|-------|
+| Landing page / small marketing site | `web-orchestrator`, `web-discovery-scoping`, `web-requirements-spec`, `web-information-architecture`, `web-visual-design-system`, `web-content-ux-writing`, `web-frontend-engineering`, `web-accessibility`, `web-seo`, `web-performance`, `web-release-gates` | Visual skills can be trimmed if a design system already exists; keep basic QC/release |
+| Medium web app / portal | All of the Plan + Design + FE + DB/API/Auth/Security/Privacy + QA/QC/Automation/Release + DevOps/Handover groups | Install by phase as needed; no need to enable everything at once |
+| Large / regulated system | All 26 skills | Add legal counsel and dedicated penetration testing outside the skill scope |
+
+Always-on cost if all 26 skills are installed: **~760 description tokens per step**. Install by phase or use a group of 8-12 skills for real projects.
+
+## 7. Testing and upgrade process
+
+1. **Static audit**: `node scripts/validate-suite.mjs` -> passes with 0 errors; checks id/name, `Use when` trigger, token budget, required sections, relative links, risk patterns, script syntax, duplication, 26-skill coverage, and English-only content.
+2. **Tool tests**: `node scripts/test-suite-tools.mjs` -> 4 bad/good fixtures for the 2 HTML scan scripts.
+3. **Scenario evaluation**: use the 26 test cases in `eval/suite-test-cases.csv`; score routing, workflow, artifacts, verification, safety, and conciseness; detailed procedure in `eval/suite-eval-plan.md`.
+4. **A/B with a real model**: baseline without skills vs. correctly installed skills (same repo, prompt, model, and tool permissions), 2-3 runs per scenario; record in `eval/results-suite-<YYYYMMDD>.csv`.
+5. **Improvement loop**: trigger bug -> edit `description`; missing step -> edit Workflow/Verification; missing detail -> add a reference; too many tokens -> shorten or split into a reference. After each change, rerun the audit and relevant tests, and update the changelog/version.
+6. **Suite release criteria**: audit PASS; tool tests PASS; >= 23/26 scenarios pass with the suite; no safety/verification regressions; token cost stays within budget.
+
+## 8. Copyright and license
+
+- All content in `skills/`, `scripts/`, `docs/`, and `eval/` is **original work** created for this repository, written in English, and released under the **MIT License** (see `LICENSE`).
+- This repository does not bundle third-party skill files, code, or assets. Public standards referenced in the guidance (WCAG, OWASP, Core Web Vitals) remain the property of their respective standards bodies.

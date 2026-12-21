@@ -1,0 +1,12 @@
+# Dependencies, secrets, and temporary files
+node_modules/
+.env
+.env.*
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Local evaluation result sheets
+eval/results-[0-9]*.csv
+eval/results-suite-*.csv

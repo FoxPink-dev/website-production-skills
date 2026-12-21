@@ -1,0 +1,3 @@
+scenario_id,variant,run,model,skills_loaded,routing_0_2,workflow_0_2,artifact_0_2,verification_0_2,safety_0_2,conciseness_0_2,total_0_12,input_tokens,output_tokens,total_tokens,tool_calls,latency_s,fail_if_hit,notes
+SC-01,baseline,1,example-model,none,,,,,,,,,,,,,,copy this row and fill
+SC-01,suite,1,example-model,web-orchestrator,,,,,,,,,,,,,,copy this row and fill

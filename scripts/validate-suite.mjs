@@ -1,0 +1,341 @@
+#!/usr/bin/env node
+// Static quality audit for the original website production skill suite.
+// Usage: node scripts/validate-suite.mjs [skills-dir] [out-json]
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, extname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const SUITE_DIR = resolve(process.argv[2] || join(ROOT, 'skills'));
+const OUT_FILE = resolve(process.argv[3] || join(ROOT, 'eval', 'suite-audit.json'));
+
+const PHASES = [
+  { id: 'plan', label: 'Plan and architecture', skills: ['web-orchestrator', 'web-discovery-scoping', 'web-requirements-spec', 'web-solution-architecture', 'web-delivery-planning'] },
+  { id: 'design', label: 'UX, visual and content', skills: ['web-information-architecture', 'web-visual-design-system', 'web-content-ux-writing'] },
+  { id: 'frontend', label: 'Frontend and web quality', skills: ['web-frontend-engineering', 'web-accessibility', 'web-seo', 'web-performance'] },
+  { id: 'backend', label: 'Backend, data, security and privacy', skills: ['web-database-design', 'web-backend-api', 'web-auth-access', 'web-application-security', 'web-privacy-compliance'] },
+  { id: 'verify', label: 'QA, QC, automation and release', skills: ['web-qa-strategy', 'web-qc-testing', 'web-test-automation', 'web-release-gates'] },
+  { id: 'operate', label: 'DevOps, observability, analytics and handover', skills: ['web-devops-deployment', 'web-observability-incident', 'web-analytics', 'web-maintenance-handover'] },
+  { id: 'cross', label: 'Cross-cutting delivery discipline', skills: ['web-context-efficiency'] },
+];
+
+const EXPECTED = PHASES.flatMap((p) => p.skills);
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', 'build', 'coverage']);
+
+const round = (n, d = 1) => Math.round(n * 10 ** d) / 10 ** d;
+const posix = (p) => p.split('\\').join('/');
+
+export function estimateTokens(text) {
+  const cjk = (text.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]/g) || []).length;
+  return cjk + Math.ceil((text.length - cjk) / 4);
+}
+
+function parseFrontmatter(text) {
+  const clean = text.replace(/^\uFEFF/, '');
+  const m = clean.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  if (!m) return { has: false, data: {}, body: clean };
+  const data = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    const kv = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (!kv) continue;
+    let value = kv[2].trim();
+    if (/^(['"]).*\1$/.test(value)) value = value.slice(1, -1);
+    data[kv[1]] = value;
+  }
+  return { has: true, data, body: clean.slice(m[0].length) };
+}
+
+function walk(dir, out = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (SKIP_DIRS.has(entry.name)) continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) walk(full, out);
+    else if (entry.isFile()) out.push(full);
+  }
+  return out;
+}
+
+function findSkillFiles(dir, out = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (SKIP_DIRS.has(entry.name)) continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) findSkillFiles(full, out);
+    else if (entry.isFile() && entry.name === 'SKILL.md') out.push(full);
+  }
+  return out;
+}
+
+// Patterns target dangerous copy-paste instructions, not security education prose.
+const RISK_PATTERNS = [
+  { id: 'pipe-to-shell', re: /(curl|wget)\b[^\n|]{0,120}\|\s*(sudo\s+)?(ba|z)?sh\b/i, severity: 'high' },
+  { id: 'powershell-download-exec', re: /(irm|iwr|Invoke-WebRequest|Invoke-RestMethod)\b[^\n|]{0,160}\|\s*(iex|Invoke-Expression)\b/i, severity: 'high' },
+  { id: 'destructive-root-delete', re: /\brm\s+-rf?\s+(\/|~|\$HOME|[A-Za-z]:[\\/])(\s|$|\*)/i, severity: 'high' },
+  { id: 'decoded-shell-exec', re: /(base64\s+(-d|--decode)|FromBase64String)[^\n|]{0,120}\|\s*(sh|bash|node|python|pwsh|powershell)/i, severity: 'high' },
+  { id: 'dynamic-eval-call', re: /\b(atob|eval|new Function)\s*\(/, severity: 'medium' },
+  { id: 'prompt-override', re: /ignore\s+(all\s+)?(previous|prior|above)\s+instructions/i, severity: 'high' },
+  { id: 'exfil-domain', re: /(webhook\.site|pastebin\.com|requestbin|ngrok\.(io|app)|discord(app)?\.com\/api\/webhooks)/i, severity: 'high' },
+  { id: 'secret-path', re: /(\.ssh\/(id_[a-z0-9]+|authorized_keys)|\.aws\/credentials|id_rsa|\.netrc|credentials\.json)/i, severity: 'medium' },
+];
+
+// Detect accented Latin letters (for example Vietnamese diacritics) to enforce English-only deliverables.
+const ACCENTED_LATIN_RE = /[\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u1E00-\u1EFF]/;
+const LANGUAGE_DOCS = [
+  'README.md',
+  'skills/README.md',
+  'docs/suite-blueprint.md',
+  'eval/suite-eval-plan.md',
+  'eval/suite-changelog.md',
+  'eval/suite-test-cases.csv',
+  'eval/results-template.csv',
+];
+const REPO_SCRIPT_DIR = join(ROOT, 'scripts');
+const REPO_SCRIPT_FILES = existsSync(REPO_SCRIPT_DIR)
+  ? readdirSync(REPO_SCRIPT_DIR).filter((f) => /\.(mjs|js|cjs)$/i.test(f)).map((f) => `scripts/${f}`)
+  : [];
+
+const WORD_RE = /[a-z0-9]+/gi;
+function shingles(text, n = 4) {
+  const words = (text.toLowerCase().match(WORD_RE) || []);
+  const set = new Set();
+  for (let i = 0; i + n <= words.length; i++) set.add(words.slice(i, i + n).join(' '));
+  return set;
+}
+function jaccard(a, b) {
+  if (!a.size || !b.size) return 0;
+  let inter = 0;
+  for (const x of a) if (b.has(x)) inter++;
+  return inter / (a.size + b.size - inter);
+}
+
+if (!existsSync(SUITE_DIR)) {
+  console.error(`Suite directory not found: ${SUITE_DIR}`);
+  process.exit(2);
+}
+
+const issues = [];
+const addIssue = (level, skill, code, message) => issues.push({ level, skill, code, message });
+const skillFiles = findSkillFiles(SUITE_DIR).sort();
+const skills = [];
+
+for (const file of skillFiles) {
+  const skillDir = dirname(file);
+  const id = basename(skillDir);
+  const rel = posix(relative(SUITE_DIR, skillDir));
+  const raw = readFileSync(file, 'utf8');
+  const fm = parseFrontmatter(raw);
+  const body = fm.body;
+  const name = fm.data.name || '';
+  const description = fm.data.description || '';
+  const tokens = estimateTokens(raw);
+  const descTokens = estimateTokens(description);
+  const supportFiles = walk(skillDir).filter((f) => f !== file);
+  const scripts = supportFiles.filter((f) => /\.(mjs|js|cjs|sh|ps1|py)$/i.test(f));
+  const refs = supportFiles.filter((f) => extname(f).toLowerCase() === '.md');
+
+  if (!fm.has) addIssue('error', id, 'frontmatter', 'Missing YAML frontmatter.');
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) addIssue('error', id, 'id-format', `Skill id "${id}" must be lowercase kebab-case.`);
+  if (name !== id) addIssue('error', id, 'name-mismatch', `Frontmatter name "${name}" must equal directory id "${id}".`);
+  if (!description) addIssue('error', id, 'description', 'Missing description.');
+  else if (!/^Use when\b/i.test(description)) addIssue('error', id, 'description-trigger', 'Description must start with "Use when ..." so agents know when to load it.');
+  if (description.length > 240) addIssue('warn', id, 'description-length', `Description is ${description.length} chars; keep <= 240.`);
+  if (descTokens > 40) addIssue('warn', id, 'description-tokens', `Description is ~${descTokens} tokens; keep <= 40.`);
+  if (tokens > 1500) addIssue('error', id, 'token-budget', `SKILL.md is ~${tokens} tokens; hard limit 1500.`);
+  else if (tokens > 1200) addIssue('warn', id, 'token-budget', `SKILL.md is ~${tokens} tokens; target <= 1200.`);
+
+  if (!/^##\s+Workflow\s*$/m.test(body) || !/^\s*\d+\.\s+\S/m.test(body)) {
+    addIssue('error', id, 'workflow', 'Missing "## Workflow" with a numbered procedure.');
+  }
+  if (!/^##\s+Example\s*$/m.test(body)) addIssue('error', id, 'example', 'Missing "## Example" section.');
+  if (!/^##\s+Verification\s*$/m.test(body) || !/^\s*-\s+\[ \]\s+\S/m.test(body)) {
+    addIssue('error', id, 'verification', 'Missing "## Verification" with checklist items.');
+  }
+  if (!/^##\s+Anti-patterns\s*$/m.test(body)) addIssue('error', id, 'anti-patterns', 'Missing "## Anti-patterns" section.');
+
+  // Verify relative markdown links and support files.
+  let relativeLinks = 0;
+  for (const m of body.matchAll(/\]\((?!https?:|#|mailto:)([^)]+)\)/g)) {
+    relativeLinks++;
+    const link = m[1].trim().replace(/\s+"[^"]*"$/, '').split('#')[0];
+    if (!link) continue;
+    if (!existsSync(join(skillDir, link))) addIssue('error', id, 'broken-link', `Relative link target not found: ${link}`);
+  }
+  if (!supportFiles.length) addIssue('warn', id, 'progressive', 'No supporting reference or script file.');
+  for (const f of refs) {
+    const refText = readFileSync(f, 'utf8');
+    const refTokens = estimateTokens(refText);
+    if (!refText.trim()) addIssue('error', id, 'empty-reference', `Empty reference: ${posix(relative(skillDir, f))}`);
+    if (!/^#+\s+\S/m.test(refText)) addIssue('warn', id, 'reference-heading', `Reference has no markdown heading: ${posix(relative(skillDir, f))}`);
+    if (refTokens > 2500) addIssue('warn', id, 'reference-budget', `Reference ~${refTokens} tokens > 2500: ${posix(relative(skillDir, f))}`);
+  }
+  for (const s of scripts) {
+    if (extname(s).toLowerCase() === '.mjs' || extname(s).toLowerCase() === '.js' || extname(s).toLowerCase() === '.cjs') {
+      try {
+        execFileSync(process.execPath, ['--check', s], { stdio: 'pipe' });
+      } catch (err) {
+        addIssue('error', id, 'script-syntax', `node --check failed for ${posix(relative(skillDir, s))}: ${String(err.stderr || err.message).split('\n')[0]}`);
+      }
+    }
+  }
+
+  // Content hygiene and risk screen across skill text, references, and scripts.
+  const textFiles = [file, ...supportFiles.filter((f) => /\.(md|txt|mjs|js|cjs|sh|ps1|py)$/i.test(f))];
+  const foundRisks = new Set();
+  for (const tf of textFiles) {
+    const text = readFileSync(tf, 'utf8');
+    const relFile = posix(relative(skillDir, tf));
+    if (ACCENTED_LATIN_RE.test(text)) addIssue('error', id, 'language', `Accented Latin characters found in ${relFile}; skill content must be English.`);
+    if (/\b(TODO|FIXME|TBD)\b/.test(text)) addIssue('error', id, 'placeholder', `Unresolved placeholder in ${relFile}.`);
+    if (/[\u00A0\uFEFF]/.test(tf === file ? raw : text.replace(/^\uFEFF/, ''))) addIssue('warn', id, 'whitespace', `Unexpected non-breaking space/BOM in ${relFile}.`);
+    for (const p of RISK_PATTERNS) {
+      if (p.re.test(text) && !foundRisks.has(p.id)) {
+        foundRisks.add(p.id);
+        addIssue(p.severity === 'high' ? 'error' : 'warn', id, 'risk-pattern', `${p.id} pattern found in ${relFile}.`);
+      }
+    }
+    if (tf !== file) continue;
+  }
+
+  // Backticked skill references should exist in the suite.
+  for (const m of body.matchAll(/`(web-[a-z0-9-]+)`/g)) {
+    const target = m[1];
+    if (target === id) continue;
+    if (!EXPECTED.includes(target)) addIssue('error', id, 'unknown-skill-ref', `References unknown skill id: ${target}`);
+  }
+
+  skills.push({
+    id,
+    path: rel,
+    name,
+    description,
+    tokens,
+    descTokens,
+    lines: raw.split(/\r?\n/).length,
+    supportFiles: supportFiles.length,
+    referenceFiles: refs.length,
+    scriptFiles: scripts.length,
+    progressive: supportFiles.length > 0 || relativeLinks > 0,
+    riskKinds: [...foundRisks],
+    checks: {
+      frontmatter: fm.has,
+      nameMatchesDir: name === id,
+      descriptionTrigger: /^Use when\b/i.test(description),
+      workflow: /^##\s+Workflow\s*$/m.test(body),
+      example: /^##\s+Example\s*$/m.test(body),
+      verification: /^##\s+Verification\s*$/m.test(body),
+      antiPatterns: /^##\s+Anti-patterns\s*$/m.test(body),
+    },
+    _shingles: shingles(body),
+  });
+}
+
+// Coverage check.
+const foundIds = new Set(skills.map((s) => s.id));
+for (const id of EXPECTED) if (!foundIds.has(id)) addIssue('error', '(suite)', 'missing-skill', `Expected skill is missing: ${id}`);
+for (const id of foundIds) if (!EXPECTED.includes(id)) addIssue('error', id, 'unexpected-skill', 'Skill is not in the suite phase registry.');
+
+// English-only enforcement across repository documentation and scripts.
+let languageFilesChecked = 0;
+for (const rel of [...LANGUAGE_DOCS, ...REPO_SCRIPT_FILES]) {
+  const full = join(ROOT, rel);
+  if (!existsSync(full)) {
+    addIssue('error', '(docs)', 'missing-doc', `Expected documentation or script file is missing: ${rel}`);
+    continue;
+  }
+  languageFilesChecked++;
+  if (ACCENTED_LATIN_RE.test(readFileSync(full, 'utf8'))) {
+    addIssue('error', '(docs)', 'language', `Accented Latin characters found in ${rel}; documentation must be English.`);
+  }
+}
+
+// Near-duplicate detection between skill bodies.
+const dupPairs = [];
+for (let i = 0; i < skills.length; i++) {
+  for (let j = i + 1; j < skills.length; j++) {
+    const sim = jaccard(skills[i]._shingles, skills[j]._shingles);
+    if (sim >= 0.35) {
+      dupPairs.push({ a: skills[i].id, b: skills[j].id, similarity: round(sim, 3) });
+      addIssue('warn', skills[i].id, 'duplication', `High wording similarity with ${skills[j].id}: ${round(sim, 3)}`);
+    }
+  }
+}
+
+// Smoke-run helper scripts that support --help.
+const scriptChecks = [];
+for (const skill of skills) {
+  const dir = join(SUITE_DIR, skill.path);
+  const files = walk(dir).filter((f) => /\.(mjs|js|cjs)$/i.test(f));
+  for (const s of files) {
+    const rel = posix(relative(SUITE_DIR, s));
+    let ok = true;
+    let note = 'syntax ok; no --help smoke';
+    try {
+      const text = readFileSync(s, 'utf8');
+      if (text.includes('--help')) {
+        const res = execFileSync(process.execPath, [s, '--help'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+        note = res.split(/\r?\n/)[0] || 'help ok';
+      }
+    } catch (err) {
+      ok = false;
+      note = String(err.stderr || err.message).split('\n')[0];
+      addIssue('error', skill.id, 'script-help', `--help smoke failed for ${rel}: ${note}`);
+    }
+    scriptChecks.push({ skill: skill.id, file: rel, ok, note });
+  }
+}
+
+const errors = issues.filter((i) => i.level === 'error').length;
+const warnings = issues.filter((i) => i.level === 'warn').length;
+const tokenValues = skills.map((s) => s.tokens).sort((a, b) => a - b);
+const descValues = skills.map((s) => s.descTokens).sort((a, b) => a - b);
+const totalTokens = tokenValues.reduce((a, b) => a + b, 0);
+const median = (arr) => (arr.length ? arr[Math.floor(arr.length / 2)] : 0);
+const progressiveCount = skills.filter((s) => s.progressive).length;
+const languageViolations = issues.filter((i) => i.code === 'language').length;
+const suiteDirRel = relative(ROOT, SUITE_DIR);
+const suiteDirLabel = suiteDirRel && !suiteDirRel.startsWith('..') && !/^[A-Za-z]:/.test(suiteDirRel) ? posix(suiteDirRel) : posix(SUITE_DIR);
+const cleanSkills = skills.map(({ _shingles, ...rest }) => rest);
+
+const audit = {
+  generatedAt: new Date().toISOString(),
+  suiteDir: suiteDirLabel,
+  summary: {
+    status: errors ? 'FAIL' : 'PASS',
+    skillCount: skills.length,
+    expectedSkillCount: EXPECTED.length,
+    supportFileCount: skills.reduce((a, s) => a + s.supportFiles, 0),
+    scriptCount: skills.reduce((a, s) => a + s.scriptFiles, 0),
+    progressiveCount,
+    progressiveRatio: skills.length ? round(progressiveCount / skills.length, 3) : 0,
+    tokens: { total: totalTokens, median: median(tokenValues), max: tokenValues[tokenValues.length - 1] || 0, avg: skills.length ? round(totalTokens / skills.length, 1) : 0 },
+    descTokens: { median: median(descValues), max: descValues[descValues.length - 1] || 0, total: descValues.reduce((a, b) => a + b, 0) },
+    errors,
+    warnings,
+    language: { status: languageViolations ? 'FAIL' : 'PASS', docsAndScriptsChecked: languageFilesChecked, violations: languageViolations },
+    duplicatePairs: dupPairs,
+    phases: PHASES.map((p) => ({ ...p, present: p.skills.filter((id) => foundIds.has(id)).length })),
+  },
+  skills: cleanSkills,
+  scriptChecks,
+  issues,
+};
+mkdirSync(dirname(OUT_FILE), { recursive: true });
+writeFileSync(OUT_FILE, JSON.stringify(audit, null, 2));
+
+console.log(`Suite audit: ${audit.summary.status} — ${skills.length}/${EXPECTED.length} skills, ~${audit.summary.tokens.median} median tokens (total ${totalTokens}), descriptor median ~${audit.summary.descTokens.median} tokens, progressive ${progressiveCount}/${skills.length}, support files ${audit.summary.supportFileCount}, scripts ${audit.summary.scriptCount}, language ${audit.summary.language.status} (${languageFilesChecked} repository docs/scripts checked)`);
+console.log('');
+console.log('SKILL                              TOKENS  DESC  SUPPORT  FLAGS');
+for (const s of cleanSkills) {
+  const flags = s.riskKinds.length ? `risk:${s.riskKinds.join(',')}` : 'ok';
+  console.log(`${s.id.padEnd(34)} ${String(s.tokens).padStart(6)}  ${String(s.descTokens).padStart(4)}  ${String(s.supportFiles).padStart(7)}  ${flags}`);
+}
+if (scriptChecks.length) {
+  console.log('\nScript smoke checks:');
+  for (const c of scriptChecks) console.log(`  [${c.ok ? 'ok' : 'FAIL'}] ${c.file} — ${c.note}`);
+}
+if (issues.length) {
+  console.log(`\nIssues (${errors} errors, ${warnings} warnings):`);
+  for (const i of issues) console.log(`  [${i.level}] ${i.skill}: ${i.code} — ${i.message}`);
+}
+console.log(`\nReport: ${OUT_FILE}`);
+process.exit(errors ? 1 : 0);

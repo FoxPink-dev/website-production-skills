@@ -1,0 +1,724 @@
+{
+  "generatedAt": "2026-12-21T11:28:33.978Z",
+  "suiteDir": "skills",
+  "summary": {
+    "status": "PASS",
+    "skillCount": 26,
+    "expectedSkillCount": 26,
+    "supportFileCount": 28,
+    "scriptCount": 2,
+    "progressiveCount": 26,
+    "progressiveRatio": 1,
+    "tokens": {
+      "total": 21995,
+      "median": 853,
+      "max": 1021,
+      "avg": 846
+    },
+    "descTokens": {
+      "median": 29,
+      "max": 34,
+      "total": 760
+    },
+    "errors": 0,
+    "warnings": 0,
+    "language": {
+      "status": "PASS",
+      "docsAndScriptsChecked": 10,
+      "violations": 0
+    },
+    "duplicatePairs": [],
+    "phases": [
+      {
+        "id": "plan",
+        "label": "Plan and architecture",
+        "skills": [
+          "web-orchestrator",
+          "web-discovery-scoping",
+          "web-requirements-spec",
+          "web-solution-architecture",
+          "web-delivery-planning"
+        ],
+        "present": 5
+      },
+      {
+        "id": "design",
+        "label": "UX, visual and content",
+        "skills": [
+          "web-information-architecture",
+          "web-visual-design-system",
+          "web-content-ux-writing"
+        ],
+        "present": 3
+      },
+      {
+        "id": "frontend",
+        "label": "Frontend and web quality",
+        "skills": [
+          "web-frontend-engineering",
+          "web-accessibility",
+          "web-seo",
+          "web-performance"
+        ],
+        "present": 4
+      },
+      {
+        "id": "backend",
+        "label": "Backend, data, security and privacy",
+        "skills": [
+          "web-database-design",
+          "web-backend-api",
+          "web-auth-access",
+          "web-application-security",
+          "web-privacy-compliance"
+        ],
+        "present": 5
+      },
+      {
+        "id": "verify",
+        "label": "QA, QC, automation and release",
+        "skills": [
+          "web-qa-strategy",
+          "web-qc-testing",
+          "web-test-automation",
+          "web-release-gates"
+        ],
+        "present": 4
+      },
+      {
+        "id": "operate",
+        "label": "DevOps, observability, analytics and handover",
+        "skills": [
+          "web-devops-deployment",
+          "web-observability-incident",
+          "web-analytics",
+          "web-maintenance-handover"
+        ],
+        "present": 4
+      },
+      {
+        "id": "cross",
+        "label": "Cross-cutting delivery discipline",
+        "skills": [
+          "web-context-efficiency"
+        ],
+        "present": 1
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "web-accessibility",
+      "path": "web-accessibility",
+      "name": "web-accessibility",
+      "description": "Use when designing, implementing, or auditing WCAG 2.2 AA accessibility for a website.",
+      "tokens": 899,
+      "descTokens": 22,
+      "lines": 51,
+      "supportFiles": 2,
+      "referenceFiles": 1,
+      "scriptFiles": 1,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-analytics",
+      "path": "web-analytics",
+      "name": "web-analytics",
+      "description": "Use when defining KPIs, analytics event taxonomy, conversion tracking, consent-aware tags, UTM rules, or dashboards.",
+      "tokens": 851,
+      "descTokens": 29,
+      "lines": 50,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-application-security",
+      "path": "web-application-security",
+      "name": "web-application-security",
+      "description": "Use when threat modeling, security-reviewing, or hardening a website across OWASP risks, secrets, headers, uploads, and dependencies.",
+      "tokens": 926,
+      "descTokens": 34,
+      "lines": 50,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-auth-access",
+      "path": "web-auth-access",
+      "name": "web-auth-access",
+      "description": "Use when implementing login, sessions, OAuth, MFA, roles, multi-tenancy, or auditing access control.",
+      "tokens": 823,
+      "descTokens": 25,
+      "lines": 46,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-backend-api",
+      "path": "web-backend-api",
+      "name": "web-backend-api",
+      "description": "Use when designing or implementing website APIs, server logic, validation, integrations, jobs, caching, or backend reliability.",
+      "tokens": 867,
+      "descTokens": 32,
+      "lines": 48,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-content-ux-writing",
+      "path": "web-content-ux-writing",
+      "name": "web-content-ux-writing",
+      "description": "Use when planning website content, UX microcopy, CMS content models, editorial workflows, or localisation.",
+      "tokens": 751,
+      "descTokens": 27,
+      "lines": 53,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-context-efficiency",
+      "path": "web-context-efficiency",
+      "name": "web-context-efficiency",
+      "description": "Use when a website task spans many files or long sessions and needs less token waste, re-reading, and context drift.",
+      "tokens": 862,
+      "descTokens": 29,
+      "lines": 51,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-database-design",
+      "path": "web-database-design",
+      "name": "web-database-design",
+      "description": "Use when designing website data models, schemas, indexes, migrations, retention, or reviewing database performance.",
+      "tokens": 873,
+      "descTokens": 29,
+      "lines": 50,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-delivery-planning",
+      "path": "web-delivery-planning",
+      "name": "web-delivery-planning",
+      "description": "Use when estimating website work, sequencing milestones, planning sprints or releases, or controlling scope changes.",
+      "tokens": 786,
+      "descTokens": 29,
+      "lines": 49,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-devops-deployment",
+      "path": "web-devops-deployment",
+      "name": "web-devops-deployment",
+      "description": "Use when setting up environments, CI/CD pipelines, hosting, secrets, caching/CDN, backups, or deployment automation for a website.",
+      "tokens": 868,
+      "descTokens": 33,
+      "lines": 53,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-discovery-scoping",
+      "path": "web-discovery-scoping",
+      "name": "web-discovery-scoping",
+      "description": "Use when clarifying a website idea, stakeholder goals, target users, scope, constraints, risks, or success metrics.",
+      "tokens": 677,
+      "descTokens": 29,
+      "lines": 49,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-frontend-engineering",
+      "path": "web-frontend-engineering",
+      "name": "web-frontend-engineering",
+      "description": "Use when implementing website UI, components, routing, forms, data fetching, responsive behavior, or build setup.",
+      "tokens": 955,
+      "descTokens": 29,
+      "lines": 56,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-information-architecture",
+      "path": "web-information-architecture",
+      "name": "web-information-architecture",
+      "description": "Use when planning website pages, navigation, user flows, content hierarchy, or wireframe requirements.",
+      "tokens": 804,
+      "descTokens": 26,
+      "lines": 53,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-maintenance-handover",
+      "path": "web-maintenance-handover",
+      "name": "web-maintenance-handover",
+      "description": "Use when handing over a finished website, planning maintenance, dependency updates, runbooks, backups, or post-launch support.",
+      "tokens": 829,
+      "descTokens": 32,
+      "lines": 48,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-observability-incident",
+      "path": "web-observability-incident",
+      "name": "web-observability-incident",
+      "description": "Use when instrumenting logs, metrics, traces, alerts/SLOs, writing runbooks, or handling production incidents.",
+      "tokens": 853,
+      "descTokens": 28,
+      "lines": 48,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-orchestrator",
+      "path": "web-orchestrator",
+      "name": "web-orchestrator",
+      "description": "Use when starting or coordinating a website project, selecting delivery skills, or checking phase gates.",
+      "tokens": 1021,
+      "descTokens": 26,
+      "lines": 60,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-performance",
+      "path": "web-performance",
+      "name": "web-performance",
+      "description": "Use when setting performance budgets, diagnosing slow pages, or optimizing Core Web Vitals and frontend/backend latency.",
+      "tokens": 918,
+      "descTokens": 30,
+      "lines": 51,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-privacy-compliance",
+      "path": "web-privacy-compliance",
+      "name": "web-privacy-compliance",
+      "description": "Use when mapping personal data, consent and cookies, retention, third parties, privacy notices, or data subject requests.",
+      "tokens": 964,
+      "descTokens": 31,
+      "lines": 47,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-qa-strategy",
+      "path": "web-qa-strategy",
+      "name": "web-qa-strategy",
+      "description": "Use when planning quality assurance, test levels, environments, test data, risk coverage, or entry and exit criteria.",
+      "tokens": 776,
+      "descTokens": 30,
+      "lines": 48,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-qc-testing",
+      "path": "web-qc-testing",
+      "name": "web-qc-testing",
+      "description": "Use when executing functional and regression website tests, designing test cases, reporting bugs, or signing off a build.",
+      "tokens": 818,
+      "descTokens": 31,
+      "lines": 48,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-release-gates",
+      "path": "web-release-gates",
+      "name": "web-release-gates",
+      "description": "Use when preparing a release, go/no-go decision, production smoke test, rollback plan, or post-deploy verification.",
+      "tokens": 856,
+      "descTokens": 29,
+      "lines": 47,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-requirements-spec",
+      "path": "web-requirements-spec",
+      "name": "web-requirements-spec",
+      "description": "Use when turning a website brief into user stories, acceptance criteria, non-functional requirements, or a definition of ready.",
+      "tokens": 766,
+      "descTokens": 32,
+      "lines": 50,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-seo",
+      "path": "web-seo",
+      "name": "web-seo",
+      "description": "Use when planning or auditing technical SEO, metadata, structured data, crawlability, or content indexation.",
+      "tokens": 814,
+      "descTokens": 27,
+      "lines": 48,
+      "supportFiles": 2,
+      "referenceFiles": 1,
+      "scriptFiles": 1,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-solution-architecture",
+      "path": "web-solution-architecture",
+      "name": "web-solution-architecture",
+      "description": "Use when choosing a website stack, defining system boundaries, integrations, hosting, or recording architecture decisions.",
+      "tokens": 746,
+      "descTokens": 31,
+      "lines": 49,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-test-automation",
+      "path": "web-test-automation",
+      "name": "web-test-automation",
+      "description": "Use when adding automated tests, E2E smoke suites, CI test stages, fixtures, or reducing flaky tests for a website.",
+      "tokens": 857,
+      "descTokens": 29,
+      "lines": 52,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    },
+    {
+      "id": "web-visual-design-system",
+      "path": "web-visual-design-system",
+      "name": "web-visual-design-system",
+      "description": "Use when setting visual direction, design tokens, component styles, responsive layouts, or reviewing UI for generic AI slop.",
+      "tokens": 835,
+      "descTokens": 31,
+      "lines": 51,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "descriptionTrigger": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true
+      }
+    }
+  ],
+  "scriptChecks": [
+    {
+      "skill": "web-accessibility",
+      "file": "web-accessibility/scripts/scan-html-a11y.mjs",
+      "ok": true,
+      "note": "Usage: node scan-html-a11y.mjs <file-or-dir> [...]"
+    },
+    {
+      "skill": "web-seo",
+      "file": "web-seo/scripts/scan-html-seo.mjs",
+      "ok": true,
+      "note": "Usage: node scan-html-seo.mjs <file-or-dir> [...]"
+    }
+  ],
+  "issues": []
+}
