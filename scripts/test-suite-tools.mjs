@@ -11,6 +11,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const A11Y = join(ROOT, 'skills', 'web-accessibility', 'scripts', 'scan-html-a11y.mjs');
 const SEO = join(ROOT, 'skills', 'web-seo', 'scripts', 'scan-html-seo.mjs');
 const TRACKERS = join(ROOT, 'skills', 'web-privacy-compliance', 'scripts', 'scan-trackers.mjs');
+const BUDGET = join(ROOT, 'skills', 'web-performance', 'scripts', 'check-budget.mjs');
 
 const BAD_HTML = `<!doctype html>
 <html>
@@ -54,8 +55,12 @@ const badFile = join(workDir, 'bad.html');
 const goodFile = join(workDir, 'good.html');
 const trackerBadFile = join(workDir, 'trackers-bad.html');
 const trackerGoodFile = join(workDir, 'trackers-good.html');
+const lighthouseGoodFile = join(workDir, 'lighthouse-good.json');
+const lighthouseBadFile = join(workDir, 'lighthouse-bad.json');
 writeFileSync(badFile, BAD_HTML, 'utf8');
 writeFileSync(goodFile, GOOD_HTML, 'utf8');
+writeFileSync(lighthouseGoodFile, JSON.stringify({ audits: { 'largest-contentful-paint': { numericValue: 1800 }, 'cumulative-layout-shift': { numericValue: 0.05 }, 'total-blocking-time': { numericValue: 120 }, 'total-byte-weight': { numericValue: 900000 } } }), 'utf8');
+writeFileSync(lighthouseBadFile, JSON.stringify({ audits: { 'largest-contentful-paint': { numericValue: 5200 }, 'cumulative-layout-shift': { numericValue: 0.35 }, 'total-blocking-time': { numericValue: 700 }, 'total-byte-weight': { numericValue: 2500000 } } }), 'utf8');
 writeFileSync(trackerBadFile, `<!doctype html>
 <html lang="en">
 <head>
@@ -103,6 +108,8 @@ const cases = [
   { name: 'trackers-bad', script: TRACKERS, file: trackerBadFile, expectStatus: 1, expect: ['Google Analytics (gtag)', 'Meta Pixel', 'NOT consent-gated'] },
   { name: 'trackers-good', script: TRACKERS, file: trackerGoodFile, expectStatus: 0, expect: ['consent-gated'] },
   { name: 'trackers-clean', script: TRACKERS, file: goodFile, expectStatus: 0, expect: ['0 tracker hit(s)'] },
+  { name: 'budget-good', script: BUDGET, file: lighthouseGoodFile, expectStatus: 0, expect: ['within budget'] },
+  { name: 'budget-bad', script: BUDGET, file: lighthouseBadFile, expectStatus: 1, expect: ['LCP', 'CLS', 'OVER', '4 metric(s) over budget'] },
 ];
 
 const results = [];

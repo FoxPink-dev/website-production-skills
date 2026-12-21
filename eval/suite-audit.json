@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-21T13:13:45.417Z",
+  "generatedAt": "2026-12-21T13:15:56.805Z",
   "suiteDir": "skills",
   "summary": {
     "status": "PASS",
     "skillCount": 27,
     "expectedSkillCount": 27,
-    "supportFileCount": 38,
-    "scriptCount": 3,
+    "supportFileCount": 39,
+    "scriptCount": 4,
     "progressiveCount": 27,
     "progressiveRatio": 1,
     "tokens": {
-      "total": 27128,
+      "total": 27153,
       "median": 986,
       "max": 1196,
-      "avg": 1004.7
+      "avg": 1005.7
     },
     "descTokens": {
       "median": 48,
@@ -565,12 +565,12 @@
       "path": "web-performance",
       "name": "web-performance",
       "description": "Use when setting performance budgets, diagnosing slow pages, or optimizing Core Web Vitals and frontend/backend latency. Skip for accessibility, SEO metadata, functional correctness, or capacity planning.",
-      "tokens": 1068,
+      "tokens": 1093,
       "descTokens": 51,
       "lines": 58,
-      "supportFiles": 1,
+      "supportFiles": 2,
       "referenceFiles": 1,
-      "scriptFiles": 0,
+      "scriptFiles": 1,
       "progressive": true,
       "riskKinds": [],
       "checks": {
@@ -827,6 +827,12 @@
       "file": "web-accessibility/scripts/scan-html-a11y.mjs",
       "ok": true,
       "note": "Usage: node scan-html-a11y.mjs <file-or-dir> [...]"
+    },
+    {
+      "skill": "web-performance",
+      "file": "web-performance/scripts/check-budget.mjs",
+      "ok": true,
+      "note": "Check a Lighthouse JSON report against performance budgets."
     },
     {
       "skill": "web-privacy-compliance",

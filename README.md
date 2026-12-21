@@ -2,15 +2,15 @@
 
 An original suite of **27 Agent Skills** for delivering websites end to end: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance. Repository content is written in English.
 
-- **Version**: v1.6.0 (2026-12-21)
+- **Version**: v1.7.0 (2026-12-21)
 - **License**: MIT (see [`LICENSE`](LICENSE))
-- **Coverage**: 27 skills in 7 groups, 35 reference checklists/templates, and 3 zero-dependency scanners (38 support files)
+- **Coverage**: 27 skills in 7 groups, 35 reference checklists/templates, and 4 zero-dependency scanners (39 support files)
 - **Multi-agent support**: 24 built-in installer profiles, aliases, project/global scopes, `--dest` fallback for any other client, plus `--dry-run`, `--verify`, and verified atomic replacement
 - **Token profile**: median ~986 tokens per `SKILL.md` (max ~1,196), ~48-token median and ~59-token maximum description, ~1,299 always-on description tokens per step if all 26 skills are installed (est.)
 - **Trigger hygiene**: every description starts with `Use when ...` and includes a concise `Skip` boundary; every skill ends its workflow with documented `Output`, `Handoff`, and `Stop` conditions
 - **Agent-ready operating model**: optional task packet, agent operating rules, repository memory, agent-change review, and subagent execution loop cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, evidence, human approval gates, and long-running work
 - **Language**: repository content (skills, references, scripts, documentation) is written in English; the suite does not set or restrict the language an agent uses when replying to users
-- **Static checks**: PASS 27/27, 0 errors, 0 warnings; CLI tests PASS 13/13; tool tests PASS 7/7; eval checker tests PASS 13/13; English-language repository check PASS
+- **Static checks**: PASS 27/27, 0 errors, 0 warnings; CLI tests PASS 13/13; tool tests PASS 9/9; eval checker tests PASS 13/13; English-language repository check PASS
 
 > Static checks validate structure, token budget, links, scripts, and safety patterns. They do not replace real-model evaluation. The 27-scenario A/B plan and 52 trigger cases are in [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md); real-model runs have not been executed yet.
 

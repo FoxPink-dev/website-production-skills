@@ -1,14 +1,14 @@
-# Website Production Skills Suite (v1.6.0)
+# Website Production Skills Suite (v1.7.0)
 
 An original set of **27 Agent Skills** covering the full website delivery lifecycle: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance.
 
 - **Language**: repository content (skills, references, scripts, documentation) is written in English; the suite does not set or restrict the language an agent uses when replying to users.
-- **Size**: 27 `SKILL.md` files, 38 support files (36 references + 3 scan scripts), ~27.1k total tokens of skill content; **median ~986 tokens/skill** (max ~1,196), **description median ~48 tokens** (max ~59), ~1,299 description tokens per step if all 26 skills are installed.
+- **Size**: 27 `SKILL.md` files, 39 support files (35 references + 4 helper scripts), ~27.1k total tokens of skill content; **median ~986 tokens/skill** (max ~1,196), **description median ~48 tokens** (max ~59), ~1,299 description tokens per step if all 26 skills are installed.
 - **Trigger boundaries**: every `description` starts with `Use when ...` and includes a concise `Skip when ...` or `Skip for ...` boundary so near-miss tasks route elsewhere.
 - **Completion contract**: every skill has an `## Output, Handoff, and Stop` section stating what it produces, where it hands off, and when to stop.
 - **Agent-ready operating model**: optional `task-packet.md`, `agent-operating-rules.md`, `repo-memory.md`, and `change-review.md` references under `web-orchestrator` cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, human approval gates, durable memory, change review, and escalation; linked from `web-orchestrator` and `web-context-efficiency` with no always-on description cost.
 - **Original work**: independently authored and maintained in this repository.
-- **Static checks**: `PASS` 27/27, 0 errors, 0 warnings; installer CLI tests 13/13; the 3 scanners pass 7/7 fixtures; eval checker tests 13/13; 54 trigger cases (27 positive + 27 negative) validate; 12 agent-operating cases (A1-A5 required) validate; required operating references and sections validate; English-language repository check passed.
+- **Static checks**: `PASS` 27/27, 0 errors, 0 warnings; installer CLI tests 13/13; the 4 helper scripts pass 9/9 fixtures; eval checker tests 13/13; 54 trigger cases (27 positive + 27 negative) validate; 12 agent-operating cases (A1-A5 required) validate; required operating references and sections validate; English-language repository check passed.
 
 ## Installation
 
@@ -78,7 +78,7 @@ Legend: **Ref** = reference file under `references/`, **Script** = executable sc
 | `web-frontend-engineering` | Implement UI, components, routing, forms, data fetching, responsive behavior, builds | ~1083 | Ref: frontend-checklist |
 | `web-accessibility` | Design, implement, or audit WCAG 2.2 AA | ~1031 | Ref: wcag-checklist; Script: `scan-html-a11y.mjs` |
 | `web-seo` | Technical/on-page SEO, metadata, structured data, crawling, migrations | ~963 | Ref: seo-checklist; Script: `scan-html-seo.mjs` |
-| `web-performance` | Set budgets, diagnose LCP/INP/CLS/TTFB, optimize and re-measure | ~1068 | Ref: vitals-playbook |
+| `web-performance` | Set budgets, diagnose LCP/INP/CLS/TTFB, optimize and re-measure | ~1093 | Ref: vitals-playbook; Script: check-budget.mjs |
 
 ### 4. Backend, data, security & privacy (5)
 

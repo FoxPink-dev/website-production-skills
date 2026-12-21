@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-21T13:13:44.174Z",
-  "passed": 7,
+  "generatedAt": "2026-12-21T13:15:55.452Z",
+  "passed": 9,
   "failed": 0,
   "results": [
     {
@@ -50,6 +50,20 @@
       "ok": true,
       "exitCode": 0,
       "expectedExit": 0,
+      "missing": []
+    },
+    {
+      "name": "budget-good",
+      "ok": true,
+      "exitCode": 0,
+      "expectedExit": 0,
+      "missing": []
+    },
+    {
+      "name": "budget-bad",
+      "ok": true,
+      "exitCode": 1,
+      "expectedExit": 1,
       "missing": []
     }
   ]

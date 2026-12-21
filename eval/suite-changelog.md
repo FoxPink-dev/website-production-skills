@@ -1,5 +1,23 @@
 # Changelog - Website Production Skills Suite
 
+## v1.7.0 - 2026-12-21
+
+### Added
+- `web-performance/scripts/check-budget.mjs`: reads a Lighthouse JSON report, applies default or file-based budgets (LCP 2500 ms, CLS 0.1, TBT 200 ms, transfer 1.6 MB), prints per-metric status, supports `--json` and `--budget`, and exits 1 when any metric is over budget.
+- Lighthouse good/bad fixtures in `scripts/test-suite-tools.mjs` (9/9 tool tests).
+
+### Changed
+- `web-performance` links the budget checker; `SKILL.md` is ~1,093 tokens.
+- Updated `README.md`, `skills/README.md`, `docs/suite-blueprint.md`, `docs/agent-compatibility.md`, and `eval/suite-eval-plan.md` for 39 support files (35 references + 4 helper scripts); corrected the reference count recorded for v1.6.0.
+- Version bumped to `1.7.0` in `package.json` and suite documentation.
+
+### Verified
+- Static audit: PASS 27/27; 0 errors, 0 warnings; median ~986 tokens/SKILL.md (total 27,153; max ~1,196); description total ~1,299 tokens; 39 support files; 54 trigger cases.
+- Installer CLI tests: 13/13 passed. Tool tests: 9/9 passed. Eval checker tests: 13/13 passed.
+
+### Not Yet Run
+- L3/L4 real-model runs for the performance budget guidance.
+
 ## v1.6.0 - 2026-12-21
 
 ### Added
@@ -8,7 +26,7 @@
 
 ### Changed
 - `web-privacy-compliance` now links the tracker scanner; `SKILL.md` is ~1,142 tokens.
-- Updated `README.md`, `skills/README.md`, `docs/suite-blueprint.md`, `docs/agent-compatibility.md`, and `eval/suite-eval-plan.md` for 38 support files (36 references + 3 scripts) and the 7/7 tool-test result.
+- Updated `README.md`, `skills/README.md`, `docs/suite-blueprint.md`, `docs/agent-compatibility.md`, and `eval/suite-eval-plan.md` for 38 support files (35 references + 3 scripts) and the 7/7 tool-test result.
 - Version bumped to `1.6.0` in `package.json` and suite documentation.
 
 ### Verified

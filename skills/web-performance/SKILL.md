@@ -54,4 +54,4 @@ A booking page has LCP 4.8s on mobile. The hero image is a 2.4 MB PNG loaded via
 - Adding a large animation library for small decorative effects.
 - Shipping performance changes without before/after evidence.
 
-See [Web Vitals playbook](references/vitals-playbook.md) for symptom-to-fix guidance.
+See [Web Vitals playbook](references/vitals-playbook.md) for symptom-to-fix guidance. Run `node scripts/check-budget.mjs <lighthouse-report.json>` to enforce performance budgets in CI.

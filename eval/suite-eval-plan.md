@@ -1,13 +1,13 @@
 # Suite Evaluation Plan: Website Production Skills
 
-Suite: `skills/` (27 skills, v1.6.0). Goal: verify structure, tooling, multi-agent installation, agent-ready operating guidance, trigger routing, and real-world effectiveness against a no-skill baseline; record evidence for upgrades.
+Suite: `skills/` (27 skills, v1.7.0). Goal: verify structure, tooling, multi-agent installation, agent-ready operating guidance, trigger routing, and real-world effectiveness against a no-skill baseline; record evidence for upgrades.
 
 ## 1. Current test status (2026-12-21)
 
 | Layer | Content | Result |
 |-------|---------|--------|
-| L1 - Static audit | `node scripts/validate-suite.mjs` | **PASS**: 27/27 skills, 0 errors, 0 warnings, median ~986 tokens/SKILL.md (total 27,128, max ~1,196), description median ~48 tokens (max ~59, total ~1,299), progressive 27/27, 37 support files (35 references + 2 scripts), 54 trigger cases (27/27 skills), 12 agent-operating cases (A1-A5 required), required agent-ready references/sections present, English-language repository check PASS |
-| L2 - Tool tests | `node scripts/test-suite-tools.mjs` | **PASS 7/7**: 2 bad + 2 good HTML fixtures plus tracker fixtures for `scan-html-a11y.mjs`, `scan-html-seo.mjs`, and `scan-trackers.mjs` |
+| L1 - Static audit | `node scripts/validate-suite.mjs` | **PASS**: 27/27 skills, 0 errors, 0 warnings, median ~986 tokens/SKILL.md (total 27,153, max ~1,196), description median ~48 tokens (max ~59, total ~1,299), progressive 27/27, 37 support files (35 references + 2 scripts), 54 trigger cases (27/27 skills), 12 agent-operating cases (A1-A5 required), required agent-ready references/sections present, English-language repository check PASS |
+| L2 - Tool tests | `node scripts/test-suite-tools.mjs` | **PASS 9/9**: 2 bad + 2 good HTML fixtures plus tracker and Lighthouse budget fixtures for `scan-html-a11y.mjs`, `scan-html-seo.mjs`, `scan-trackers.mjs`, and `check-budget.mjs` |
 | L2b - Installer CLI tests | `node scripts/test-suite-cli.mjs` | **PASS 13/13**: profiles, aliases, project/global resolution, dry-run, selective install, skip, atomic force replace, custom destination, verify, error paths |
 | L2c - Eval checker tests | `node scripts/test-suite-eval.mjs` | **PASS 13/13**: sheet validation, filters, trigger/scenario/operating gate criteria, exit codes |
 | L3 - Real-model triggers, scenarios, and agent-operating cases | 54 trigger cases in `eval/trigger-test-cases.csv`; 27 A/B scenarios in `eval/suite-test-cases.csv`; 12 agent-operating cases in `eval/agent-operating-cases.csv` | **No real-model run yet** - needs agent/model access and a test harness; procedures are ready below |
@@ -183,7 +183,7 @@ For each failing or low-scoring case:
 1. Classify the cause: trigger (`description`), near-miss confusion (`Skip` boundary), missing step (`Workflow`), unclear completion (`Output`/`Handoff`/`Stop`), missing ownership, delegation, tool, approval, or untrusted-content guidance (`task-packet.md` or `agent-operating-rules.md`), lost state (`repo-memory.md`), missed review risk (`change-review.md`), missing knowledge (`references`), missing guardrail (`Rules`/`Anti-patterns`), too long (`Conciseness`), installer/destination issue, or model/harness behavior.
 2. Make **one small, root-cause fix** in the relevant skill or tooling; do not copy content from other repos.
 3. Rerun `node scripts/validate-suite.mjs`, `node scripts/test-suite-cli.mjs`, `node scripts/test-suite-tools.mjs`, `node scripts/test-suite-eval.mjs`, the affected trigger cases, and the related scenarios.
-4. Record the change, rationale, and before/after results in `eval/suite-changelog.md`, and bump the version with semver from v1.6.0: patch for small fixes, minor for adding/removing skills, references, or installer capabilities, major for breaking layout/CLI changes.
+4. Record the change, rationale, and before/after results in `eval/suite-changelog.md`, and bump the version with semver from v1.7.0: patch for small fixes, minor for adding/removing skills, references, or installer capabilities, major for breaking layout/CLI changes.
 
 ## 6. Next test priorities
 
