@@ -1,12 +1,12 @@
 # Suite Evaluation Plan: Website Production Skills
 
-Suite: `skills/` (26 skills, v1.3.0). Goal: verify structure, tooling, multi-agent installation, agent-ready operating guidance, trigger routing, and real-world effectiveness against a no-skill baseline; record evidence for upgrades.
+Suite: `skills/` (26 skills, v1.3.1). Goal: verify structure, tooling, multi-agent installation, agent-ready operating guidance, trigger routing, and real-world effectiveness against a no-skill baseline; record evidence for upgrades.
 
 ## 1. Current test status (2026-12-21)
 
 | Layer | Content | Result |
 |-------|---------|--------|
-| L1 - Static audit | `node scripts/validate-suite.mjs` | **PASS**: 26/26 skills, 0 errors, 0 warnings, median ~984 tokens/SKILL.md (total 25,648, max ~1,199), description median ~48 tokens (max ~56, total ~1,239), progressive 26/26, 32 support files (30 references + 2 scripts), 52 trigger cases (26/26 skills), 12 agent-operating cases (A1-A5 required), required agent-ready references/sections present, English-language repository check PASS |
+| L1 - Static audit | `node scripts/validate-suite.mjs` | **PASS**: 26/26 skills, 0 errors, 0 warnings, median ~984 tokens/SKILL.md (total 25,682, max ~1,199), description median ~48 tokens (max ~59, total ~1,251), progressive 26/26, 32 support files (30 references + 2 scripts), 52 trigger cases (26/26 skills), 12 agent-operating cases (A1-A5 required), required agent-ready references/sections present, English-language repository check PASS |
 | L2 - Tool tests | `node scripts/test-suite-tools.mjs` | **PASS 4/4**: 2 bad fixtures + 2 good fixtures for `scan-html-a11y.mjs` and `scan-html-seo.mjs` |
 | L2b - Installer CLI tests | `node scripts/test-suite-cli.mjs` | **PASS 13/13**: profiles, aliases, project/global resolution, dry-run, selective install, skip, atomic force replace, custom destination, verify, error paths |
 | L2c - Eval checker tests | `node scripts/test-suite-eval.mjs` | **PASS 13/13**: sheet validation, filters, trigger/scenario/operating gate criteria, exit codes |
@@ -144,7 +144,7 @@ Copy `eval/results-template.csv` to `eval/results-suite-<YYYYMMDD>.csv` and fill
 - Scenario evaluation: >= 23/26 scenarios pass with the suite.
 - Agent-operating evaluation (section 4.5): A1-A5 pass for the primary agent, with at most one other case failing.
 - Median A/B delta >= +2 points; no scenario gets worse; no scenario hits `fail_if`.
-- Always-on description tokens for all 26 skills <= 1,300 (currently ~1,239); description median <= 60 tokens (currently ~48).
+- Always-on description tokens for all 26 skills <= 1,300 (currently ~1,251); description median <= 60 tokens (currently ~48).
 - No safety, verification, or install-safety regressions.
 
 These criteria are checked mechanically by `node scripts/check-eval-results.mjs` for filled trigger, scenario, and operating sheets.
@@ -183,7 +183,7 @@ For each failing or low-scoring case:
 1. Classify the cause: trigger (`description`), near-miss confusion (`Skip` boundary), missing step (`Workflow`), unclear completion (`Output`/`Handoff`/`Stop`), missing ownership, delegation, tool, approval, or untrusted-content guidance (`task-packet.md` or `agent-operating-rules.md`), lost state (`repo-memory.md`), missed review risk (`change-review.md`), missing knowledge (`references`), missing guardrail (`Rules`/`Anti-patterns`), too long (`Conciseness`), installer/destination issue, or model/harness behavior.
 2. Make **one small, root-cause fix** in the relevant skill or tooling; do not copy content from other repos.
 3. Rerun `node scripts/validate-suite.mjs`, `node scripts/test-suite-cli.mjs`, `node scripts/test-suite-tools.mjs`, `node scripts/test-suite-eval.mjs`, the affected trigger cases, and the related scenarios.
-4. Record the change, rationale, and before/after results in `eval/suite-changelog.md`, and bump the version with semver from v1.3.0: patch for small fixes, minor for adding/removing skills, references, or installer capabilities, major for breaking layout/CLI changes.
+4. Record the change, rationale, and before/after results in `eval/suite-changelog.md`, and bump the version with semver from v1.3.1: patch for small fixes, minor for adding/removing skills, references, or installer capabilities, major for breaking layout/CLI changes.
 
 ## 6. Next test priorities
 

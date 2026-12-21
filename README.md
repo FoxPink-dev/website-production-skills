@@ -2,11 +2,11 @@
 
 An original suite of **26 Agent Skills** for delivering websites end to end: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance. Repository content is written in English.
 
-- **Version**: v1.3.0 (2026-12-21)
+- **Version**: v1.3.1 (2026-12-21)
 - **License**: MIT (see [`LICENSE`](LICENSE))
 - **Coverage**: 26 skills in 7 groups, 30 reference checklists/templates, and 2 zero-dependency HTML scanners (32 support files)
 - **Multi-agent support**: 24 built-in installer profiles, aliases, project/global scopes, `--dest` fallback for any other client, plus `--dry-run`, `--verify`, and verified atomic replacement
-- **Token profile**: median ~984 tokens per `SKILL.md` (max ~1,199), ~48-token median and ~56-token maximum description, ~1,239 always-on description tokens per step if all 26 skills are installed (est.)
+- **Token profile**: median ~984 tokens per `SKILL.md` (max ~1,199), ~48-token median and ~59-token maximum description, ~1,251 always-on description tokens per step if all 26 skills are installed (est.)
 - **Trigger hygiene**: every description starts with `Use when ...` and includes a concise `Skip` boundary; every skill ends its workflow with documented `Output`, `Handoff`, and `Stop` conditions
 - **Agent-ready operating model**: optional task packet, agent operating rules, repository memory, and agent-change review cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, evidence, human approval gates, and long-running work
 - **Language**: repository content (skills, references, scripts, documentation) is written in English; the suite does not set or restrict the language an agent uses when replying to users

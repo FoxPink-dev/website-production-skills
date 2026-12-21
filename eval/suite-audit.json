@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T12:08:19.531Z",
+  "generatedAt": "2026-12-21T12:50:00.400Z",
   "suiteDir": "skills",
   "summary": {
     "status": "PASS",
@@ -10,15 +10,15 @@
     "progressiveCount": 26,
     "progressiveRatio": 1,
     "tokens": {
-      "total": 25648,
+      "total": 25682,
       "median": 984,
       "max": 1199,
-      "avg": 986.5
+      "avg": 987.8
     },
     "descTokens": {
       "median": 48,
-      "max": 56,
-      "total": 1239
+      "max": 59,
+      "total": 1251
     },
     "errors": 0,
     "warnings": 0,
@@ -408,9 +408,9 @@
       "path": "web-frontend-engineering",
       "name": "web-frontend-engineering",
       "description": "Use when implementing website UI, components, routing, forms, data fetching, responsive behavior, or build setup. Skip for visual direction, backend logic, or test planning.",
-      "tokens": 1083,
+      "tokens": 1117,
       "descTokens": 44,
-      "lines": 63,
+      "lines": 64,
       "supportFiles": 1,
       "referenceFiles": 1,
       "scriptFiles": 0,
@@ -511,9 +511,9 @@
       "id": "web-orchestrator",
       "path": "web-orchestrator",
       "name": "web-orchestrator",
-      "description": "Use when starting or coordinating a website project, selecting delivery skills, or checking phase gates. Skip when one known skill covers the task and no routing or gate check is needed.",
+      "description": "Use when starting or coordinating a website project, selecting delivery skills, deciding whether to delegate or parallelize work, or checking phase gates. Skip when one known skill covers the task and no routing or gate check is needed.",
       "tokens": 1199,
-      "descTokens": 47,
+      "descTokens": 59,
       "lines": 66,
       "supportFiles": 5,
       "referenceFiles": 5,

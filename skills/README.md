@@ -1,9 +1,9 @@
-# Website Production Skills Suite (v1.3.0)
+# Website Production Skills Suite (v1.3.1)
 
 An original set of **26 Agent Skills** covering the full website delivery lifecycle: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance.
 
 - **Language**: repository content (skills, references, scripts, documentation) is written in English; the suite does not set or restrict the language an agent uses when replying to users.
-- **Size**: 26 `SKILL.md` files, 32 support files (30 references + 2 HTML scan scripts), ~25.6k total tokens of skill content; **median ~984 tokens/skill** (max ~1,199), **description median ~48 tokens** (max ~56), ~1,239 description tokens per step if all 26 skills are installed.
+- **Size**: 26 `SKILL.md` files, 32 support files (30 references + 2 HTML scan scripts), ~25.7k total tokens of skill content; **median ~984 tokens/skill** (max ~1,199), **description median ~48 tokens** (max ~59), ~1,251 description tokens per step if all 26 skills are installed.
 - **Trigger boundaries**: every `description` starts with `Use when ...` and includes a concise `Skip when ...` or `Skip for ...` boundary so near-miss tasks route elsewhere.
 - **Completion contract**: every skill has an `## Output, Handoff, and Stop` section stating what it produces, where it hands off, and when to stop.
 - **Agent-ready operating model**: optional `task-packet.md`, `agent-operating-rules.md`, `repo-memory.md`, and `change-review.md` references under `web-orchestrator` cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, human approval gates, durable memory, change review, and escalation; linked from `web-orchestrator` and `web-context-efficiency` with no always-on description cost.
@@ -43,7 +43,7 @@ node scripts/install-suite.mjs --agent codex --force
 - Use `--agent universal` for the shared `.agents/skills` project path or `~/.agents/skills` with `--scope global`.
 - Use dedicated profiles for agent-specific paths: `opencode`, `claude`, `codex`, `kiro`, `cursor`, `copilot`, `gemini`, `qwen`, `cline`, `roo`, `kilo`, `factory`, `devin`, `junie`, `augment`, `letta`, `commandcode`, `amp`, `goose`, `openhands`, `vibe`, `warp`, and `openclaw`.
 - `--dest` works for every other client; `--dry-run` writes nothing, `--verify` only reads, and `--force` stages and verifies each replacement with rollback.
-- All 26 skills installed add ~1,239 description tokens per agent step.
+- All 26 skills installed add ~1,251 description tokens per agent step.
 
 Full profile table, paths, aliases, per-client quirks, and official sources: [`../docs/agent-compatibility.md`](../docs/agent-compatibility.md).
 

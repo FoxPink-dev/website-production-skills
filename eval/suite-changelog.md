@@ -1,5 +1,18 @@
 # Changelog - Website Production Skills Suite
 
+## v1.3.1 - 2026-12-21
+
+### Changed
+- `web-orchestrator` description now names delegation or parallel-work decisions as a trigger so task-packet guidance can load for multi-step coding work.
+- `web-frontend-engineering` rules now require reporting unrelated security, accessibility, or data findings with severity and an owner instead of silently fixing or ignoring them.
+- Refreshed token metrics: median `SKILL.md` ~984 tokens (max ~1,199, total 25,682); description median ~48 (max ~59, total ~1,251).
+
+### Verified
+- Static audit: PASS 26/26; 0 errors, 0 warnings. Installer CLI tests 13/13, tool tests 4/4, eval checker tests 13/13.
+
+### Not Yet Run / Open
+- Agent-operating reruns of A1 (task packet) and A7 (out-of-scope findings) still failed after these changes (3/3 runs each). Results are in the local operating result sheet; further changes should wait for more evidence rather than overfit a single model and client.
+
 ## v1.3.0 - 2026-12-21
 
 ### Added

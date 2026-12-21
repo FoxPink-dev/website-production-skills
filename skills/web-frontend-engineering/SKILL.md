@@ -30,6 +30,7 @@ Build accessible, fast, maintainable interfaces that match the design system and
 - Do not introduce a new UI library, state manager, or CSS framework unless the existing stack cannot meet the requirement.
 - Validate on the server as well as the client; client validation is UX, not security.
 - Do not hand-roll authentication, crypto, or payment logic.
+- Report unrelated security, accessibility, or data issues you notice with severity and an owner; do not silently fix or ignore them.
 
 ## Output, Handoff, and Stop
 
