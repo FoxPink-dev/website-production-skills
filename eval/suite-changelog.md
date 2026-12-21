@@ -1,5 +1,27 @@
 # Changelog - Website Production Skills Suite
 
+## v1.2.0 - 2026-12-21
+
+### Added
+- `skills/web-orchestrator/references/task-packet.md`: compact task packet template and rules covering goal/non-goals, source-of-truth context, scope and single-writer ownership, deliverables with evidence, tool/data/approval limits, stop conditions, and return format.
+- `skills/web-orchestrator/references/agent-operating-rules.md`: agent operating rules for delegation and parallel work, tool and command safety, untrusted content and prompt injection, evidence and verification, human approval gates, escalation, and anti-patterns.
+- Planned agent-operating checks A1-A5 in `eval/suite-eval-plan.md` for task packets, untrusted content, approval gates, failing verification, and parallel work.
+
+### Changed
+- `skills/web-orchestrator/SKILL.md` now points to the task packet and agent operating rules for delegated or multi-step work and adds a verification item for packet and single-writer ownership.
+- `skills/web-context-efficiency/SKILL.md` now points to `web-orchestrator`'s task packet and operating rules for delegation, tool safety, approvals, and evidence.
+- `scripts/validate-suite.mjs` now requires both agent-ready references and validates their required section headings.
+- Updated `README.md`, `skills/README.md`, `docs/suite-blueprint.md`, and `eval/suite-eval-plan.md` for v1.2.0, the agent-ready operating model, and refreshed token/support-file metrics.
+- Version bumped to `1.2.0` in `package.json` and suite documentation; no new skill, no new trigger cases, and no description changes.
+
+### Verified
+- Static audit: PASS 26/26; 0 errors, 0 warnings; median ~984 tokens/SKILL.md (total 25,614; max ~1,183); description median ~48 tokens (max ~56; total ~1,239); progressive 26/26; 30 support files (28 references + 2 scripts); 52 trigger cases (26/26 skills); required agent-ready references/sections present; language check PASS.
+- Tool tests: 4/4 passed.
+- Installer CLI tests: 13/13 passed.
+
+### Not Yet Run
+- Agent-operating checks A1-A5 and the L3/L4 real-model trigger and scenario evaluations remain pending; no real-model harness was available in this environment.
+
 ## v1.1.0 - 2026-12-21
 
 ### Added

@@ -134,6 +134,27 @@ const LANGUAGE_DOCS = [
   'eval/results-template.csv',
 ];
 const TRIGGER_CASES_FILE = join(ROOT, 'eval', 'trigger-test-cases.csv');
+// Core agent-operating references; progressive disclosure must keep these available and structurally intact.
+const REQUIRED_SUPPORT_DOCS = [
+  {
+    skill: 'web-orchestrator',
+    file: 'references/task-packet.md',
+    sections: ['## When to use', '## Template', '## Rules for using the packet', '## Anti-patterns'],
+  },
+  {
+    skill: 'web-orchestrator',
+    file: 'references/agent-operating-rules.md',
+    sections: [
+      '## Core rules',
+      '## Delegation and parallel work',
+      '## Tool and command safety',
+      '## Untrusted content and prompt injection',
+      '## Evidence and verification',
+      '## Human approval gates',
+      '## Escalation and stop conditions',
+    ],
+  },
+];
 const REPO_SCRIPT_DIR = join(ROOT, 'scripts');
 const REPO_SCRIPT_FILES = existsSync(REPO_SCRIPT_DIR)
   ? readdirSync(REPO_SCRIPT_DIR).filter((f) => /\.(mjs|js|cjs)$/i.test(f)).map((f) => `scripts/${f}`)
@@ -296,6 +317,21 @@ for (const file of skillFiles) {
 const foundIds = new Set(skills.map((s) => s.id));
 for (const id of EXPECTED) if (!foundIds.has(id)) addIssue('error', '(suite)', 'missing-skill', `Expected skill is missing: ${id}`);
 for (const id of foundIds) if (!EXPECTED.includes(id)) addIssue('error', id, 'unexpected-skill', 'Skill is not in the suite phase registry.');
+
+// Required agent-ready operating references and their structural sections.
+for (const req of REQUIRED_SUPPORT_DOCS) {
+  const full = join(SUITE_DIR, req.skill, req.file);
+  if (!existsSync(full)) {
+    addIssue('error', req.skill, 'missing-reference', `Required agent-ready reference is missing: ${req.skill}/${req.file}`);
+    continue;
+  }
+  const headingLines = new Set(readFileSync(full, 'utf8').split(/\r?\n/).map((line) => line.trim()));
+  for (const section of req.sections) {
+    if (!headingLines.has(section)) {
+      addIssue('error', req.skill, 'reference-section', `Required section "${section}" is missing from ${req.skill}/${req.file}`);
+    }
+  }
+}
 
 // English-only enforcement across repository documentation and scripts.
 let languageFilesChecked = 0;

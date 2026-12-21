@@ -10,7 +10,7 @@ Keep work focused and token-efficient without cutting corners on correctness, ev
 
 ## Workflow
 
-1. Write a tiny task contract before starting: goal, in-scope paths/services, acceptance checks, constraints, and stop condition. If the request is ambiguous, ask one focused question instead of scanning widely.
+1. Write a tiny task contract before starting: goal, in-scope paths/services, acceptance checks, constraints, and stop condition. For delegated or multi-step work, use the task packet and agent operating rules in `web-orchestrator`. If the request is ambiguous, ask one focused question instead of scanning widely.
 2. Locate before reading: use search for symbols, routes, error strings, and config keys; read only relevant files/ranges. Prefer scripts and structured queries over dumping large files.
 3. Load only current-phase skills and reference files. Do not copy entire skill instructions into comments, commits, or chat; cite the decision or checklist result instead.
 4. Plan in a few bullets, then make small coherent edits. Batch independent searches/reads. Reuse existing tokens, components, scripts, and documents rather than regenerating parallel versions.
@@ -54,4 +54,4 @@ Instead of reading every file in a booking app to fix a date bug, search for the
 - Repeating the same failed approach without checking the latest evidence.
 - Keeping a long, contradictory plan alive after requirements change.
 
-Use [token budget guide](references/token-budget.md) to size reading and outputs for common website tasks.
+Use [token budget guide](references/token-budget.md) to size reading and outputs for common website tasks. For delegation, tool safety, untrusted content, approvals, and evidence rules, pair with `web-orchestrator`'s task packet and agent operating rules.

@@ -2,12 +2,13 @@
 
 An original, English-only suite of **26 Agent Skills** for delivering websites end to end: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance.
 
-- **Version**: v1.1.0 (2026-12-21)
+- **Version**: v1.2.0 (2026-12-21)
 - **License**: MIT (see [`LICENSE`](LICENSE))
-- **Coverage**: 26 skills in 7 groups, 26 reference checklists/templates, and 2 zero-dependency HTML scanners
+- **Coverage**: 26 skills in 7 groups, 28 reference checklists/templates, and 2 zero-dependency HTML scanners (30 support files)
 - **Multi-agent support**: 24 built-in installer profiles, aliases, project/global scopes, `--dest` fallback for any other client, plus `--dry-run`, `--verify`, and verified atomic replacement
-- **Token profile**: median ~983 tokens per `SKILL.md`, ~48-token median and ~56-token maximum description, ~1,239 always-on description tokens per step if all 26 skills are installed (est.)
+- **Token profile**: median ~984 tokens per `SKILL.md` (max ~1,183), ~48-token median and ~56-token maximum description, ~1,239 always-on description tokens per step if all 26 skills are installed (est.)
 - **Trigger hygiene**: every description starts with `Use when ...` and includes a concise `Skip` boundary; every skill ends its workflow with documented `Output`, `Handoff`, and `Stop` conditions
+- **Agent-ready operating model**: optional task packet and agent operating rules cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, evidence, and human approval gates
 - **Language**: all skills, references, scripts, and documentation are English only
 - **Static checks**: PASS 26/26, 0 errors, 0 warnings; CLI tests PASS 13/13; tool tests PASS 4/4; English-only language check PASS
 
@@ -24,6 +25,14 @@ An original, English-only suite of **26 Agent Skills** for delivering websites e
 - **Cross-cutting (1)**: `web-context-efficiency`
 
 Full catalog with token estimates, triggers, and support files: [`skills/README.md`](skills/README.md).
+
+## Agent-ready operating model
+
+The domain workflows stay separate from agent operating discipline:
+
+- [`skills/web-orchestrator/references/task-packet.md`](skills/web-orchestrator/references/task-packet.md) defines a compact task packet for delegated or multi-step work: goal and non-goals, source-of-truth context, writable scope and single-writer ownership, deliverables with acceptance checks and evidence, tool/secret limits, stop conditions, and a return format.
+- [`skills/web-orchestrator/references/agent-operating-rules.md`](skills/web-orchestrator/references/agent-operating-rules.md) covers delegation and parallel work, tool and command safety, untrusted content and prompt injection, evidence and verification, human approval gates, escalation, and anti-patterns.
+- Both references are linked from `web-orchestrator` and `web-context-efficiency`, load only when needed, add no always-on description tokens, and are checked for required sections by `scripts/validate-suite.mjs`. Planned real-model checks A1-A5 (task packet, untrusted content, approval gate, failing verification, parallel work) are defined in [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md).
 
 ## Installation
 
@@ -127,8 +136,14 @@ website-production-skills/
 |   |-- test-suite-cli.mjs         # installer CLI tests
 |   |-- test-suite-tools.mjs       # fixture tests for the 2 HTML scanners
 |   `-- validate-suite.mjs         # static suite audit
-`-- skills/
+`-- skills/`
     |-- README.md                  # full skill catalog
+    |-- web-orchestrator/
+    |   |-- SKILL.md
+    |   `-- references/
+    |       |-- phase-gates.md
+    |       |-- task-packet.md      # agent task packet template and evidence rules
+    |       `-- agent-operating-rules.md # delegation, tool safety, approvals, escalation
     `-- web-<id>/
         |-- SKILL.md               # trigger, workflow, rules, example, verification, anti-patterns, output/handoff/stop
         |-- references/*.md        # checklists/templates loaded on demand

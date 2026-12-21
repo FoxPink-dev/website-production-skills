@@ -1,13 +1,14 @@
-# Website Production Skills Suite (v1.1.0)
+# Website Production Skills Suite (v1.2.0)
 
 An original set of **26 Agent Skills** covering the full website delivery lifecycle: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance.
 
 - **Language**: all skills, references, scripts, and documentation are **English only**.
-- **Size**: 26 `SKILL.md` files, 28 support files (26 references + 2 HTML scan scripts), ~25.5k total tokens of skill content; **median ~983 tokens/skill** (max ~1,116), **description median ~48 tokens** (max ~56), ~1,239 description tokens per step if all 26 skills are installed.
+- **Size**: 26 `SKILL.md` files, 30 support files (28 references + 2 HTML scan scripts), ~25.6k total tokens of skill content; **median ~984 tokens/skill** (max ~1,183), **description median ~48 tokens** (max ~56), ~1,239 description tokens per step if all 26 skills are installed.
 - **Trigger boundaries**: every `description` starts with `Use when ...` and includes a concise `Skip when ...` or `Skip for ...` boundary so near-miss tasks route elsewhere.
 - **Completion contract**: every skill has an `## Output, Handoff, and Stop` section stating what it produces, where it hands off, and when to stop.
+- **Agent-ready operating model**: optional `task-packet.md` and `agent-operating-rules.md` references under `web-orchestrator` cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, human approval gates, evidence, and escalation; linked from `web-orchestrator` and `web-context-efficiency` with no always-on description cost.
 - **Original work**: independently authored and maintained in this repository.
-- **Static checks**: `PASS` 26/26, 0 errors, 0 warnings; installer CLI tests 13/13; both HTML scanners pass 4/4 fixtures; 52 trigger cases (26 positive + 26 negative) validate; English-only language check passed.
+- **Static checks**: `PASS` 26/26, 0 errors, 0 warnings; installer CLI tests 13/13; both HTML scanners pass 4/4 fixtures; 52 trigger cases (26 positive + 26 negative) validate; required operating references and sections validate; English-only language check passed.
 
 ## Installation
 
@@ -56,7 +57,7 @@ Legend: **Ref** = reference file under `references/`, **Script** = executable sc
 
 | Skill ID | When to use | Tokens | Support |
 |----------|-------------|------:|---------|
-| `web-orchestrator` | Start or coordinate a website project, route skills by phase, enforce gates | ~1107 | Ref: phase-gates |
+| `web-orchestrator` | Start or coordinate a website project, route skills by phase, enforce gates | ~1183 | Ref: phase-gates, task-packet, agent-operating-rules |
 | `web-discovery-scoping` | Clarify the idea, stakeholders, goals, scope, constraints, risks, KPIs | ~803 | Ref: discovery-brief |
 | `web-requirements-spec` | Turn the brief into user stories, acceptance criteria, NFRs, definition of ready | ~899 | Ref: acceptance-criteria |
 | `web-solution-architecture` | Choose the stack, system boundaries, integrations, hosting, write ADRs | ~898 | Ref: adr-template |
@@ -111,7 +112,7 @@ Legend: **Ref** = reference file under `references/`, **Script** = executable sc
 
 | Skill ID | When to use | Tokens | Support |
 |----------|-------------|------:|---------|
-| `web-context-efficiency` | Multi-file or long-session work: save tokens, avoid re-reading, prevent context drift | ~983 | Ref: token-budget |
+| `web-context-efficiency` | Multi-file or long-session work: save tokens, avoid re-reading, prevent context drift | ~1046 | Ref: token-budget |
 
 ## Quick lifecycle flow
 
@@ -140,15 +141,15 @@ node scripts/validate-suite.mjs
 # Outputs: eval/suite-cli-test.json, eval/suite-tools-test.json, eval/suite-audit.json
 ```
 
-26-scenario A/B test cases, the real-model procedure, and 52 trigger cases: [`../eval/suite-eval-plan.md`](../eval/suite-eval-plan.md), [`../eval/suite-test-cases.csv`](../eval/suite-test-cases.csv), [`../eval/trigger-test-cases.csv`](../eval/trigger-test-cases.csv). Real-model L3/L4 runs are still pending.
+26-scenario A/B test cases, the real-model procedure, agent-operating checks A1-A5, and 52 trigger cases: [`../eval/suite-eval-plan.md`](../eval/suite-eval-plan.md), [`../eval/suite-test-cases.csv`](../eval/suite-test-cases.csv), [`../eval/trigger-test-cases.csv`](../eval/trigger-test-cases.csv). Real-model L3/L4 runs are still pending.
 
 ## Anatomy of a skill
 
 ```text
 skills/<skill-id>/
 |-- SKILL.md                 # frontmatter + Workflow + Rules/Example + Output/Handoff/Stop + Verification + Anti-patterns
-|-- references/*.md          # checklists/templates loaded on demand (progressive disclosure)
+|-- references/*.md          # checklists/templates plus agent operating guidance, loaded on demand
 `-- scripts/*.mjs            # executable helpers with zero dependencies
 ```
 
-Each `description` starts with `Use when ...` and includes a concise `Skip` boundary; `name` matches the folder `id`; all skill and script content is English. No `TODO/TBD` placeholders and no dangerous command patterns.
+Each `description` starts with `Use when ...` and includes a concise `Skip` boundary; `name` matches the folder `id`; all skill and script content is English. No `TODO/TBD` placeholders and no dangerous command patterns. For delegated or multi-step work, start with the task packet and agent operating rules in `web-orchestrator/references/`.

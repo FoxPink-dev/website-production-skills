@@ -22,7 +22,7 @@ Route a website engagement from brief to stable operations. Load only the skills
 6. Verify independently: run `web-qa-strategy` first, then `web-qc-testing`, `web-test-automation`, and `web-release-gates`. Gate G4 requires signed test evidence and a go/no-go decision.
 7. Launch with `web-devops-deployment` and `web-observability-incident`. Deploy stepwise, smoke-test production, and watch the monitoring window. Gate G5 requires verified production behavior.
 8. Operate and improve with `web-maintenance-handover`, `web-analytics`, and the incident process. Gate G6 requires accepted ownership, runbooks, support terms, and a maintenance calendar.
-9. Apply `web-context-efficiency` continuously. Record material choices in a decision log or ADR and keep handoffs short.
+9. Apply `web-context-efficiency` continuously. For delegated or multi-step work, fill the [task packet](references/task-packet.md) and follow the [agent operating rules](references/agent-operating-rules.md). Record material choices in a decision log or ADR and keep handoffs short.
 
 ## Routing shortcuts
 
@@ -51,6 +51,7 @@ For a clinic booking portal, route discovery to IA and visual design, load `web-
 - [ ] Each completed gate has an artifact, owner, and sign-off or explicit risk acceptance.
 - [ ] Active skills match the current phase; unused skills are not loaded.
 - [ ] Every open risk, assumption, and next action has one owner.
+- [ ] Delegated work has a task packet and one writer per shared area.
 - [ ] Stop conditions were checked before any production write or deploy.
 
 ## Anti-patterns
@@ -60,4 +61,4 @@ For a clinic booking portal, route discovery to IA and visual design, load `web-
 - Treating a green build as release approval.
 - Letting one person self-approve security-critical or go-live gates without evidence.
 
-See [phase gates](references/phase-gates.md) for required evidence and approvers.
+See [phase gates](references/phase-gates.md), [task packet](references/task-packet.md), and [agent operating rules](references/agent-operating-rules.md).
