@@ -1,6 +1,6 @@
 {
   "name": "website-production-skills",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "private": true,
   "description": "Original 26-skill Agent Skills suite for end-to-end website delivery.",
   "license": "MIT",
@@ -15,6 +15,7 @@
     "test:eval": "node scripts/test-suite-eval.mjs",
     "test": "node scripts/test-suite-cli.mjs && node scripts/test-suite-tools.mjs && node scripts/test-suite-eval.mjs && node scripts/validate-suite.mjs",
     "list": "node scripts/install-suite.mjs --list",
-    "list:agents": "node scripts/install-suite.mjs --list-agents"
+    "list:agents": "node scripts/install-suite.mjs --list-agents",
+    "analyze:descriptions": "node scripts/analyze-descriptions.mjs"
   }
 }

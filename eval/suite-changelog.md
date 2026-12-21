@@ -1,5 +1,22 @@
 # Changelog - Website Production Skills Suite
 
+## v1.8.0 - 2026-12-21
+
+### Added
+- Routing matrix in `web-orchestrator/references/phase-gates.md`: request shapes (new site, small fix, audit, launch, incident, AI feature, payments, i18n, privacy, conversion, accessibility, planning, design system, handover, triage) mapped to starting skills, additions, and full/lite path. It lives in a reference, so always-on tokens do not grow.
+- `scripts/analyze-descriptions.mjs` and `npm run analyze:descriptions`: report the description token total against the 1,300 budget, per-skill lengths, missing `Use when`/`Skip` boundaries, and pairwise overlap. Current state: ~1,299/1,300 tokens; overlapping pairs are architecture/requirements and backend/database (both intentional near-miss boundaries covered by negative trigger cases).
+
+### Changed
+- Updated `README.md`, `skills/README.md`, `docs/suite-blueprint.md`, `docs/agent-compatibility.md`, and `eval/suite-eval-plan.md` with the new command and version.
+- Version bumped to `1.8.0` in `package.json` and suite documentation.
+
+### Verified
+- Static audit: PASS 27/27; 0 errors, 0 warnings; 39 support files; 54 trigger cases; description total ~1,299 tokens.
+- Installer CLI tests: 13/13 passed. Tool tests: 9/9 passed. Eval checker tests: 13/13 passed.
+
+### Not Yet Run
+- L3/L4 real-model runs for the routing matrix guidance.
+
 ## v1.7.0 - 2026-12-21
 
 ### Added

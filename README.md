@@ -2,7 +2,7 @@
 
 An original suite of **27 Agent Skills** for delivering websites end to end: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance. Repository content is written in English.
 
-- **Version**: v1.7.0 (2026-12-21)
+- **Version**: v1.8.0 (2026-12-21)
 - **License**: MIT (see [`LICENSE`](LICENSE))
 - **Coverage**: 27 skills in 7 groups, 35 reference checklists/templates, and 4 zero-dependency scanners (39 support files)
 - **Multi-agent support**: 24 built-in installer profiles, aliases, project/global scopes, `--dest` fallback for any other client, plus `--dry-run`, `--verify`, and verified atomic replacement
@@ -92,6 +92,9 @@ node scripts/test-suite-cli.mjs
 node scripts/test-suite-tools.mjs
 node scripts/test-suite-eval.mjs
 node scripts/validate-suite.mjs
+
+# Description budget and overlap report
+npm run analyze:descriptions
 ```
 
 Outputs:

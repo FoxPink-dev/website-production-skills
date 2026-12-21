@@ -1,4 +1,4 @@
-# Website Production Skills Suite (v1.7.0)
+# Website Production Skills Suite (v1.8.0)
 
 An original set of **27 Agent Skills** covering the full website delivery lifecycle: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance.
 
@@ -139,6 +139,7 @@ node scripts/test-suite-cli.mjs
 node scripts/test-suite-tools.mjs
 node scripts/test-suite-eval.mjs
 node scripts/validate-suite.mjs
+node scripts/analyze-descriptions.mjs
 
 # Outputs: eval/suite-cli-test.json, eval/suite-tools-test.json, eval/suite-eval-test.json, eval/suite-audit.json
 ```
