@@ -56,4 +56,4 @@ Better: `Enter a date on or after today. Bookings open 30 days ahead.` This name
 - Vague buttons such as "Submit" or "Click here".
 - Publishing unverified claims, copied competitor text, or machine-translated legal pages.
 
-Use [content model template](references/content-model.md) for CMS and editorial planning, and [i18n and localization](references/i18n-localization.md) when the site serves more than one language or locale.
+Use [content model template](references/content-model.md) for CMS and editorial planning, [i18n and localization](references/i18n-localization.md) when the site serves more than one language or locale, and [CMS implementation](references/cms-implementation.md) when choosing or wiring a CMS.

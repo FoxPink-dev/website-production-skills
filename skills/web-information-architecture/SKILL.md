@@ -56,4 +56,4 @@ Booking flow for a clinic: service search → provider/date choice → patient d
 - Mega-menus or page structures copied from a competitor without task analysis.
 - Leaving URLs, redirects, and error pages to be invented during implementation.
 
-See [UX spec template](references/ux-spec.md) for the handoff format.
+See [UX spec template](references/ux-spec.md) for the handoff format, and [site search](references/site-search.md) when the site needs search.

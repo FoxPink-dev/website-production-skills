@@ -1,9 +1,9 @@
-# Website Production Skills Suite (v1.9.0)
+# Website Production Skills Suite (v1.10.0)
 
 An original set of **27 Agent Skills** covering the full website delivery lifecycle: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance.
 
 - **Language**: repository content (skills, references, scripts, documentation) is written in English; the suite does not set or restrict the language an agent uses when replying to users.
-- **Size**: 27 `SKILL.md` files, 42 support files (38 references + 4 helper scripts), ~27.2k total tokens of skill content; **median ~1004 tokens/skill** (max ~1,196), **description median ~48 tokens** (max ~59), ~1,299 description tokens per step if all 26 skills are installed.
+- **Size**: 27 `SKILL.md` files, 45 support files (41 references + 4 helper scripts), ~27.3k total tokens of skill content; **median ~1004 tokens/skill** (max ~1,196), **description median ~48 tokens** (max ~59), ~1,299 description tokens per step if all 26 skills are installed.
 - **Trigger boundaries**: every `description` starts with `Use when ...` and includes a concise `Skip when ...` or `Skip for ...` boundary so near-miss tasks route elsewhere.
 - **Completion contract**: every skill has an `## Output, Handoff, and Stop` section stating what it produces, where it hands off, and when to stop.
 - **Agent-ready operating model**: optional `task-packet.md`, `agent-operating-rules.md`, `repo-memory.md`, and `change-review.md` references under `web-orchestrator` cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, human approval gates, durable memory, change review, and escalation; linked from `web-orchestrator` and `web-context-efficiency` with no always-on description cost.
@@ -67,9 +67,9 @@ Legend: **Ref** = reference file under `references/`, **Script** = executable sc
 
 | Skill ID | When to use | Tokens | Support |
 |----------|-------------|------:|---------|
-| `web-information-architecture` | Sitemap, URLs, navigation, user flows, page states, wireframe specs | ~948 | Ref: ux-spec |
+| `web-information-architecture` | Sitemap, URLs, navigation, user flows, page states, wireframe specs | ~966 | Ref: ux-spec, site-search |
 | `web-visual-design-system` | Art direction, design tokens, component states, responsive rules, anti-AI-slop review | ~968 | Ref: design-review |
-| `web-content-ux-writing` | CMS content model, microcopy, error/empty states, SEO/accessibility content, localization | ~904 | Ref: content-model, i18n-localization |
+| `web-content-ux-writing` | CMS content model, microcopy, error/empty states, SEO/accessibility content, localization | ~926 | Ref: content-model, i18n-localization, cms-implementation |
 
 ### 3. Frontend & web quality (4)
 
@@ -77,7 +77,7 @@ Legend: **Ref** = reference file under `references/`, **Script** = executable sc
 |----------|-------------|------:|---------|
 | `web-frontend-engineering` | Implement UI, components, routing, forms, data fetching, responsive behavior, builds | ~1146 | Ref: frontend-checklist, pwa-mobile |
 | `web-accessibility` | Design, implement, or audit WCAG 2.2 AA | ~1031 | Ref: wcag-checklist; Script: `scan-html-a11y.mjs` |
-| `web-seo` | Technical/on-page SEO, metadata, structured data, crawling, migrations | ~963 | Ref: seo-checklist; Script: `scan-html-seo.mjs` |
+| `web-seo` | Technical/on-page SEO, metadata, structured data, crawling, migrations | ~987 | Ref: seo-checklist, content-migration; Script: `scan-html-seo.mjs` |
 | `web-performance` | Set budgets, diagnose LCP/INP/CLS/TTFB, optimize and re-measure | ~1093 | Ref: vitals-playbook; Script: check-budget.mjs |
 
 ### 4. Backend, data, security & privacy (5)

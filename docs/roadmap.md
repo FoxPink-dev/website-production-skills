@@ -38,13 +38,12 @@ Purpose: track what the suite covers well, what is partial, and what is missing,
 
 ## Known gaps
 
+Completed in v1.10.0: CMS implementation (`cms-implementation.md`), site search (`site-search.md`), and content migration (`content-migration.md`).
+
 ### P1 - next candidates (reference-level)
 
 | Gap | Why it matters | Proposed home |
 |-----|----------------|---------------|
-| CMS implementation patterns | Choosing headless vs traditional, preview, editorial workflow, media, scheduled publishing is common website work | `web-content-ux-writing` or a new skill if triggers stay distinct |
-| Site search | Query understanding, zero results, faceting, index freshness are frequently missing | `web-information-architecture` + `web-backend-api` |
-| Content migration | Moving a legacy site without losing SEO equity or pages | `web-seo` + `web-information-architecture` |
 | Usability testing | Validating flows with real users before build or launch | `web-information-architecture` + `web-qa-strategy` |
 | Feature flag platform patterns | Flags are referenced across release and devops but not designed in depth | `web-devops-deployment` |
 | Real-time and queues | WebSockets, SSE, outbox, and job reliability appear in booking and checkout flows | `web-backend-api` |

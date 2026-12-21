@@ -2,9 +2,9 @@
 
 An original suite of **27 Agent Skills** for delivering websites end to end: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance. Repository content is written in English.
 
-- **Version**: v1.9.0 (2026-12-21)
+- **Version**: v1.10.0 (2026-12-21)
 - **License**: MIT (see [`LICENSE`](LICENSE))
-- **Coverage**: 27 skills in 7 groups, 35 reference checklists/templates, and 4 zero-dependency scanners (42 support files)
+- **Coverage**: 27 skills in 7 groups, 35 reference checklists/templates, and 4 zero-dependency scanners (45 support files)
 - **Multi-agent support**: 24 built-in installer profiles, aliases, project/global scopes, `--dest` fallback for any other client, plus `--dry-run`, `--verify`, and verified atomic replacement
 - **Token profile**: median ~1,004 tokens per `SKILL.md` (max ~1,196), ~48-token median and ~59-token maximum description, ~1,299 always-on description tokens per step if all 26 skills are installed (est.)
 - **Trigger hygiene**: every description starts with `Use when ...` and includes a concise `Skip` boundary; every skill ends its workflow with documented `Output`, `Handoff`, and `Stop` conditions

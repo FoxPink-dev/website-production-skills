@@ -51,4 +51,4 @@ For a local clinic service page: title `Physiotherapy in District 3 | Clinic Nam
 - Blocking CSS/JS or important routes in `robots.txt` while expecting indexing.
 - Launching without redirects from old URLs.
 
-See [SEO launch checklist](references/seo-checklist.md) and run `scripts/scan-html-seo.mjs` for static HTML checks.
+See [SEO launch checklist](references/seo-checklist.md) and run `scripts/scan-html-seo.mjs` for static HTML checks. Use [content migration](references/content-migration.md) for domain, CMS, or structure moves.

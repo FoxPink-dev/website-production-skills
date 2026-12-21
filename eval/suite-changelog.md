@@ -1,5 +1,24 @@
 # Changelog - Website Production Skills Suite
 
+## v1.10.0 - 2026-12-21
+
+### Added
+- `web-content-ux-writing/references/cms-implementation.md`: CMS model selection, content model, editorial workflow, preview, media, rendering and caching, security, verification.
+- `web-information-architecture/references/site-search.md`: index design and permissions, query and ranking, results UX, zero results, accessibility, privacy, performance, testing.
+- `web-seo/references/content-migration.md`: URL inventory and mapping, redirects, content parity, staging and cutover, post-launch monitoring, rollback, QA.
+
+### Changed
+- `web-content-ux-writing`, `web-information-architecture`, and `web-seo` link the new references; `docs/roadmap.md` marks these gaps as completed and keeps the remaining P1 list (usability testing, feature flags, real-time and queues).
+- Updated `README.md`, `skills/README.md`, `docs/suite-blueprint.md`, `docs/agent-compatibility.md`, and `eval/suite-eval-plan.md` for 45 support files and refreshed metrics (median ~1,004 tokens/SKILL.md, max ~1,196).
+- Version bumped to `1.10.0` in `package.json` and suite documentation.
+
+### Verified
+- Static audit: PASS 27/27; 0 errors, 0 warnings; 45 support files (41 references + 4 scripts); 54 trigger cases; description total ~1,299 tokens.
+- Installer CLI tests: 13/13 passed. Tool tests: 9/9 passed. Eval checker tests: 13/13 passed.
+
+### Not Yet Run
+- L3/L4 real-model runs for the new references.
+
 ## v1.9.0 - 2026-12-21
 
 ### Added
