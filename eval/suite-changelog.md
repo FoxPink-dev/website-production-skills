@@ -1,5 +1,26 @@
 # Changelog - Website Production Skills Suite
 
+## v1.9.0 - 2026-12-21
+
+### Added
+- `docs/roadmap.md`: maintained gap analysis with coverage status per area, prioritized P1/P2 gaps, an out-of-scope list, and rules for choosing the next upgrade.
+- `web-backend-api/references/email-messaging.md`: sending architecture, SPF/DKIM/DMARC, template and content rules, retries and outbox, webhook security, privacy, verification.
+- `web-frontend-engineering/references/pwa-mobile.md`: manifest and installability, service worker caching and updates, push, mobile quality, testing.
+- `web-analytics/references/experimentation.md`: hypothesis, metrics, power and duration, assignment and exposure, analysis, guardrails, governance.
+
+### Changed
+- `web-backend-api`, `web-frontend-engineering`, and `web-analytics` link the new references.
+- `scripts/validate-suite.mjs` language checks now include `docs/roadmap.md`.
+- Updated `README.md`, `skills/README.md`, `docs/suite-blueprint.md`, `docs/agent-compatibility.md`, and `eval/suite-eval-plan.md` for 42 support files and refreshed metrics (median ~1,004 tokens/SKILL.md, max ~1,196).
+- Version bumped to `1.9.0` in `package.json` and suite documentation.
+
+### Verified
+- Static audit: PASS 27/27; 0 errors, 0 warnings; 42 support files (38 references + 4 scripts); 54 trigger cases; description total ~1,299 tokens.
+- Installer CLI tests: 13/13 passed. Tool tests: 9/9 passed. Eval checker tests: 13/13 passed.
+
+### Not Yet Run
+- L3/L4 real-model runs for the new references.
+
 ## v1.8.0 - 2026-12-21
 
 ### Added

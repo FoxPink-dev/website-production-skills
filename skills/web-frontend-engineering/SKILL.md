@@ -60,4 +60,4 @@ For a booking form, keep the selected slot in URL/route state, disable submit wh
 - Disabling scroll or focus without a keyboard escape path.
 - Silencing type/lint errors instead of fixing the cause.
 
-See [frontend review checklist](references/frontend-checklist.md) before handoff.
+See [frontend review checklist](references/frontend-checklist.md) before handoff, and [PWA and mobile web](references/pwa-mobile.md) for installability, offline behavior, push, and mobile quality.

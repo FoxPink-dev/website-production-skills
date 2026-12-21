@@ -126,6 +126,7 @@ const LANGUAGE_DOCS = [
   'skills/README.md',
   'docs/agent-compatibility.md',
   'docs/suite-blueprint.md',
+  'docs/roadmap.md',
   'eval/suite-eval-plan.md',
   'eval/suite-changelog.md',
   'eval/suite-test-cases.csv',

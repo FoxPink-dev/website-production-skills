@@ -53,4 +53,4 @@ Booking funnel events: `service_viewed` (service_id) → `booking_started` (serv
 - Buying traffic without UTM discipline.
 - Trusting dashboards nobody validated.
 
-Use [event taxonomy template](references/event-taxonomy.md) as the shared registry.
+Use [event taxonomy template](references/event-taxonomy.md) as the shared registry, and [experimentation](references/experimentation.md) when validating a change with an A/B test.
