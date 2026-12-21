@@ -41,8 +41,9 @@ function norm(text) {
   return text.replace(/\\/g, '/');
 }
 
-// Resolve a relative profile path under an existing base directory. The base is
-// canonicalized because child processes see macOS /var as /private/var via getcwd().
+// Resolve a project-scope profile path under an existing base directory. The base
+// is canonicalized because child processes see macOS /var as /private/var via getcwd().
+// Global paths derive from $HOME as given, so they are compared without canonicalizing.
 function canonicalTarget(base, rel) {
   return join(realpathSync(base), ...rel.split('/').filter(Boolean));
 }
@@ -148,7 +149,7 @@ test('profile map resolves every project and global target', () => {
     assert(local.output.includes(`Target skills directory: ${canonicalTarget(project, projectPath)}`), `${profile} project path: ${local.output}`);
     const globalRun = run(['--agent', profile, '--ids=web-seo', '--scope', 'global', '--dry-run'], { cwd: project, home });
     assertEqual(globalRun.status, 0, `${profile} global exit code`);
-    assert(globalRun.output.includes(`Target skills directory: ${canonicalTarget(home, globalPath.slice(2))}`), `${profile} global path: ${globalRun.output}`);
+    assert(globalRun.output.includes(`Target skills directory: ${resolve(home, globalPath.slice(2))}`), `${profile} global path: ${globalRun.output}`);
   }
   assertEqual(readdirSync(project).length, 0, 'profile dry-runs must not write to project');
 });
