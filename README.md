@@ -1,18 +1,18 @@
 # Website Production Skills
 
-An original suite of **26 Agent Skills** for delivering websites end to end: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance. Repository content is written in English.
+An original suite of **27 Agent Skills** for delivering websites end to end: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance. Repository content is written in English.
 
-- **Version**: v1.3.1 (2026-12-21)
+- **Version**: v1.4.0 (2026-12-21)
 - **License**: MIT (see [`LICENSE`](LICENSE))
-- **Coverage**: 26 skills in 7 groups, 30 reference checklists/templates, and 2 zero-dependency HTML scanners (32 support files)
+- **Coverage**: 27 skills in 7 groups, 33 reference checklists/templates, and 2 zero-dependency HTML scanners (35 support files)
 - **Multi-agent support**: 24 built-in installer profiles, aliases, project/global scopes, `--dest` fallback for any other client, plus `--dry-run`, `--verify`, and verified atomic replacement
-- **Token profile**: median ~984 tokens per `SKILL.md` (max ~1,199), ~48-token median and ~59-token maximum description, ~1,251 always-on description tokens per step if all 26 skills are installed (est.)
+- **Token profile**: median ~984 tokens per `SKILL.md` (max ~1,199), ~48-token median and ~59-token maximum description, ~1,299 always-on description tokens per step if all 26 skills are installed (est.)
 - **Trigger hygiene**: every description starts with `Use when ...` and includes a concise `Skip` boundary; every skill ends its workflow with documented `Output`, `Handoff`, and `Stop` conditions
 - **Agent-ready operating model**: optional task packet, agent operating rules, repository memory, and agent-change review cover delegation, single-writer ownership, tool and secret safety, untrusted content/prompt injection, evidence, human approval gates, and long-running work
 - **Language**: repository content (skills, references, scripts, documentation) is written in English; the suite does not set or restrict the language an agent uses when replying to users
-- **Static checks**: PASS 26/26, 0 errors, 0 warnings; CLI tests PASS 13/13; tool tests PASS 4/4; eval checker tests PASS 13/13; English-language repository check PASS
+- **Static checks**: PASS 27/27, 0 errors, 0 warnings; CLI tests PASS 13/13; tool tests PASS 4/4; eval checker tests PASS 13/13; English-language repository check PASS
 
-> Static checks validate structure, token budget, links, scripts, and safety patterns. They do not replace real-model evaluation. The 26-scenario A/B plan and 52 trigger cases are in [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md); real-model runs have not been executed yet.
+> Static checks validate structure, token budget, links, scripts, and safety patterns. They do not replace real-model evaluation. The 27-scenario A/B plan and 52 trigger cases are in [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md); real-model runs have not been executed yet.
 
 ## Skill groups
 
@@ -74,7 +74,7 @@ node scripts/install-suite.mjs --agent universal --ids=web-orchestrator --force
 - **Dedicated profiles:** `--agent <profile>` resolves the documented project path from the current directory, or the global path under the user home with `--scope global`. Aliases such as `claude-code`, `github-copilot`, `gemini-cli`, and `vscode` are accepted.
 - **Any other client:** `--dest <skills-dir>` works with any directory-based client, including those without a built-in profile.
 - **Safety:** existing skill folders are skipped unless `--force` is given. Dry runs write nothing, and `--verify` only reads files.
-- **All 26 skills installed:** adds about 1,239 description tokens per agent step, so selective `--ids` or per-phase installs are recommended.
+- **All 27 skills installed:** adds about 1,299 description tokens per agent step, so selective `--ids` or per-phase installs are recommended.
 
 Full profile table, per-client paths, quirks, aliases, and official sources: [`docs/agent-compatibility.md`](docs/agent-compatibility.md).
 
@@ -104,9 +104,9 @@ CI runs `npm test` on Node 20 and 22 across Ubuntu, Windows, and macOS in [`.git
 
 ## Evaluation
 
-- 26-scenario routing and A/B evaluation procedure: [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md)
+- 27-scenario routing and A/B evaluation procedure: [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md)
 - Scenario definitions: [`eval/suite-test-cases.csv`](eval/suite-test-cases.csv)
-- 52 trigger cases (26 positive + 26 negative/near-miss): [`eval/trigger-test-cases.csv`](eval/trigger-test-cases.csv)
+- 54 trigger cases (27 positive + 27 negative/near-miss): [`eval/trigger-test-cases.csv`](eval/trigger-test-cases.csv)
 - 12 agent-operating cases (delegation, untrusted content, approval, verification, memory, review, and safety): [`eval/agent-operating-cases.csv`](eval/agent-operating-cases.csv)
 - Result sheet templates: [`eval/results-template.csv`](eval/results-template.csv), [`eval/trigger-results-template.csv`](eval/trigger-results-template.csv), [`eval/agent-operating-results-template.csv`](eval/agent-operating-results-template.csv)
 - Version history: [`eval/suite-changelog.md`](eval/suite-changelog.md)
@@ -140,10 +140,10 @@ website-production-skills/
 |   |-- suite-cli-test.json        # installer CLI test output
 |   |-- suite-eval-plan.md         # L1-L4 evaluation plan
 |   |-- suite-eval-test.json       # eval checker test output
-|   |-- suite-test-cases.csv       # 26 routing + A/B scenarios
+|   |-- suite-test-cases.csv       # 27 routing + A/B scenarios
 |   |-- suite-tools-test.json      # HTML scanner test output
 |   |-- trigger-results-template.csv # trigger evaluation result template
-|   `-- trigger-test-cases.csv     # 52 positive and negative trigger cases
+|   `-- trigger-test-cases.csv     # 54 positive and negative trigger cases
 |-- scripts/
 |   |-- check-eval-results.mjs     # validate and score local real-model result sheets
 |   |-- install-suite.mjs          # multi-agent list/install/verify CLI

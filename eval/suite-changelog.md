@@ -1,5 +1,27 @@
 # Changelog - Website Production Skills Suite
 
+## v1.4.0 - 2026-12-21
+
+### Added
+- `web-ai-features` (27th skill, cross-cutting): AI feature scoping, context and prompt design, prompt-injection defense, structured output, side-effect authorization, PII-free logging, eval sets, cost and latency budgets, fallbacks, and release review. Includes `references/ai-feature-checklist.md` with 10 review sections and red flags.
+- `web-content-ux-writing/references/i18n-localization.md`: i18n vs l10n model, copy rules (ICU messages, text expansion), engineering rules (`Intl`, `lang`/`dir`, RTL), translation workflow, SEO and accessibility, verification.
+- `web-backend-api/references/payments-checklist.md`: PCI scope, checkout flow, webhooks and order state, money and ledger rules, security and operations, testing, release evidence, red flags.
+- Trigger cases T-27P/T-27N and scenario SC-27 for AI features.
+
+### Changed
+- `web-content-ux-writing` and `web-backend-api` now link the new references.
+- `scripts/validate-suite.mjs` registers `web-ai-features` in the cross-cutting phase (27-skill registry).
+- `scripts/test-suite-cli.mjs` derives skill counts from the suite instead of hardcoding them.
+- Updated `README.md`, `skills/README.md`, `docs/suite-blueprint.md`, `docs/agent-compatibility.md`, and `eval/suite-eval-plan.md` for 27 skills, 35 support files, 54 trigger cases, and 27 scenarios. Always-on description overhead is ~1,299 tokens, within the 1,300 budget.
+- Version bumped to `1.4.0` in `package.json` and suite documentation.
+
+### Verified
+- Static audit: PASS 27/27; 0 errors, 0 warnings; median ~984 tokens/SKILL.md (total 26,933; max ~1,199); description median ~48 tokens (max ~59; total ~1,299); progressive 27/27; 35 support files (33 references + 2 scripts); 54 trigger cases (27/27 skills).
+- Installer CLI tests: 13/13 passed. Tool tests: 4/4 passed. Eval checker tests: 13/13 passed.
+
+### Not Yet Run
+- L3/L4 real-model runs for the new skill and the updated case counts. Earlier trigger and operating results were recorded locally for the 26-skill version.
+
 ## v1.3.1 - 2026-12-21
 
 ### Changed

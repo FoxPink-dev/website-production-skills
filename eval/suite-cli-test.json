@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T12:49:59.017Z",
+  "generatedAt": "2026-12-21T13:02:57.666Z",
   "passed": 13,
   "failed": 0,
   "results": [
@@ -8,7 +8,7 @@
       "ok": true
     },
     {
-      "name": "list skills reports 26 skills and description overhead",
+      "name": "list skills reports the full catalog and description overhead",
       "ok": true
     },
     {
@@ -44,7 +44,7 @@
       "ok": true
     },
     {
-      "name": "all 26 skills install and verify for the universal profile",
+      "name": "all suite skills install and verify for the universal profile",
       "ok": true
     },
     {

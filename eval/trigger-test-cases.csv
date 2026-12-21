@@ -51,3 +51,5 @@ T-25P,positive,web-test-automation,none,"Add stable E2E smoke tests, fixtures, a
 T-25N,negative,none,web-test-automation,"Run the manual regression checklist against staging and sign off the build.",Manual execution and sign-off belong to web-qc-testing.
 T-26P,positive,web-visual-design-system,none,"Set the visual direction, design tokens, component states, and review this dashboard for generic AI slop.",Positive trigger for visual design direction.
 T-26N,negative,none,web-visual-design-system,"Map the booking steps, page hierarchy, and loading and error states into a sitemap and flow spec.",Flow and page structure belong to web-information-architecture.
+T-27P,positive,web-ai-features,none,"Add a support chat assistant to our booking site that answers from our help docs and never gives medical advice.",Positive trigger for website AI feature design.
+T-27N,negative,none,web-ai-features,"Fine-tune a small language model on our support transcripts to improve tone.",Model training work is not website AI feature integration.

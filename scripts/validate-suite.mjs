@@ -17,7 +17,7 @@ const PHASES = [
   { id: 'backend', label: 'Backend, data, security and privacy', skills: ['web-database-design', 'web-backend-api', 'web-auth-access', 'web-application-security', 'web-privacy-compliance'] },
   { id: 'verify', label: 'QA, QC, automation and release', skills: ['web-qa-strategy', 'web-qc-testing', 'web-test-automation', 'web-release-gates'] },
   { id: 'operate', label: 'DevOps, observability, analytics and handover', skills: ['web-devops-deployment', 'web-observability-incident', 'web-analytics', 'web-maintenance-handover'] },
-  { id: 'cross', label: 'Cross-cutting delivery discipline', skills: ['web-context-efficiency'] },
+  { id: 'cross', label: 'Cross-cutting delivery discipline', skills: ['web-context-efficiency', 'web-ai-features'] },
 ];
 
 const EXPECTED = PHASES.flatMap((p) => p.skills);

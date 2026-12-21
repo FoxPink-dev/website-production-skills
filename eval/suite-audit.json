@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-21T12:50:00.400Z",
+  "generatedAt": "2026-12-21T13:02:59.078Z",
   "suiteDir": "skills",
   "summary": {
     "status": "PASS",
-    "skillCount": 26,
-    "expectedSkillCount": 26,
-    "supportFileCount": 32,
+    "skillCount": 27,
+    "expectedSkillCount": 27,
+    "supportFileCount": 35,
     "scriptCount": 2,
-    "progressiveCount": 26,
+    "progressiveCount": 27,
     "progressiveRatio": 1,
     "tokens": {
-      "total": 25682,
+      "total": 26933,
       "median": 984,
       "max": 1199,
-      "avg": 987.8
+      "avg": 997.5
     },
     "descTokens": {
       "median": 48,
       "max": 59,
-      "total": 1251
+      "total": 1299
     },
     "errors": 0,
     "warnings": 0,
@@ -29,10 +29,10 @@
     },
     "duplicatePairs": [],
     "triggerCases": {
-      "total": 52,
-      "positive": 26,
-      "negative": 26,
-      "skillsCovered": 26
+      "total": 54,
+      "positive": 27,
+      "negative": 27,
+      "skillsCovered": 27
     },
     "operatingCases": {
       "total": 12,
@@ -110,9 +110,10 @@
         "id": "cross",
         "label": "Cross-cutting delivery discipline",
         "skills": [
-          "web-context-efficiency"
+          "web-context-efficiency",
+          "web-ai-features"
         ],
-        "present": 1
+        "present": 2
       }
     ]
   },
@@ -128,6 +129,32 @@
       "supportFiles": 2,
       "referenceFiles": 1,
       "scriptFiles": 1,
+      "progressive": true,
+      "riskKinds": [],
+      "checks": {
+        "frontmatter": true,
+        "nameMatchesDir": true,
+        "license": true,
+        "descriptionTrigger": true,
+        "descriptionBoundary": true,
+        "workflow": true,
+        "example": true,
+        "verification": true,
+        "antiPatterns": true,
+        "handoffContract": true
+      }
+    },
+    {
+      "id": "web-ai-features",
+      "path": "web-ai-features",
+      "name": "web-ai-features",
+      "description": "Use when adding AI features to a website such as chat assistants, semantic search, recommendations, summarization, or generation. Skip for classic CRUD, analytics-only work, or model training.",
+      "tokens": 1192,
+      "descTokens": 48,
+      "lines": 61,
+      "supportFiles": 1,
+      "referenceFiles": 1,
+      "scriptFiles": 0,
       "progressive": true,
       "riskKinds": [],
       "checks": {
@@ -226,11 +253,11 @@
       "path": "web-backend-api",
       "name": "web-backend-api",
       "description": "Use when designing or implementing website APIs, server logic, validation, integrations, jobs, caching, or backend reliability. Skip for database schema design, pure frontend work, or infrastructure provisioning.",
-      "tokens": 1015,
+      "tokens": 1045,
       "descTokens": 53,
       "lines": 55,
-      "supportFiles": 1,
-      "referenceFiles": 1,
+      "supportFiles": 2,
+      "referenceFiles": 2,
       "scriptFiles": 0,
       "progressive": true,
       "riskKinds": [],
@@ -252,11 +279,11 @@
       "path": "web-content-ux-writing",
       "name": "web-content-ux-writing",
       "description": "Use when planning website content, UX microcopy, CMS content models, editorial workflows, or localisation. Skip for visual styling, backend storage, or technical SEO crawling.",
-      "tokens": 875,
+      "tokens": 904,
       "descTokens": 44,
       "lines": 60,
-      "supportFiles": 1,
-      "referenceFiles": 1,
+      "supportFiles": 2,
+      "referenceFiles": 2,
       "scriptFiles": 0,
       "progressive": true,
       "riskKinds": [],

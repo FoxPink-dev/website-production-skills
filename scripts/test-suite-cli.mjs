@@ -63,6 +63,11 @@ function countVerifiedFiles() {
     .reduce((total, entry) => total + listAllFiles(join(SUITE_DIR, entry.name)).length, 0);
 }
 
+function skillCount() {
+  return readdirSync(SUITE_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && existsSync(join(SUITE_DIR, entry.name, 'SKILL.md'))).length;
+}
+
 const PROFILE_PATHS = {
   universal: ['.agents/skills', '~/.agents/skills'],
   opencode: ['.opencode/skills', '~/.config/opencode/skills'],
@@ -122,10 +127,10 @@ test('list profiles includes the full agent matrix', () => {
   assert(result.output.includes('docs/agent-compatibility.md'), 'docs pointer');
 });
 
-test('list skills reports 26 skills and description overhead', () => {
+test('list skills reports the full catalog and description overhead', () => {
   const result = run(['--list']);
   assertEqual(result.status, 0, 'exit code');
-  assert(result.output.includes('Available production skills (26)'), 'skill count');
+  assert(result.output.includes(`Available production skills (${skillCount()})`), 'skill count');
   assert(result.output.includes('web-orchestrator'), 'sample skill');
   assert(/All descriptions cost ~\d+ tokens per agent step/.test(result.output), 'description overhead');
 });
@@ -223,18 +228,18 @@ test('custom destination supports clients without a profile', () => {
   assert(!existsSync(join(project, '.claude')), 'no default profile directory created');
 });
 
-test('all 26 skills install and verify for the universal profile', () => {
+test('all suite skills install and verify for the universal profile', () => {
   const project = makeDir('all-universal');
   const result = run(['--agent', 'universal'], { cwd: project });
   assertEqual(result.status, 0, 'exit code');
-  assert(result.output.includes('Installed 26, replaced 0, skipped 0'), 'summary');
+  assert(result.output.includes(`Installed ${skillCount()}, replaced 0, skipped 0`), 'summary');
   assert(result.output.includes(`verified ${countVerifiedFiles()} file(s)`), 'verified file count');
   const destRoot = join(project, '.agents', 'skills');
-  assertEqual(readdirSync(destRoot).length, 26, 'installed skill count');
+  assertEqual(readdirSync(destRoot).length, skillCount(), 'installed skill count');
   assertEqual(readdirSync(destRoot).filter((name) => name.startsWith('.')).length, 0, 'no temp folders');
   const verify = run(['--agent', 'universal', '--verify'], { cwd: project });
   assertEqual(verify.status, 0, 'verify exit code');
-  assert(verify.output.includes('Verification: 26/26 skill(s) match'), 'verify all summary');
+  assert(verify.output.includes(`Verification: ${skillCount()}/${skillCount()} skill(s) match`), 'verify all summary');
 });
 
 test('verify detects changed and missing files without modifying them', () => {

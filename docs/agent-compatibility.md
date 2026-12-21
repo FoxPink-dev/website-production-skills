@@ -1,6 +1,6 @@
 # Agent Compatibility and Installation Paths
 
-Version: **v1.3.1** (2026-12-21)
+Version: **v1.4.0** (2026-12-21)
 
 The suite follows the open [Agent Skills](https://agentskills.io/specification) layout: one folder per skill, a `SKILL.md` with `name` and `description` frontmatter, references and helper scripts inside the skill folder, and no runtime dependencies. Because of that layout, the same 26 skills can be installed for many different coding agents.
 
@@ -24,7 +24,7 @@ node scripts/install-suite.mjs --agent universal
 # Install for one agent in the user profile instead of the project
 node scripts/install-suite.mjs --agent codex --scope global
 
-# Install all 26 skills into a custom or unlisted client directory
+# Install all 27 skills into a custom or unlisted client directory
 node scripts/install-suite.mjs --dest C:\path\to\project\.my-client\skills
 
 # Verify installed copies byte-for-byte without modifying them
@@ -37,7 +37,7 @@ node scripts/install-suite.mjs --agent codex --force
 - `--agent <profile>` accepts the profile ID or any alias shown below (for example `claude-code` -> `claude`).
 - `--scope project` (default) resolves the profile path from the current directory; `--scope global` resolves `~` from the user home directory.
 - `--dest <dir>` is relative to the current directory unless absolute, accepts any skills directory, and cannot be combined with `--agent` or `--scope`.
-- `--ids=a,b` limits install or verification to specific skill IDs. Without it, install uses all 26 skills and `--verify` checks every installed suite skill.
+- `--ids=a,b` limits install or verification to specific skill IDs. Without it, install uses all 27 skills and `--verify` checks every installed suite skill.
 - `--dry-run` prints the plan and creates nothing. `--verify` reads files only. `--force` is required to replace an existing skill folder.
 - Installations copy into a temporary folder next to the target, verify every file byte-for-byte, swap the folder into place, verify again, and remove the backup. If a swap fails, the previous folder is restored.
 - Existing skill folders are skipped unless `--force` is given, so local edits are never overwritten accidentally.
@@ -229,7 +229,7 @@ The [Agent Skills client directory](https://agentskills.io/clients) lists additi
 
 ## Choosing what to install
 
-Every installed skill adds its `description` to the agent's skill list. With all 26 skills installed, the descriptions cost about **1,239 tokens per agent step** in the estimate used by this repository. Install only the phases you need:
+Every installed skill adds its `description` to the agent's skill list. With all 27 skills installed, the descriptions cost about **1,299 tokens per agent step** in the estimate used by this repository. Install only the phases you need:
 
 ```powershell
 # Planning phase only
