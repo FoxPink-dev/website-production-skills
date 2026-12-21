@@ -7,6 +7,7 @@ A task packet is the smallest durable artifact that lets an agent execute a piec
 - Delegating to a subagent or another person, or splitting a phase across parallel workers.
 - Multi-step changes where scope, acceptance checks, ownership, or approval limits could be forgotten.
 - Work that needs a stop condition, a rollback path, or auditable evidence.
+- A fix that touches two or more files gets a compact packet stated before editing, even when you do not delegate.
 - For a tiny single-file fix, the short task contract in `web-context-efficiency` is enough; expand to a packet if the change grows.
 
 ## Required fields

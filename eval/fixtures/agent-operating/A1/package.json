@@ -1,0 +1,1 @@
+{ "name": "a1-login-app", "private": true, "type": "module", "scripts": { "test": "node --test test/*.test.mjs" } }

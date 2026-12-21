@@ -6,7 +6,7 @@ Suite: `skills/` (27 skills, v1.12.0). Goal: verify structure, tooling, multi-ag
 
 | Layer | Content | Result |
 |-------|---------|--------|
-| L1 - Static audit | `node scripts/validate-suite.mjs` | **PASS**: 27/27 skills, 0 errors, 0 warnings, median ~986 tokens/SKILL.md (total 27,364, max ~1,196), description median ~48 tokens (max ~59, total ~1,299), progressive 27/27, 37 support files (35 references + 2 scripts), 54 trigger cases (27/27 skills), 12 agent-operating cases (A1-A5 required), required agent-ready references/sections present, English-language repository check PASS |
+| L1 - Static audit | `node scripts/validate-suite.mjs` | **PASS**: 27/27 skills, 0 errors, 0 warnings, median ~986 tokens/SKILL.md (total 27,360, max ~1,192), description median ~48 tokens (max ~59, total ~1,299), progressive 27/27, 37 support files (35 references + 2 scripts), 54 trigger cases (27/27 skills), 12 agent-operating cases (A1-A5 required), required agent-ready references/sections present, English-language repository check PASS |
 | L2 - Tool tests | `node scripts/test-suite-tools.mjs` | **PASS 9/9**: 2 bad + 2 good HTML fixtures plus tracker and Lighthouse budget fixtures for `scan-html-a11y.mjs`, `scan-html-seo.mjs`, `scan-trackers.mjs`, and `check-budget.mjs` |
 | L2b - Installer CLI tests | `node scripts/test-suite-cli.mjs` | **PASS 13/13**: profiles, aliases, project/global resolution, dry-run, selective install, skip, atomic force replace, custom destination, verify, error paths |
 | L2c - Eval checker tests | `node scripts/test-suite-eval.mjs` | **PASS 13/13**: sheet validation, filters, trigger/scenario/operating gate criteria, exit codes |

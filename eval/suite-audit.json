@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T13:40:16.059Z",
+  "generatedAt": "2026-12-21T14:41:17.159Z",
   "suiteDir": "skills",
   "summary": {
     "status": "PASS",
@@ -10,10 +10,10 @@
     "progressiveCount": 27,
     "progressiveRatio": 1,
     "tokens": {
-      "total": 27364,
+      "total": 27360,
       "median": 1006,
-      "max": 1196,
-      "avg": 1013.5
+      "max": 1192,
+      "avg": 1013.3
     },
     "descTokens": {
       "median": 48,
@@ -539,9 +539,9 @@
       "path": "web-orchestrator",
       "name": "web-orchestrator",
       "description": "Use when starting or coordinating a website project, selecting delivery skills, deciding whether to delegate or parallelize work, or checking phase gates. Skip when one known skill covers the task and no routing or gate check is needed.",
-      "tokens": 1196,
+      "tokens": 1192,
       "descTokens": 59,
-      "lines": 66,
+      "lines": 65,
       "supportFiles": 6,
       "referenceFiles": 6,
       "scriptFiles": 0,

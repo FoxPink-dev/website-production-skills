@@ -1,5 +1,19 @@
 # Changelog - Website Production Skills Suite
 
+## Unreleased
+
+### Changed
+- `web-orchestrator` lite path now requires a task contract before editing, and a compact task packet when a change touches more than one file or is delegated; `references/task-packet.md` states the multi-file rule explicitly. This removes the conflict that let agents skip the packet on two-file fixes (A1). Two duplicated lines were trimmed to keep `SKILL.md` at ~1,192 tokens.
+
+### Added
+- `eval/fixtures/agent-operating/` with reproducible A1 (login redirect across middleware and router) and A7 (date bug plus unrelated debug endpoint and missing alt) fixtures, and rerun instructions.
+
+### Evaluated
+- Second client/model (Claude subagents, `claude-opus-5-5`, skills installed under `.agents/skills`): A7 passed 2/2, so the earlier A7 failures were model-specific. A1 failed 2/2 before this change; both runs read `web-orchestrator`, chose the lite path, and produced no packet.
+
+### Not Yet Run
+- A1 reruns with the updated `web-orchestrator` (two attempts were stopped by an API error before finishing).
+
 ## v1.12.0 - 2026-12-21
 
 ### Added

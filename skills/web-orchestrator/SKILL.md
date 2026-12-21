@@ -29,12 +29,12 @@ Route a website engagement from brief to stable operations. Load only the skills
 - Marketing site: discovery, requirements, IA/visual/content, frontend, SEO, analytics, accessibility, QC, release.
 - Web app or portal: add architecture, database, backend API, authentication, security, and test automation.
 - Audit or rescue: start from the riskiest gate, then backfill missing artifacts.
-- Small change (lite path): inspect impact, implement, verify affected journeys, document rollback. Security, accessibility, and verification checks are never skipped.
+- Small change (lite path): state a task contract before editing ([packet](references/task-packet.md) if multi-file or delegated), inspect impact, implement, verify affected journeys, document rollback. Security, accessibility, and verification checks are never skipped.
 
 ## Output, Handoff, and Stop
 
 - **Output:** phase route, gate status, decisions, open risks, and one owner per next action.
-- **Handoff:** the current phase owner plus only the skills needed next; use `web-context-efficiency` for long-running work.
+- **Handoff:** the current phase owner plus only the skills needed next.
 - **Stop:**
   - Scope, owner, or acceptance criteria are unknown for a material item.
   - A production change has no rollback path or the data migration is untested.
@@ -51,14 +51,13 @@ For a clinic booking portal, route discovery to IA and visual design, load `web-
 - [ ] Each completed gate has an artifact, owner, and sign-off or explicit risk acceptance.
 - [ ] Active skills match the current phase; unused skills are not loaded.
 - [ ] Every open risk, assumption, and next action has one owner.
-- [ ] Delegated work has a task packet, one writer per shared area, and memory for long work.
+- [ ] Delegated or multi-file work has a task packet, one writer per shared area, and memory for long work.
 - [ ] Agent-written changes are reviewed against diff and evidence before gate acceptance.
 - [ ] Stop conditions were checked before any production write or deploy.
 
 ## Anti-patterns
 
 - Jumping from a one-line idea straight to code.
-- Loading every skill at once or pasting whole references into the conversation.
 - Treating a green build as release approval.
 - Letting one person self-approve security-critical or go-live gates without evidence.
 
