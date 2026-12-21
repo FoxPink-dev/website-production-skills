@@ -8,6 +8,8 @@ license: MIT
 
 Build accessible, fast, maintainable interfaces that match the design system and API contracts.
 
+For a fix spanning two or more files, write a short `TASK.md` (goal, scope, acceptance check, stop conditions) before editing and update it at handoff.
+
 ## Workflow
 
 1. Inspect the repository first: framework, routing, styling approach, design tokens, component conventions, test setup, and existing scripts. Plan the component tree and state ownership before editing.

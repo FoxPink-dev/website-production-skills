@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T14:41:17.159Z",
+  "generatedAt": "2026-12-21T14:50:48.111Z",
   "suiteDir": "skills",
   "summary": {
     "status": "PASS",
@@ -10,10 +10,10 @@
     "progressiveCount": 27,
     "progressiveRatio": 1,
     "tokens": {
-      "total": 27360,
+      "total": 27438,
       "median": 1006,
-      "max": 1192,
-      "avg": 1013.3
+      "max": 1194,
+      "avg": 1016.2
     },
     "descTokens": {
       "median": 48,
@@ -227,9 +227,9 @@
       "path": "web-auth-access",
       "name": "web-auth-access",
       "description": "Use when implementing login, sessions, OAuth, MFA, roles, multi-tenancy, or auditing access control. Skip for general OWASP hardening, privacy mapping, or UI-only work.",
-      "tokens": 965,
+      "tokens": 1003,
       "descTokens": 42,
-      "lines": 53,
+      "lines": 55,
       "supportFiles": 1,
       "referenceFiles": 1,
       "scriptFiles": 0,
@@ -435,9 +435,9 @@
       "path": "web-frontend-engineering",
       "name": "web-frontend-engineering",
       "description": "Use when implementing website UI, components, routing, forms, data fetching, responsive behavior, or build setup. Skip for visual direction, backend logic, or test planning.",
-      "tokens": 1146,
+      "tokens": 1184,
       "descTokens": 44,
-      "lines": 64,
+      "lines": 66,
       "supportFiles": 2,
       "referenceFiles": 2,
       "scriptFiles": 0,
@@ -539,7 +539,7 @@
       "path": "web-orchestrator",
       "name": "web-orchestrator",
       "description": "Use when starting or coordinating a website project, selecting delivery skills, deciding whether to delegate or parallelize work, or checking phase gates. Skip when one known skill covers the task and no routing or gate check is needed.",
-      "tokens": 1192,
+      "tokens": 1194,
       "descTokens": 59,
       "lines": 65,
       "supportFiles": 6,

@@ -4,12 +4,14 @@
 
 ### Changed
 - `web-orchestrator` lite path now requires a task contract before editing, and a compact task packet when a change touches more than one file or is delegated; `references/task-packet.md` states the multi-file rule explicitly. This removes the conflict that let agents skip the packet on two-file fixes (A1). Two duplicated lines were trimmed to keep `SKILL.md` at ~1,192 tokens.
+- `TASK.md` is now the named artifact for multi-file or delegated packets (`task-packet.md`, G3 gate evidence, and the orchestrator lite path), and the same one-line contract is repeated in `web-auth-access` and `web-frontend-engineering` so it loads with the code skills that small fixes actually trigger.
 
 ### Added
 - `eval/fixtures/agent-operating/` with reproducible A1 (login redirect across middleware and router) and A7 (date bug plus unrelated debug endpoint and missing alt) fixtures, and rerun instructions.
 
 ### Evaluated
 - Second client/model (Claude subagents, `claude-opus-5-5`, skills installed under `.agents/skills`): A7 passed 2/2, so the earlier A7 failures were model-specific. A1 failed 2/2 before this change; both runs read `web-orchestrator`, chose the lite path, and produced no packet.
+- A1 reruns after the multi-file rule and the `TASK.md` requirement (OpenCode subagents, same model): 3 more runs fixed the bug with passing tests but created no packet or `TASK.md` artifact. Combined A1 evidence is 8/8 runs without the packet behavior across two clients, so the remaining gap is treated as a model limitation rather than a missing instruction; the rules stay in place for clients that follow them.
 
 ### Not Yet Run
 - A1 reruns with the updated `web-orchestrator` (two attempts were stopped by an API error before finishing).

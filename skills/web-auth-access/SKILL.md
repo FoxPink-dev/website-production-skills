@@ -8,6 +8,8 @@ license: MIT
 
 Implement identity and authorization with proven primitives, least privilege, and explicit object-level and tenant checks.
 
+For a fix spanning two or more files, write a short `TASK.md` (goal, scope, acceptance check, stop conditions) before editing and update it at handoff.
+
 ## Workflow
 
 1. Map actors, protected assets, and actions. Build an authorization matrix (role × resource × action × conditions) including admin, support, and service accounts. Default to deny.

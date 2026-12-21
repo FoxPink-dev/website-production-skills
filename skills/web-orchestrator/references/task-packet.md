@@ -7,7 +7,7 @@ A task packet is the smallest durable artifact that lets an agent execute a piec
 - Delegating to a subagent or another person, or splitting a phase across parallel workers.
 - Multi-step changes where scope, acceptance checks, ownership, or approval limits could be forgotten.
 - Work that needs a stop condition, a rollback path, or auditable evidence.
-- A fix that touches two or more files gets a compact packet stated before editing, even when you do not delegate.
+- A fix that touches two or more files gets a compact packet written to `TASK.md` before editing, even when you do not delegate.
 - For a tiny single-file fix, the short task contract in `web-context-efficiency` is enough; expand to a packet if the change grows.
 
 ## Required fields
@@ -74,7 +74,7 @@ Status: <ready | in progress | blocked | done>
 
 ## Rules for using the packet
 
-- Keep one live packet per task. When scope or acceptance changes, update the packet with owner approval instead of relying on chat memory.
+- Write the packet to `TASK.md` at the project root (or the path the owner names) before editing, and delete or archive it at handoff. Keep one live packet per task. When scope or acceptance changes, update the packet with owner approval instead of relying on chat memory.
 - Acceptance checks must be runnable or inspectable by a reviewer. "Works" or "looks good" is not evidence.
 - Include only links and excerpts needed now; do not paste full references, logs, or secrets.
 - When a check cannot run, record why, what remains unverified, and who accepts the risk.

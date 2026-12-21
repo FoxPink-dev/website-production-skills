@@ -29,7 +29,7 @@ Route a website engagement from brief to stable operations. Load only the skills
 - Marketing site: discovery, requirements, IA/visual/content, frontend, SEO, analytics, accessibility, QC, release.
 - Web app or portal: add architecture, database, backend API, authentication, security, and test automation.
 - Audit or rescue: start from the riskiest gate, then backfill missing artifacts.
-- Small change (lite path): state a task contract before editing ([packet](references/task-packet.md) if multi-file or delegated), inspect impact, implement, verify affected journeys, document rollback. Security, accessibility, and verification checks are never skipped.
+- Small change (lite path): state a task contract before editing ([TASK.md packet](references/task-packet.md) if multi-file or delegated), inspect impact, implement, verify affected journeys, document rollback. Security, accessibility, and verification checks are never skipped.
 
 ## Output, Handoff, and Stop
 
