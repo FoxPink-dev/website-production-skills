@@ -1,6 +1,7 @@
 ---
 name: web-orchestrator
-description: Use when starting or coordinating a website project, selecting delivery skills, or checking phase gates.
+description: Use when starting or coordinating a website project, selecting delivery skills, or checking phase gates. Skip when one known skill covers the task and no routing or gate check is needed.
+license: MIT
 ---
 
 # Web Production Orchestrator
@@ -30,12 +31,15 @@ Route a website engagement from brief to stable operations. Load only the skills
 - Audit or rescue: start from the riskiest gate (security, performance, quality, or operations), then backfill missing artifacts.
 - Small change (lite path): inspect impact, implement, verify affected journeys, document rollback. Security, accessibility, and verification checks are never skipped.
 
-## Stop conditions
+## Output, Handoff, and Stop
 
-- Scope, owner, or acceptance criteria are unknown for a material item.
-- A production change has no rollback path or the data migration is untested.
-- Secrets, personal data, or payment data may be exposed; pause and load `web-application-security` or `web-privacy-compliance`.
-- Required accessibility, legal, or client approval is missing.
+- **Output:** phase route, gate status, decisions, open risks, and one owner per next action.
+- **Handoff:** the current phase owner plus only the skills needed next; use `web-context-efficiency` for long-running work.
+- **Stop:**
+  - Scope, owner, or acceptance criteria are unknown for a material item.
+  - A production change has no rollback path or the data migration is untested.
+  - Secrets, personal data, or payment data may be exposed; pause and load `web-application-security` or `web-privacy-compliance`.
+  - Required accessibility, legal, or client approval is missing.
 
 ## Example
 

@@ -2,14 +2,16 @@
 
 An original, English-only suite of **26 Agent Skills** for delivering websites end to end: discovery and scoping -> requirements -> architecture -> planning -> UX/UI/content -> frontend -> database/backend/auth/security/privacy -> QA/QC/automation -> release -> DevOps/observability/analytics -> handover and maintenance.
 
-- **Version**: v1.0.2 (2026-12-21)
+- **Version**: v1.1.0 (2026-12-21)
 - **License**: MIT (see [`LICENSE`](LICENSE))
 - **Coverage**: 26 skills in 7 groups, 26 reference checklists/templates, and 2 zero-dependency HTML scanners
-- **Token profile**: median ~853 tokens per `SKILL.md`, ~29-token median description, ~760 always-on description tokens per step if all 26 skills are installed
+- **Multi-agent support**: 24 built-in installer profiles, aliases, project/global scopes, `--dest` fallback for any other client, plus `--dry-run`, `--verify`, and verified atomic replacement
+- **Token profile**: median ~983 tokens per `SKILL.md`, ~48-token median and ~56-token maximum description, ~1,239 always-on description tokens per step if all 26 skills are installed (est.)
+- **Trigger hygiene**: every description starts with `Use when ...` and includes a concise `Skip` boundary; every skill ends its workflow with documented `Output`, `Handoff`, and `Stop` conditions
 - **Language**: all skills, references, scripts, and documentation are English only
-- **Static checks**: PASS 26/26, 0 errors, 0 warnings; tool tests PASS 4/4; English-only language check PASS
+- **Static checks**: PASS 26/26, 0 errors, 0 warnings; CLI tests PASS 13/13; tool tests PASS 4/4; English-only language check PASS
 
-> Static checks validate structure, token budget, links, scripts, and safety patterns. They do not replace real-model evaluation. The 26-scenario A/B plan is in [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md); real-model runs have not been executed yet.
+> Static checks validate structure, token budget, links, scripts, and safety patterns. They do not replace real-model evaluation. The 26-scenario A/B plan and 52 trigger cases are in [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md); real-model runs have not been executed yet.
 
 ## Skill groups
 
@@ -25,74 +27,112 @@ Full catalog with token estimates, triggers, and support files: [`skills/README.
 
 ## Installation
 
-Each skill follows the standard `SKILL.md` layout: the folder name is the skill ID, frontmatter contains `name` and `description`, and detailed checklists/templates live in `references/`. Install only the phases you need to keep always-on token overhead low.
+Each skill follows the standard Agent Skills `SKILL.md` layout: the folder name is the skill ID, frontmatter contains `name` and `description`, and detailed checklists/templates live in `references/`. Install only the phases you need to keep always-on token overhead low.
 
 ```powershell
-# List all skills with body and description token estimates
+# List skills with body and description token estimates
 node scripts/install-suite.mjs --list
 
-# Install the planning phase into a test project (recommended)
-node scripts/install-suite.mjs --dest C:\path\to\project\.opencode\skills `
+# List all built-in agent profiles and aliases
+node scripts/install-suite.mjs --list-agents
+
+# Preview an install into the shared .agents/skills directory (recommended, portable)
+node scripts/install-suite.mjs --agent universal --dry-run
+
+# Install the planning phase into the current project's shared skills directory
+node scripts/install-suite.mjs --agent universal `
   --ids=web-orchestrator,web-discovery-scoping,web-requirements-spec,web-solution-architecture,web-delivery-planning
 
-# Install all 26 skills (adds ~760 description tokens per agent step)
-node scripts/install-suite.mjs --dest C:\path\to\project\.opencode\skills --force
+# Install for a specific client (examples: opencode, claude, codex, kiro, cursor, copilot, gemini, cline, roo, kilo)
+node scripts/install-suite.mjs --agent codex --scope project --ids=web-orchestrator,web-seo
+
+# Install for the current user instead of the current project
+node scripts/install-suite.mjs --agent claude --scope global --ids=web-orchestrator
+
+# Install a custom or unlisted client's skills folder
+node scripts/install-suite.mjs --dest C:\path\to\project\.my-client\skills --ids=web-orchestrator
+
+# Check installed copies against the suite without changing files
+node scripts/install-suite.mjs --agent codex --verify
+
+# Replace existing skill folders (each replacement is staged, verified, and rolled back on failure)
+node scripts/install-suite.mjs --agent universal --ids=web-orchestrator --force
 ```
 
-OpenCode scans project `.opencode/skills/<id>/SKILL.md`, global `~/.config/opencode/skills/`, and is compatible with `.claude/skills/` and `.agents/skills/`. Only `name` and `description` are advertised until a skill is invoked.
+- **Shared path first:** `.agents/skills/` (project) and `~/.agents/skills/` (global) are read by many Agent Skills clients. Use `--agent universal` for portability, or a client profile when you need its dedicated folder.
+- **Dedicated profiles:** `--agent <profile>` resolves the documented project path from the current directory, or the global path under the user home with `--scope global`. Aliases such as `claude-code`, `github-copilot`, `gemini-cli`, and `vscode` are accepted.
+- **Any other client:** `--dest <skills-dir>` works with any directory-based client, including those without a built-in profile.
+- **Safety:** existing skill folders are skipped unless `--force` is given. Dry runs write nothing, and `--verify` only reads files.
+- **All 26 skills installed:** adds about 1,239 description tokens per agent step, so selective `--ids` or per-phase installs are recommended.
+
+Full profile table, per-client paths, quirks, aliases, and official sources: [`docs/agent-compatibility.md`](docs/agent-compatibility.md).
 
 > During testing, install selected skills into a separate test project with `--ids`; do not point the agent's `skills` directory directly at this repository's `skills/` folder.
 
 ## Verification
 
 ```powershell
-# Static audit: frontmatter, token budget, sections, relative links, risk patterns, script syntax, English-only check
-node scripts/validate-suite.mjs
+# Full local test command: CLI tests, scanner fixture tests, and static audit
+npm test
 
-# Functional tests: bad/good fixtures for the 2 HTML scan scripts
+# Or run each layer directly
+node scripts/test-suite-cli.mjs
 node scripts/test-suite-tools.mjs
+node scripts/validate-suite.mjs
 ```
 
 Outputs:
 
 - `eval/suite-audit.json`: per-skill metrics and audit status
+- `eval/suite-cli-test.json`: installer CLI test results
 - `eval/suite-tools-test.json`: scanner fixture test results
+
+CI runs `npm test` on Node 20 and 22 across Ubuntu, Windows, and macOS in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ## Evaluation
 
 - 26-scenario routing and A/B evaluation procedure: [`eval/suite-eval-plan.md`](eval/suite-eval-plan.md)
 - Scenario definitions: [`eval/suite-test-cases.csv`](eval/suite-test-cases.csv)
-- Result sheet template: [`eval/results-template.csv`](eval/results-template.csv)
+- 52 trigger cases (26 positive + 26 negative/near-miss): [`eval/trigger-test-cases.csv`](eval/trigger-test-cases.csv)
+- Result sheet templates: [`eval/results-template.csv`](eval/results-template.csv), [`eval/trigger-results-template.csv`](eval/trigger-results-template.csv)
 - Version history: [`eval/suite-changelog.md`](eval/suite-changelog.md)
 
-Copy `eval/results-template.csv` to a local `eval/results-suite-<YYYYMMDD>.csv` file for each evaluation round. Local result files are gitignored.
+Copy a result template to a local `eval/results-suite-<YYYYMMDD>.csv` or `eval/trigger-results-<YYYYMMDD>.csv` file for each evaluation round. Local result files are gitignored.
 
 ## Repository layout
 
 ```text
 website-production-skills/
-|-- README.md
-|-- LICENSE
+|-- .github/workflows/ci.yml       # Node 20/22 test matrix on Ubuntu, Windows, macOS
+|-- .gitattributes                 # consistent LF line endings
 |-- .gitignore
+|-- LICENSE                        # MIT
+|-- README.md
+|-- package.json                   # zero-dependency scripts and version
 |-- docs/
-|   `-- suite-blueprint.md          # workflow, gates, roles, design principles, coverage, testing
+|   |-- agent-compatibility.md     # 24 profiles, paths, quirks, fallback, official sources
+|   `-- suite-blueprint.md         # workflow, gates, roles, design principles, coverage, testing
 |-- eval/
-|   |-- results-template.csv        # A/B result sheet template
-|   |-- suite-audit.json            # static audit output
-|   |-- suite-changelog.md          # version history
-|   |-- suite-eval-plan.md          # evaluation plan
-|   |-- suite-test-cases.csv        # 26 routing + A/B scenarios
-|   `-- suite-tools-test.json       # HTML scanner test output
+|   |-- results-template.csv       # A/B result sheet template
+|   |-- suite-audit.json           # static audit output
+|   |-- suite-changelog.md         # version history
+|   |-- suite-cli-test.json        # installer CLI test output
+|   |-- suite-eval-plan.md         # L1-L4 evaluation plan
+|   |-- suite-test-cases.csv       # 26 routing + A/B scenarios
+|   |-- suite-tools-test.json      # HTML scanner test output
+|   |-- trigger-results-template.csv # trigger evaluation result template
+|   `-- trigger-test-cases.csv     # 52 positive and negative trigger cases
 |-- scripts/
-|   |-- install-suite.mjs           # list and install selected skills
-|   |-- test-suite-tools.mjs        # fixture tests for the 2 HTML scanners
-|   `-- validate-suite.mjs          # static suite audit
+|   |-- install-suite.mjs          # multi-agent list/install/verify CLI
+|   |-- test-suite-cli.mjs         # installer CLI tests
+|   |-- test-suite-tools.mjs       # fixture tests for the 2 HTML scanners
+|   `-- validate-suite.mjs         # static suite audit
 `-- skills/
-    |-- README.md                   # full skill catalog
+    |-- README.md                  # full skill catalog
     `-- web-<id>/
-        |-- SKILL.md                # trigger, workflow, rules, example, verification, anti-patterns
-        |-- references/*.md         # checklists/templates loaded on demand
-        `-- scripts/*.mjs           # HTML scanners in web-accessibility and web-seo
+        |-- SKILL.md               # trigger, workflow, rules, example, verification, anti-patterns, output/handoff/stop
+        |-- references/*.md        # checklists/templates loaded on demand
+        `-- scripts/*.mjs          # HTML scanners in web-accessibility and web-seo
 ```
 
 ## Design blueprint

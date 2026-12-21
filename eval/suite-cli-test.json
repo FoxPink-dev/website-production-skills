@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-21T11:50:33.451Z",
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "name": "list profiles includes the full agent matrix",
+      "ok": true
+    },
+    {
+      "name": "list skills reports 26 skills and description overhead",
+      "ok": true
+    },
+    {
+      "name": "dry-run plans a project install without creating directories",
+      "ok": true
+    },
+    {
+      "name": "profile map resolves every project and global target",
+      "ok": true
+    },
+    {
+      "name": "aliases resolve to canonical profiles",
+      "ok": true
+    },
+    {
+      "name": "project install copies and verifies selected skills only",
+      "ok": true
+    },
+    {
+      "name": "reinstall without force skips and preserves local edits",
+      "ok": true
+    },
+    {
+      "name": "force replace removes stale files and leaves no temporary folders",
+      "ok": true
+    },
+    {
+      "name": "global scope installs into the user home and not the project",
+      "ok": true
+    },
+    {
+      "name": "custom destination supports clients without a profile",
+      "ok": true
+    },
+    {
+      "name": "all 26 skills install and verify for the universal profile",
+      "ok": true
+    },
+    {
+      "name": "verify detects changed and missing files without modifying them",
+      "ok": true
+    },
+    {
+      "name": "argument and target errors fail clearly",
+      "ok": true
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 ---
 name: web-maintenance-handover
-description: Use when handing over a finished website, planning maintenance, dependency updates, runbooks, backups, or post-launch support.
+description: Use when handing over a finished website, planning maintenance, dependency updates, runbooks, backups, or post-launch support. Skip for active incident response or first-time architecture design.
+license: MIT
 ---
 
 # Website Handover and Maintenance
@@ -21,6 +22,12 @@ Transfer a finished site with clear ownership, documentation, and a maintenance 
 6. Establish maintenance calendar: dependency/security patches, runtime/CMS updates, backup restore tests, log/metrics/cost review, accessibility/SEO/performance spot checks, content review, and renewal dates for domains/certs/services.
 7. Run knowledge transfer: walkthrough of architecture and release process, shadow a deploy/rollback, record a session, and get written client acceptance.
 8. Keep a prioritized backlog/roadmap with owners; schedule a post-launch review at 2–4 weeks using analytics and incidents.
+
+## Output, Handoff, and Stop
+
+- **Output:** asset and account inventory, runbooks, backup-restore proof, SLA and support terms, maintenance calendar, and training record.
+- **Handoff:** accepted support model to `web-observability-incident`, `web-devops-deployment`, and the client support owner.
+- **Stop:** domain, certificate, or critical account ownership is unresolved; a restore drill fails; or the support owner or security contact is missing.
 
 ## Example
 

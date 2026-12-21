@@ -1,15 +1,16 @@
 # Blueprint: Website Production Skills Suite
 
-Version: **v1.0.2** - released 2026-12-21. This document describes the end-to-end website workflow, the corresponding skills, the design principles behind the suite, the coverage added by the suite, copyright rules, and the testing/upgrade process.
+Version: **v1.1.0** - released 2026-12-21. This document describes the end-to-end website workflow, the corresponding skills, the design principles behind the suite, the coverage added by the suite, multi-agent portability, copyright rules, and the testing/upgrade process.
 
 ## 1. Goals and design principles
 
 1. **Full lifecycle**: from brief, architecture, design, code, and testing through launch, operations, and handover - not just FE/BE.
 2. **Original work**: all 26 skills in `skills/` are written from scratch in English for this repository. No third-party skill text, code, checklists, or assets are bundled.
-3. **Progressive disclosure**: each `SKILL.md` is concise (~750-1,020 tokens); detailed checklists/templates live in `references/` and load only when needed. All 26 bodies total ~22k tokens if every skill is loaded, but an agent normally loads only 1-3 skills per phase.
-4. **Token hygiene**: short `description` fields (~22-34 tokens), totaling ~760 tokens if all 26 skills are installed; installing by phase is recommended. Every skill has a clear `Use when ...` trigger.
-5. **Evidence over slogans**: each skill has a numbered Workflow, Rules/Guardrails, Example, Verification checklist, and Anti-patterns; a gate passes only with an artifact + owner + evidence.
+3. **Progressive disclosure**: each `SKILL.md` is concise (~800-1,120 tokens, median ~983); detailed checklists/templates live in `references/` and load only when needed. All 26 bodies total ~25.5k tokens if every skill is loaded, but an agent normally loads only 1-3 skills per phase.
+4. **Token hygiene**: short `description` fields (~32-56 tokens, median ~48), totaling ~1,239 tokens if all 26 skills are installed; installing by phase is recommended. Every skill has a clear `Use when ...` trigger and a concise `Skip` boundary.
+5. **Evidence over slogans**: each skill has a numbered Workflow, Rules/Guardrails, Example, Output/Handoff/Stop contract, Verification checklist, and Anti-patterns; a gate passes only with an artifact + owner + evidence.
 6. **Safe defaults**: never run destructive actions on production unasked, never copy secrets/PII, never promise legal compliance in place of counsel, and stop when approval/rollback is missing.
+7. **Portable standard first**: `SKILL.md` stays Agent Skills-compatible, with no runtime dependencies, so one suite can be installed across many agent clients through documented paths.
 
 ## 2. End-to-end workflow map
 
@@ -60,9 +61,10 @@ The suite is organized around the following operating principles:
 | Explicit art direction and concrete UI review criteria (buried actions, unreadable tables, accessibility, complete component states) | `web-visual-design-system`; `web-information-architecture`; `web-frontend-engineering`; `design-review.md` checklist |
 | Multi-phase audits with evidence, severity, retest, threat modeling, false-positive awareness, privacy, and negative testing | `web-application-security`; `web-auth-access`; `web-privacy-compliance` |
 | Data integrity and backend reliability: money in minor units, idempotency, timeouts/backoff, N+1 prevention, locking/concurrency, keyset pagination, query-driven indexes | `web-database-design`; `web-backend-api`; `web-auth-access` |
-| Concise output that preserves important details, measuring tokens instead of guessing, avoiding too many always-on skills | `web-context-efficiency`; short `description` fields, concise bodies, and on-demand references across the suite |
+| Concise output that preserves important details, measuring tokens instead of guessing, avoiding too many always-on skills | `web-context-efficiency`; short `description` fields with `Use when`/`Skip` boundaries, concise bodies, Output/Handoff/Stop contracts, and on-demand references across the suite |
 | Standard frontmatter, progressive disclosure, bundled scripts/references, and multiple roles in one suite | `skills/<id>/SKILL.md + references + scripts` layout; `phase-gates.md` |
-| Objective quality checks and isolated test fixtures | `scripts/validate-suite.mjs`; `scripts/test-suite-tools.mjs`; 26-scenario test cases |
+| Multi-agent portability and safe installs | Agent Skills-compatible layout; 24 verified installer profiles plus `--dest` fallback; `--dry-run`, `--verify`, and staged atomic `--force` replacement |
+| Objective quality checks and isolated test fixtures | `scripts/validate-suite.mjs`; `scripts/test-suite-cli.mjs`; `scripts/test-suite-tools.mjs`; 26-scenario test cases; 52 trigger cases |
 
 ## 5. Coverage added by this suite
 
@@ -78,6 +80,8 @@ The suite is organized around the following operating principles:
 - **Observability & incidents**: logs/metrics/traces without PII, SLOs/alerts, mitigate-first response, runbooks, blameless postmortems.
 - **Handover & maintenance**: account/domain/cert ownership, backup-restore drills, SLAs, dependency-update cadence, client training.
 - **Token efficiency during delivery**: `web-context-efficiency` + progressive-disclosure design.
+- **Multi-agent installation**: Agent Skills layout with a universal `.agents/skills` target, 24 verified agent profiles and aliases, global/project scopes, custom `--dest` fallback, and safe staged replacement.
+- **Trigger disambiguation and completion contracts**: `Use when ... Skip ...` descriptions, Output/Handoff/Stop sections in every skill, and 52 positive/negative trigger test cases.
 
 ## 6. Adoption by project size
 
@@ -87,18 +91,28 @@ The suite is organized around the following operating principles:
 | Medium web app / portal | All of the Plan + Design + FE + DB/API/Auth/Security/Privacy + QA/QC/Automation/Release + DevOps/Handover groups | Install by phase as needed; no need to enable everything at once |
 | Large / regulated system | All 26 skills | Add legal counsel and dedicated penetration testing outside the skill scope |
 
-Always-on cost if all 26 skills are installed: **~760 description tokens per step**. Install by phase or use a group of 8-12 skills for real projects.
+Always-on cost if all 26 skills are installed: **~1,239 description tokens per step**. Install by phase or use a group of 8-12 skills for real projects.
 
 ## 7. Testing and upgrade process
 
-1. **Static audit**: `node scripts/validate-suite.mjs` -> passes with 0 errors; checks id/name, `Use when` trigger, token budget, required sections, relative links, risk patterns, script syntax, duplication, 26-skill coverage, and English-only content.
+1. **Static audit**: `node scripts/validate-suite.mjs` -> passes with 0 errors; checks id/name, `Use when` trigger, `Skip` boundary, token budget, required sections (including Output/Handoff/Stop), relative links, risk patterns, script syntax, duplication, 26-skill coverage, trigger cases, and English-only content.
 2. **Tool tests**: `node scripts/test-suite-tools.mjs` -> 4 bad/good fixtures for the 2 HTML scan scripts.
-3. **Scenario evaluation**: use the 26 test cases in `eval/suite-test-cases.csv`; score routing, workflow, artifacts, verification, safety, and conciseness; detailed procedure in `eval/suite-eval-plan.md`.
-4. **A/B with a real model**: baseline without skills vs. correctly installed skills (same repo, prompt, model, and tool permissions), 2-3 runs per scenario; record in `eval/results-suite-<YYYYMMDD>.csv`.
-5. **Improvement loop**: trigger bug -> edit `description`; missing step -> edit Workflow/Verification; missing detail -> add a reference; too many tokens -> shorten or split into a reference. After each change, rerun the audit and relevant tests, and update the changelog/version.
-6. **Suite release criteria**: audit PASS; tool tests PASS; >= 23/26 scenarios pass with the suite; no safety/verification regressions; token cost stays within budget.
+3. **Installer CLI tests**: `node scripts/test-suite-cli.mjs` -> 13 functional tests covering profiles, aliases, project/global resolution, dry-run, install, skip, atomic force replace, custom `--dest`, verify, and error paths.
+4. **Scenario evaluation**: use the 26 test cases in `eval/suite-test-cases.csv`; score routing, workflow, artifacts, verification, safety, and conciseness; detailed procedure in `eval/suite-eval-plan.md`.
+5. **Trigger evaluation**: use the 52 cases in `eval/trigger-test-cases.csv` (26 positive and 26 negative/near-miss) and record real-model runs in `eval/trigger-results-<YYYYMMDD>.csv` copied from the template.
+6. **A/B with a real model**: baseline without skills vs. correctly installed skills (same repo, prompt, model, and tool permissions), 2-3 runs per scenario; record in `eval/results-suite-<YYYYMMDD>.csv`.
+7. **Improvement loop**: trigger bug -> edit `description`; missing step -> edit Workflow/Verification; unclear completion -> edit Output/Handoff/Stop; missing detail -> add a reference; too many tokens -> shorten or split into a reference. After each change, rerun the audit and relevant tests, and update the changelog/version.
+8. **Suite release criteria**: audit PASS; tool and CLI tests PASS; >= 23/26 scenarios pass with the suite; no safety/verification regressions; median description tokens <= 60; total always-on description tokens <= 1,300 for all 26 skills (currently ~1,239).
 
-## 8. Copyright and license
+## 8. Multi-agent compatibility
+
+- `SKILL.md` follows the open Agent Skills layout; there are no agent-specific forks of the content.
+- Built-in profiles target official documented paths for 24 agents: universal/shared, OpenCode, Claude Code, Codex, Kiro, Cursor, GitHub Copilot/VS Code, Gemini CLI, Qwen Code, Cline, Roo Code, Kilo Code, Factory Droid, Devin/Windsurf, Junie, Augment Code, Letta Code, Command Code, Amp, Goose, OpenHands, Mistral Vibe, Warp, and OpenClaw.
+- Clients without a built-in profile use `--dest <skills-dir>`; the verified profile table, official sources, and client quirks are in `docs/agent-compatibility.md`.
+- Installer writes are safe by design: `--dry-run` writes nothing, `--verify` only reads, existing folders are skipped without `--force`, and `--force` stages, verifies, swaps, re-verifies, and restores the backup on failure.
+- Cross-platform tests run on Node 20/22 across Ubuntu, Windows, and macOS via `.github/workflows/ci.yml`.
+
+## 9. Copyright and license
 
 - All content in `skills/`, `scripts/`, `docs/`, and `eval/` is **original work** created for this repository, written in English, and released under the **MIT License** (see `LICENSE`).
 - This repository does not bundle third-party skill files, code, or assets. Public standards referenced in the guidance (WCAG, OWASP, Core Web Vitals) remain the property of their respective standards bodies.

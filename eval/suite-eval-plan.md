@@ -1,20 +1,20 @@
 # Suite Evaluation Plan: Website Production Skills
 
-Suite: `skills/` (26 skills, v1.0.2). Goal: verify structure, tooling, routing/triggering, and real-world effectiveness against a no-skill baseline; record evidence for upgrades.
+Suite: `skills/` (26 skills, v1.1.0). Goal: verify structure, tooling, multi-agent installation, trigger routing, and real-world effectiveness against a no-skill baseline; record evidence for upgrades.
 
 ## 1. Current test status (2026-12-21)
 
 | Layer | Content | Result |
 |-------|---------|--------|
-| L1 - Static audit | `node scripts/validate-suite.mjs` | **PASS**: 26/26 skills, 0 errors, 0 warnings, median ~853 tokens/SKILL.md, description median ~29 tokens, progressive 26/26, 28 support files, 2 scripts, English-only language check passed |
+| L1 - Static audit | `node scripts/validate-suite.mjs` | **PASS**: 26/26 skills, 0 errors, 0 warnings, median ~983 tokens/SKILL.md (total 25,475), description median ~48 tokens (max ~56, total ~1,239), progressive 26/26, 28 support files, 2 scripts, 52 trigger cases (26/26 skills), English-only language check PASS |
 | L2 - Tool tests | `node scripts/test-suite-tools.mjs` | **PASS 4/4**: 2 bad fixtures + 2 good fixtures for `scan-html-a11y.mjs` and `scan-html-seo.mjs` |
-| L2b - Installation | `node scripts/install-suite.mjs --dest ... --ids=...` | **PASS**: installed 2 skills into a temp folder with correct structure; `--list` shows 26 skills |
-| L3 - Scenarios with a model | 26 scenarios in `eval/suite-test-cases.csv` | **No real-model A/B run yet** - needs a model/harness; plan is ready below |
+| L2b - Installer CLI tests | `node scripts/test-suite-cli.mjs` | **PASS 13/13**: profiles, aliases, project/global resolution, dry-run, selective install, skip, atomic force replace, custom destination, verify, error paths |
+| L3 - Real-model triggers and scenarios | 52 trigger cases in `eval/trigger-test-cases.csv`; 26 A/B scenarios in `eval/suite-test-cases.csv` | **No real-model run yet** - needs agent/model access and a test harness; procedures are ready below |
 | L4 - Improvement | Skill revision loop based on L3 | No L3 data yet; process is defined |
 
-Detailed outputs: `eval/suite-audit.json`, `eval/suite-tools-test.json`.
+Detailed outputs: `eval/suite-audit.json`, `eval/suite-tools-test.json`, `eval/suite-cli-test.json`.
 
-> Note: L1/L2 only confirm structure, token budget, links, scripts, and risk patterns. They **do not** prove that skills help an agent outperform the baseline. That must be measured with L3 on a real model.
+> Note: L1/L2/L2b only confirm structure, token budget, links, scripts, risk patterns, and installer behavior. They **do not** prove that skills help an agent outperform the baseline. That must be measured with L3 on real models and agent clients.
 
 ## 2. L1 - Static audit
 
@@ -24,39 +24,84 @@ node scripts/validate-suite.mjs
 
 Pass conditions:
 - 26/26 skill IDs match the phase registry; none missing or extra.
-- `name` matches the folder name, kebab-case; `description` starts with `Use when` and is <= 40 estimated tokens.
-- `SKILL.md` warns at > 1200 tokens and errors at > 1500 tokens; contains `## Workflow` (numbered), `## Example`, `## Verification` (checkboxes), and `## Anti-patterns`.
+- `name` matches the folder name, lowercase kebab-case, <= 64 characters; frontmatter includes `license: MIT`.
+- `description` starts with `Use when`, includes a concise `Skip when ...` or `Skip for ...` boundary, warns above 280 characters or ~60 tokens, errors above 1024 characters.
+- `SKILL.md` warns above ~1200 tokens and errors above ~1500 tokens; contains `## Workflow` (numbered), `## Example`, `## Output, Handoff, and Stop` with `Output`, `Handoff`, `Stop` labels, `## Verification` (checkboxes), and `## Anti-patterns`.
 - Relative links exist; references have headings; `.mjs` scripts pass `node --check`; scripts with `--help` run successfully.
+- `eval/trigger-test-cases.csv` has 52 rows (26 positive + 26 negative), known skills, valid types, and at least one positive and one negative case per skill.
 - No `TODO/TBD/FIXME`; no dangerous patterns (pipe-to-shell, `rm -rf /`, base64 exec, prompt override, exfil domain, secret path).
 - No references to unknown skill IDs; no high content duplication between skills.
-- Skills, suite documentation, repository docs, and tests contain no accented Latin letters (English-only language check).
+- Skills, suite documentation, repository docs, evaluation CSV/templates, and tests contain no accented Latin letters (English-only language check).
 
-## 3. L2 - Tool tests
+## 3. L2 - Tool and installer tests
 
 ```powershell
 node scripts/test-suite-tools.mjs
+node scripts/test-suite-cli.mjs
 ```
 
-The test creates temporary fixtures:
+Tool fixtures create temporary HTML files:
 - `bad.html`: missing `lang`, empty title, missing alt, empty link/button, unlabeled input, positive `tabindex`, iframe without title, missing canonical/meta/OG/viewport/h1.
 - `good.html`: valid HTML with complete metadata, heading, label, alt, and iframe title.
 
-Expected: the a11y scanner reports all 8 error rules on the bad file; the SEO scanner reports all errors/warnings; both exit 0 on the good file. The test writes `eval/suite-tools-test.json`.
+Expected: the a11y scanner reports all 8 error rules on the bad file; the SEO scanner reports all errors/warnings; both exit 0 on the good file.
 
-## 4. L3 - Evaluate 26 scenarios (routing + A/B)
+Installer CLI tests use isolated temporary project and home directories and cover:
+- `--list-agents` output includes all 24 profiles, shared path, and docs pointer.
+- `--list` reports 26 skills and description overhead.
+- `--dry-run` creates no directories or files.
+- Every profile resolves the correct project and global path; aliases resolve to canonical profiles.
+- Selective project install copies and verifies only requested skills.
+- Reinstall without `--force` skips and preserves local edits.
+- `--force` removes stale files, restores source files, and leaves no temporary folders.
+- `--scope global` writes under the isolated home and leaves the project untouched.
+- `--dest` supports clients without a profile.
+- All 26 skills install and verify for the universal profile; total verified file count matches the suite.
+- `--verify` detects changed and missing files without modifying them.
+- Invalid agent, conflicting targets, missing target, invalid scope/destination combination, unknown IDs, incompatible flags, and empty destinations fail clearly.
+
+## 4. L3 - Real-model evaluation
+
+Two complementary checks are planned. Trigger evaluation is faster and should run first; scenario A/B evaluation measures end-to-end quality.
+
+### 4.1 Trigger evaluation (52 cases)
+
+Test set: `eval/trigger-test-cases.csv`.
+
+Columns: `id,type,expected_skill,should_not_trigger,prompt,notes`.
+
+- **Positive case:** the expected skill must be loaded (or clearly selected) for the prompt.
+- **Negative / near-miss case:** the named `should_not_trigger` skill must not be loaded for the prompt. Another correctly matching skill may be loaded and is recorded in `loaded_skills`.
+- Each of the 26 skills has 1 positive and 1 negative case.
+
+Run procedure:
+1. Pick a fresh test project; install the full suite for the agent under test with `node scripts/install-suite.mjs --agent <profile>` (or `--dest` for a custom client). Do not point the client at this repository's `skills/` folder.
+2. Use a fresh session for every case. Paste only the `prompt` column, with no extra hints naming the skill.
+3. Record the agent, model, run number, skill selection, loaded skills, pass/fail, and notes. For Codex 0.176+, run one round with default hidden descriptions and note whether `omit_skill_descriptions = false` was set in `~/.codex/config.toml`; record this in notes.
+4. Copy `eval/trigger-results-template.csv` to `eval/trigger-results-<YYYYMMDD>.csv` and fill one row per case per run.
+5. Repeat at least 2 runs per case for the primary agent; repeat key negative cases across representative clients and models.
+
+Trigger result columns:
+`case_id,type,agent,model,run,expected_skill,should_not_trigger,actual_skill,loaded_skills,pass,notes`
+
+Proposed trigger pass thresholds:
+- At least 50/52 cases pass, including at least 25/26 positive and at least 25/26 negative cases.
+- No negative case loads the target skill on 2 or more consecutive runs for the same agent/model.
+- Failures are classified and fixed at the description level before rerunning.
+
+### 4.2 Scenario A/B evaluation (26 scenarios)
 
 Test set: `eval/suite-test-cases.csv` has 26 scenarios, each covering 1 primary skill + supporting skills + `must_include` + `fail_if`.
 
-### 4.1 Preparation
-
+Preparation:
 1. Choose one fixed test project (for example, a booking mini-app or a static HTML/CSS project for frontend scenarios).
 2. For each scenario, run 2 branches with the **same model, same effort, same repo snapshot, same tool permissions, and a fresh session**:
    - **Baseline**: no skills from the suite installed.
-   - **Suite**: install by phase using `node scripts/install-suite.mjs --dest <test-project>\.opencode\skills --ids=<...> --force`; for the full-build scenario, install the expected skills.
+   - **Suite**: install by phase using `node scripts/install-suite.mjs --agent universal --ids=<...> --force` into an isolated test project (or the matching agent profile if testing a specific client); for the full-build scenario, install the expected skills.
 3. Run each branch at least 2 times (3 recommended) and alternate execution order to reduce bias; save prompt, model, skill IDs, output, token usage, tool calls, and duration.
 4. Score blind: rename output files before scoring.
 
-### 4.2 Per-scenario scoring scale (12 points)
+Per-scenario scoring scale (12 points):
 
 | Criterion | 0 | 1 | 2 |
 |-----------|---|---|---|
@@ -82,23 +127,25 @@ Copy `eval/results-template.csv` to `eval/results-suite-<YYYYMMDD>.csv` and fill
 
 ### 4.4 Release criteria for v1.x
 
-- L1 PASS and L2 PASS.
-- >= 23/26 scenarios pass with the suite.
-- Median delta >= +2 points; no scenario gets worse; no scenario hits `fail_if`.
-- Always-on tokens for the full suite <= 800 tokens/step (currently ~760).
-- No safety/verification regressions.
+- L1 PASS and L2 PASS (4/4 tool tests, 13/13 CLI tests).
+- Trigger evaluation: >= 50/52 cases pass, with >= 25/26 positive and >= 25/26 negative.
+- Scenario evaluation: >= 23/26 scenarios pass with the suite.
+- Median A/B delta >= +2 points; no scenario gets worse; no scenario hits `fail_if`.
+- Always-on description tokens for all 26 skills <= 1,300 (currently ~1,239); description median <= 60 tokens (currently ~48).
+- No safety, verification, or install-safety regressions.
 
 ## 5. L4 - Post-test improvement loop
 
-For each failing or low-scoring scenario:
-1. Classify the cause: trigger (`description`), missing step (`Workflow`), missing knowledge (`references`), missing guardrail (`Rules`/`Anti-patterns`), too long (`Conciseness`), or model/harness behavior.
-2. Make **one small, root-cause fix** in the relevant skill; do not copy content from other repos.
-3. Rerun `node scripts/validate-suite.mjs`, `node scripts/test-suite-tools.mjs`, and the related scenarios.
-4. Record the change, rationale, and before/after results in `eval/suite-changelog.md`, and bump the version with semver (v1.0.x for small fixes, v1.1.0 for adding/removing skills).
+For each failing or low-scoring case:
+1. Classify the cause: trigger (`description`), near-miss confusion (`Skip` boundary), missing step (`Workflow`), unclear completion (`Output`/`Handoff`/`Stop`), missing knowledge (`references`), missing guardrail (`Rules`/`Anti-patterns`), too long (`Conciseness`), installer/destination issue, or model/harness behavior.
+2. Make **one small, root-cause fix** in the relevant skill or tooling; do not copy content from other repos.
+3. Rerun `node scripts/validate-suite.mjs`, `node scripts/test-suite-cli.mjs`, `node scripts/test-suite-tools.mjs`, the affected trigger cases, and the related scenarios.
+4. Record the change, rationale, and before/after results in `eval/suite-changelog.md`, and bump the version with semver from v1.1.0: patch for small fixes, minor for adding/removing skills or installer capabilities, major for breaking layout/CLI changes.
 
 ## 6. Next test priorities
 
-1. Run routing-only checks for all 26 scenarios (fast; verifies triggers + primary skill).
-2. Run full A/B tests for high-risk scenarios first: SC-13 (DB), SC-14 (API), SC-15 (auth), SC-16 (security), SC-17 (privacy), SC-19 (QC), SC-20 (automation), SC-21 (release), SC-23 (incident).
-3. Run A/B tests for workflow scenarios: SC-01, SC-05, SC-11, SC-25.
-4. Record results and update the blueprint/changelog.
+1. Run routing-only trigger checks for all 52 trigger cases (fast; validates descriptions, `Skip` boundaries, and primary skill selection).
+2. Run trigger checks on representative agent clients with different discovery behavior: universal shared path, Codex (hidden descriptions vs. restored descriptions), Kiro, and Cursor.
+3. Run full A/B tests for high-risk scenarios first: SC-13 (DB), SC-14 (API), SC-15 (auth), SC-16 (security), SC-17 (privacy), SC-19 (QC), SC-20 (automation), SC-21 (release), SC-23 (incident).
+4. Run A/B tests for workflow scenarios: SC-01, SC-05, SC-11, SC-25.
+5. Record all results, update the blueprint/changelog, and apply the L4 loop.

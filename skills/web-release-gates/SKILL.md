@@ -1,6 +1,7 @@
 ---
 name: web-release-gates
-description: Use when preparing a release, go/no-go decision, production smoke test, rollback plan, or post-deploy verification.
+description: Use when preparing a release, go/no-go decision, production smoke test, rollback plan, or post-deploy verification. Skip for test execution, deployment implementation, or incident handling.
+license: MIT
 ---
 
 # Release Quality Gates
@@ -21,6 +22,12 @@ Decide with evidence whether a build is ready for production, deploy in a contro
 6. Define rollback triggers in advance (smoke failure, elevated 5xx, payment failure, data corruption). Roll back app/flag quickly; handle database with forward-fix or restore plan only with explicit decision. Preserve logs/evidence.
 7. Record go/no-go decision, participants, timestamp, smoke results, monitoring window, and any accepted risks. After the window, confirm stability and close the release.
 8. If a problem occurs, switch to `web-observability-incident`; do not debug destructively in production.
+
+## Output, Handoff, and Stop
+
+- **Output:** go/no-go record with evidence links, accepted risks, conditions, rollback triggers, and the monitoring window.
+- **Handoff:** approved release decision to `web-devops-deployment`, `web-observability-incident`, and `web-maintenance-handover`.
+- **Stop:** a gate lacks evidence, rollback or on-call ownership is missing, a critical security, privacy, or accessibility defect is open, or production smoke checks are undefined.
 
 ## Example
 

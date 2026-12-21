@@ -27,8 +27,49 @@ const round = (n, d = 1) => Math.round(n * 10 ** d) / 10 ** d;
 const posix = (p) => p.split('\\').join('/');
 
 export function estimateTokens(text) {
-  const cjk = (text.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]/g) || []).length;
-  return cjk + Math.ceil((text.length - cjk) / 4);
+  // Normalize CRLF so token estimates are identical on every platform and checkout mode.
+  const normalized = text.replace(/\r\n/g, '\n');
+  const cjk = (normalized.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]/g) || []).length;
+  return cjk + Math.ceil((normalized.length - cjk) / 4);
+}
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let quoted = false;
+  const clean = text.replace(/^\uFEFF/, '');
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (quoted) {
+      if (ch === '"' && clean[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (ch === '"') {
+        quoted = false;
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      quoted = true;
+    } else if (ch === ',') {
+      row.push(field);
+      field = '';
+    } else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && clean[i + 1] === '\n') i++;
+      row.push(field);
+      field = '';
+      if (row.some((value) => value.length > 0)) rows.push(row);
+      row = [];
+    } else {
+      field += ch;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    if (row.some((value) => value.length > 0)) rows.push(row);
+  }
+  return rows;
 }
 
 function parseFrontmatter(text) {
@@ -83,12 +124,16 @@ const ACCENTED_LATIN_RE = /[\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u1E00-\u1EFF
 const LANGUAGE_DOCS = [
   'README.md',
   'skills/README.md',
+  'docs/agent-compatibility.md',
   'docs/suite-blueprint.md',
   'eval/suite-eval-plan.md',
   'eval/suite-changelog.md',
   'eval/suite-test-cases.csv',
+  'eval/trigger-test-cases.csv',
+  'eval/trigger-results-template.csv',
   'eval/results-template.csv',
 ];
+const TRIGGER_CASES_FILE = join(ROOT, 'eval', 'trigger-test-cases.csv');
 const REPO_SCRIPT_DIR = join(ROOT, 'scripts');
 const REPO_SCRIPT_FILES = existsSync(REPO_SCRIPT_DIR)
   ? readdirSync(REPO_SCRIPT_DIR).filter((f) => /\.(mjs|js|cjs)$/i.test(f)).map((f) => `scripts/${f}`)
@@ -135,11 +180,17 @@ for (const file of skillFiles) {
 
   if (!fm.has) addIssue('error', id, 'frontmatter', 'Missing YAML frontmatter.');
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) addIssue('error', id, 'id-format', `Skill id "${id}" must be lowercase kebab-case.`);
+  if (id.length > 64) addIssue('error', id, 'id-length', `Skill id "${id}" exceeds the 64-character Agent Skills limit.`);
   if (name !== id) addIssue('error', id, 'name-mismatch', `Frontmatter name "${name}" must equal directory id "${id}".`);
+  if (fm.data.license !== 'MIT') addIssue('error', id, 'license', 'Frontmatter must include "license: MIT".');
   if (!description) addIssue('error', id, 'description', 'Missing description.');
-  else if (!/^Use when\b/i.test(description)) addIssue('error', id, 'description-trigger', 'Description must start with "Use when ..." so agents know when to load it.');
-  if (description.length > 240) addIssue('warn', id, 'description-length', `Description is ${description.length} chars; keep <= 240.`);
-  if (descTokens > 40) addIssue('warn', id, 'description-tokens', `Description is ~${descTokens} tokens; keep <= 40.`);
+  else {
+    if (!/^Use when\b/i.test(description)) addIssue('error', id, 'description-trigger', 'Description must start with "Use when ..." so agents know when to load it.');
+    if (!/\bSkip\s+(when|for)\b/i.test(description)) addIssue('error', id, 'description-boundary', 'Description must include a concise "Skip when ..." or "Skip for ..." boundary.');
+    if (description.length > 1024) addIssue('error', id, 'description-length', `Description is ${description.length} chars; Agent Skills limit is 1024.`);
+    else if (description.length > 280) addIssue('warn', id, 'description-length', `Description is ${description.length} chars; keep <= 280.`);
+    if (descTokens > 60) addIssue('warn', id, 'description-tokens', `Description is ~${descTokens} tokens; keep <= 60.`);
+  }
   if (tokens > 1500) addIssue('error', id, 'token-budget', `SKILL.md is ~${tokens} tokens; hard limit 1500.`);
   else if (tokens > 1200) addIssue('warn', id, 'token-budget', `SKILL.md is ~${tokens} tokens; target <= 1200.`);
 
@@ -151,6 +202,15 @@ for (const file of skillFiles) {
     addIssue('error', id, 'verification', 'Missing "## Verification" with checklist items.');
   }
   if (!/^##\s+Anti-patterns\s*$/m.test(body)) addIssue('error', id, 'anti-patterns', 'Missing "## Anti-patterns" section.');
+  const hasContract = /^##\s+Output, Handoff, and Stop\s*$/m.test(body);
+  if (!hasContract) addIssue('error', id, 'handoff-contract', 'Missing "## Output, Handoff, and Stop" section.');
+  else {
+    for (const label of ['Output', 'Handoff', 'Stop']) {
+      if (!new RegExp(`\\*\\*${label}:\\*\\*\\s+\\S`).test(body)) {
+        addIssue('error', id, 'handoff-label', `Missing "**${label}:**" entry in "## Output, Handoff, and Stop".`);
+      }
+    }
+  }
 
   // Verify relative markdown links and support files.
   let relativeLinks = 0;
@@ -219,11 +279,14 @@ for (const file of skillFiles) {
     checks: {
       frontmatter: fm.has,
       nameMatchesDir: name === id,
+      license: fm.data.license === 'MIT',
       descriptionTrigger: /^Use when\b/i.test(description),
+      descriptionBoundary: /\bSkip\s+(when|for)\b/i.test(description),
       workflow: /^##\s+Workflow\s*$/m.test(body),
       example: /^##\s+Example\s*$/m.test(body),
       verification: /^##\s+Verification\s*$/m.test(body),
       antiPatterns: /^##\s+Anti-patterns\s*$/m.test(body),
+      handoffContract: hasContract,
     },
     _shingles: shingles(body),
   });
@@ -245,6 +308,58 @@ for (const rel of [...LANGUAGE_DOCS, ...REPO_SCRIPT_FILES]) {
   languageFilesChecked++;
   if (ACCENTED_LATIN_RE.test(readFileSync(full, 'utf8'))) {
     addIssue('error', '(docs)', 'language', `Accented Latin characters found in ${rel}; documentation must be English.`);
+  }
+}
+
+// Trigger test backlog: every skill needs a positive and a negative/near-miss case.
+const TRIGGER_TYPES = new Set(['positive', 'negative']);
+const triggerSummary = { total: 0, positive: 0, negative: 0, skillsCovered: 0 };
+if (!existsSync(TRIGGER_CASES_FILE)) {
+  addIssue('error', '(eval)', 'missing-trigger-cases', 'Missing eval/trigger-test-cases.csv.');
+} else {
+  const rows = parseCsv(readFileSync(TRIGGER_CASES_FILE, 'utf8'));
+  const header = rows.shift() || [];
+  const expectedHeader = ['id', 'type', 'expected_skill', 'should_not_trigger', 'prompt', 'notes'];
+  if (expectedHeader.some((name, index) => header[index] !== name)) {
+    addIssue('error', '(eval)', 'trigger-cases-header', `Trigger case CSV header must be: ${expectedHeader.join(',')}`);
+  }
+  const seenCaseIds = new Set();
+  const positiveSkills = new Set();
+  const negativeSkills = new Set();
+  for (const row of rows) {
+    if (row.length !== expectedHeader.length) {
+      addIssue('error', '(eval)', 'trigger-cases-columns', `Trigger case ${row[0] || '(blank)'} must have ${expectedHeader.length} columns.`);
+      continue;
+    }
+    const [caseId, type, expectedSkill, shouldNotTrigger, prompt, notes] = row;
+    triggerSummary.total++;
+    if (seenCaseIds.has(caseId)) addIssue('error', '(eval)', 'trigger-case-duplicate', `Duplicate trigger case id: ${caseId}`);
+    seenCaseIds.add(caseId);
+    if (!TRIGGER_TYPES.has(type)) {
+      addIssue('error', '(eval)', 'trigger-case-type', `Trigger case ${caseId} has invalid type "${type}".`);
+      continue;
+    }
+    if (type === 'positive') {
+      triggerSummary.positive++;
+      if (!EXPECTED.includes(expectedSkill)) addIssue('error', '(eval)', 'trigger-case-skill', `Trigger case ${caseId} expects unknown skill "${expectedSkill}".`);
+      else positiveSkills.add(expectedSkill);
+      if (shouldNotTrigger !== 'none') addIssue('error', '(eval)', 'trigger-case-negative', `Positive trigger case ${caseId} must use "none" for should_not_trigger.`);
+    } else {
+      triggerSummary.negative++;
+      if (!EXPECTED.includes(shouldNotTrigger)) addIssue('error', '(eval)', 'trigger-case-negative', `Negative trigger case ${caseId} must name a known skill in should_not_trigger.`);
+      else negativeSkills.add(shouldNotTrigger);
+      if (expectedSkill !== 'none') addIssue('error', '(eval)', 'trigger-case-routing', `Negative trigger case ${caseId} must use "none" for expected_skill.`);
+    }
+    if (!prompt || prompt.length < 20) addIssue('error', '(eval)', 'trigger-case-prompt', `Trigger case ${caseId} needs a realistic prompt of at least 20 characters.`);
+    if (!notes) addIssue('warn', '(eval)', 'trigger-case-notes', `Trigger case ${caseId} should explain the boundary being tested.`);
+  }
+  triggerSummary.skillsCovered = EXPECTED.filter((id) => positiveSkills.has(id) && negativeSkills.has(id)).length;
+  for (const id of EXPECTED) {
+    if (!positiveSkills.has(id)) addIssue('error', '(eval)', 'trigger-case-coverage', `Missing positive trigger case for ${id}.`);
+    if (!negativeSkills.has(id)) addIssue('error', '(eval)', 'trigger-case-coverage', `Missing negative trigger case for ${id}.`);
+  }
+  if (triggerSummary.positive !== EXPECTED.length || triggerSummary.negative !== EXPECTED.length) {
+    addIssue('error', '(eval)', 'trigger-case-count', `Expected ${EXPECTED.length} positive and ${EXPECTED.length} negative trigger cases; found ${triggerSummary.positive} positive and ${triggerSummary.negative} negative.`);
   }
 }
 
@@ -313,6 +428,7 @@ const audit = {
     warnings,
     language: { status: languageViolations ? 'FAIL' : 'PASS', docsAndScriptsChecked: languageFilesChecked, violations: languageViolations },
     duplicatePairs: dupPairs,
+    triggerCases: triggerSummary,
     phases: PHASES.map((p) => ({ ...p, present: p.skills.filter((id) => foundIds.has(id)).length })),
   },
   skills: cleanSkills,
@@ -322,7 +438,7 @@ const audit = {
 mkdirSync(dirname(OUT_FILE), { recursive: true });
 writeFileSync(OUT_FILE, JSON.stringify(audit, null, 2));
 
-console.log(`Suite audit: ${audit.summary.status} — ${skills.length}/${EXPECTED.length} skills, ~${audit.summary.tokens.median} median tokens (total ${totalTokens}), descriptor median ~${audit.summary.descTokens.median} tokens, progressive ${progressiveCount}/${skills.length}, support files ${audit.summary.supportFileCount}, scripts ${audit.summary.scriptCount}, language ${audit.summary.language.status} (${languageFilesChecked} repository docs/scripts checked)`);
+console.log(`Suite audit: ${audit.summary.status} — ${skills.length}/${EXPECTED.length} skills, ~${audit.summary.tokens.median} median tokens (total ${totalTokens}), descriptor median ~${audit.summary.descTokens.median} tokens, progressive ${progressiveCount}/${skills.length}, support files ${audit.summary.supportFileCount}, scripts ${audit.summary.scriptCount}, trigger cases ${triggerSummary.total} (${triggerSummary.skillsCovered}/${EXPECTED.length} skills), language ${audit.summary.language.status} (${languageFilesChecked} repository docs/scripts checked)`);
 console.log('');
 console.log('SKILL                              TOKENS  DESC  SUPPORT  FLAGS');
 for (const s of cleanSkills) {

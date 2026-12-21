@@ -1,6 +1,7 @@
 ---
 name: web-requirements-spec
-description: Use when turning a website brief into user stories, acceptance criteria, non-functional requirements, or a definition of ready.
+description: Use when turning an approved website brief into user stories, acceptance criteria, non-functional requirements, or a definition of ready. Skip when discovery is still unapproved or the task is solution architecture.
+license: MIT
 ---
 
 # Web Requirements Specification
@@ -23,6 +24,12 @@ Convert the discovery brief into a versioned, testable requirement set that desi
 - Each acceptance criterion must be decidable as pass/fail by someone other than the author.
 - Include negative and abuse cases for auth, payments, uploads, and personal data.
 - Do not prescribe implementation details unless they are a real constraint.
+
+## Output, Handoff, and Stop
+
+- **Output:** traceable stories with testable acceptance criteria, NFR targets, edge and abuse cases, assumptions, and a definition of ready.
+- **Handoff:** approved requirements baseline to `web-solution-architecture`, `web-qa-strategy`, and `web-delivery-planning`.
+- **Stop:** acceptance criteria are not testable, priorities conflict, or legal and compliance obligations have no qualified owner.
 
 ## Example
 

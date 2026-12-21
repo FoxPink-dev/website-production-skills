@@ -1,6 +1,7 @@
 ---
 name: web-context-efficiency
-description: Use when a website task spans many files or long sessions and needs less token waste, re-reading, and context drift.
+description: Use when a website task spans many files or long sessions and needs less token waste, re-reading, and context drift. Skip for a single short prompt that fits in one context window.
+license: MIT
 ---
 
 # Context-Efficient Website Delivery
@@ -25,6 +26,12 @@ Keep work focused and token-efficient without cutting corners on correctness, ev
 - Do not guess file contents; read the needed portion or search for it.
 - Prefer deleting stale plan steps over keeping contradictory context alive.
 - Keep skill descriptions and outputs lean, but keep code/comments clear and complete.
+
+## Output, Handoff, and Stop
+
+- **Output:** compact context brief, decision log, artifact map, and explicit list of stale context to discard.
+- **Handoff:** the shortest sufficient brief to the active phase skill or `web-orchestrator`.
+- **Stop:** the answer depends on unread source or current state, a summary would drop a material risk or approval, or the budget cannot fit without a targeted reference.
 
 ## Example
 

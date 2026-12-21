@@ -1,6 +1,7 @@
 ---
 name: web-application-security
-description: Use when threat modeling, security-reviewing, or hardening a website across OWASP risks, secrets, headers, uploads, and dependencies.
+description: Use when threat modeling, security-reviewing, or hardening a website against OWASP risks, secrets, headers, uploads, and dependencies. Skip for login or role implementation only (use web-auth-access).
+license: MIT
 ---
 
 # Web Application Security
@@ -24,6 +25,12 @@ Reduce realistic attack paths with secure defaults, threat modeling, and evidenc
 5. Verify with appropriate methods: dependency/secret scans, SAST, manual tests for OWASP Top 10 and access control, authenticated DAST on staging, and security regression tests. Do not run destructive scans or exploitation against production without written approval and a scope.
 6. Record each finding with severity, location, evidence, impact, minimal fix, owner, and retest status. Blocker/high findings stop release unless formally accepted by the risk owner.
 7. Handle incidents: contain, rotate credentials, preserve evidence, patch, add regression test, and document lessons. Use `web-observability-incident` for response flow.
+
+## Output, Handoff, and Stop
+
+- **Output:** threat model and prioritized findings with evidence, severity, fix, retest result, and residual risk.
+- **Handoff:** verified fixes and residual risk to `web-auth-access`, `web-backend-api`, `web-devops-deployment`, and `web-release-gates`.
+- **Stop:** a high or critical finding remains open on a sensitive flow, fixes lack an owner or retest, or evidence suggests active compromise; escalate to incident response.
 
 ## Example
 

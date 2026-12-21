@@ -1,6 +1,7 @@
 ---
 name: web-delivery-planning
-description: Use when estimating website work, sequencing milestones, planning sprints or releases, or controlling scope changes.
+description: Use when estimating website work, sequencing milestones, planning sprints or releases, or controlling scope changes. Skip for requirements writing, architecture selection, or task routing.
+license: MIT
 ---
 
 # Web Delivery Planning and Estimation
@@ -24,6 +25,12 @@ Turn an approved scope into a realistic, risk-aware plan with clear milestones, 
 - QA, accessibility, security review, and deployment time are planned work, not slack.
 - Content and third-party approvals are on the critical path when they can block launch.
 - Do not compress testing to recover a late schedule; reduce scope or move the date instead.
+
+## Output, Handoff, and Stop
+
+- **Output:** phased milestone plan with estimate ranges, dependencies, QA/security/release work, risk register, assumptions, and change-control rules.
+- **Handoff:** baselined plan to `web-orchestrator`, phase owners, and `web-qa-strategy`.
+- **Stop:** the commitment exceeds available capacity, mandatory quality or security work is unscheduled, dependencies or content deadlines are unowned, or no one can approve scope changes.
 
 ## Example
 

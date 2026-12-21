@@ -1,6 +1,7 @@
 ---
 name: web-backend-api
-description: Use when designing or implementing website APIs, server logic, validation, integrations, jobs, caching, or backend reliability.
+description: Use when designing or implementing website APIs, server logic, validation, integrations, jobs, caching, or backend reliability. Skip for database schema design, pure frontend work, or infrastructure provisioning.
+license: MIT
 ---
 
 # Backend and API Engineering
@@ -21,6 +22,12 @@ Ship server behavior that is predictable under invalid input, retries, concurren
 6. Optimize with evidence: parameterized queries, avoid N+1, select only needed columns, add indexes, and use caching with a documented invalidation/TTL strategy. Never cache private responses under a shared key.
 7. Operate the service: structured logs with request ID and no secrets/PII, health/readiness endpoints, metrics, validated environment config, and graceful shutdown draining connections.
 8. Write contract and integration tests covering happy path, validation errors, permission failures, idempotent replay, and dependency failure. Run migrations per `web-database-design`.
+
+## Output, Handoff, and Stop
+
+- **Output:** API contract, validation and error model, authorization rules, idempotency and concurrency behavior, job and cache rules, and tests.
+- **Handoff:** contract and migrations to `web-frontend-engineering`, `web-auth-access`, `web-application-security`, and `web-test-automation`.
+- **Stop:** an endpoint lacks an authorization rule, a payment or state-changing write is not idempotent, or a critical integration has no timeout, retry, or rollback path.
 
 ## Example
 

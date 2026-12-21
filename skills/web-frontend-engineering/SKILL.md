@@ -1,6 +1,7 @@
 ---
 name: web-frontend-engineering
-description: Use when implementing website UI, components, routing, forms, data fetching, responsive behavior, or build setup.
+description: Use when implementing website UI, components, routing, forms, data fetching, responsive behavior, or build setup. Skip for visual direction, backend logic, or test planning.
+license: MIT
 ---
 
 # Frontend Engineering
@@ -29,6 +30,12 @@ Build accessible, fast, maintainable interfaces that match the design system and
 - Do not introduce a new UI library, state manager, or CSS framework unless the existing stack cannot meet the requirement.
 - Validate on the server as well as the client; client validation is UX, not security.
 - Do not hand-roll authentication, crypto, or payment logic.
+
+## Output, Handoff, and Stop
+
+- **Output:** implemented UI with states, routing, forms, data-fetching behavior, build settings, and passing local checks.
+- **Handoff:** reviewable build and implementation notes to `web-accessibility`, `web-seo`, `web-performance`, and `web-qa-strategy`.
+- **Stop:** typecheck, build, or critical tests fail; API states are missing; a security issue is unresolved; or a data migration has no rollback path.
 
 ## Example
 

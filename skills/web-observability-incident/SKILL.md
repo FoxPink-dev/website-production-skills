@@ -1,6 +1,7 @@
 ---
 name: web-observability-incident
-description: Use when instrumenting logs, metrics, traces, alerts/SLOs, writing runbooks, or handling production incidents.
+description: Use when instrumenting logs, metrics, traces, alerts/SLOs, writing runbooks, or handling production incidents. Skip for deployment automation or pre-launch performance tuning.
+license: MIT
 ---
 
 # Observability and Incident Response
@@ -21,6 +22,12 @@ See production failures early, diagnose them from evidence, restore service quic
 6. Handle an incident: mitigate first (rollback, disable flag, failover, scale), then diagnose. Preserve logs/evidence before restarting/deleting. Communicate impact and next update time. Escalate for security/data incidents to `web-application-security` / `web-privacy-compliance`.
 7. Write and test runbooks for top failure modes: deploy regression, elevated 5xx, database down/slow, queue backlog, payment/email provider outage, certificate/domain expiry, CDN/cache issue.
 8. Run a blameless postmortem: impact, timeline, detection gap, contributing causes, what went well, actions with owners/dates. Verify actions and add regression tests/monitors.
+
+## Output, Handoff, and Stop
+
+- **Output:** SLIs and SLOs, alerts, dashboards, runbooks, incident timeline, and owned postmortem actions.
+- **Handoff:** live signals and runbooks to `web-devops-deployment`, `web-maintenance-handover`, and `web-release-gates`.
+- **Stop:** for user-impacting incidents, mitigate and declare first; do not proceed while alerts lack an owner, logs expose secrets or personal data, or a high-severity action has no owner.
 
 ## Example
 

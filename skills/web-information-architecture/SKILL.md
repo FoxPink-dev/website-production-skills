@@ -1,6 +1,7 @@
 ---
 name: web-information-architecture
-description: Use when planning website pages, navigation, user flows, content hierarchy, or wireframe requirements.
+description: Use when planning website pages, navigation, user flows, content hierarchy, or wireframe requirements. Skip for visual styling, copy editing, or implementing approved page structure.
+license: MIT
 ---
 
 # Information Architecture and UX Flows
@@ -28,6 +29,12 @@ Structure the site around user tasks so pages, navigation, states, and content h
 - Design with real content length and extremes (zero items, hundreds of items, long names).
 - Keep URLs stable and human-readable; do not expose internal IDs when a slug is expected.
 - Accessibility and privacy needs are inputs to flows, not late fixes.
+
+## Output, Handoff, and Stop
+
+- **Output:** sitemap, URL and navigation model, user flows, and page specs covering primary actions, loading, empty, error, permission, and recovery states.
+- **Handoff:** approved IA and page-state specs to `web-visual-design-system`, `web-content-ux-writing`, and `web-frontend-engineering`.
+- **Stop:** primary journeys or content priorities are unresolved, page states omit recovery paths, or accessibility-critical flows have not been reviewed.
 
 ## Example
 

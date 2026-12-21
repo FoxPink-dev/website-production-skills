@@ -1,6 +1,7 @@
 ---
 name: web-database-design
-description: Use when designing website data models, schemas, indexes, migrations, retention, or reviewing database performance.
+description: Use when designing website data models, schemas, indexes, migrations, retention, or reviewing database performance. Skip for API contract design, application caching, or infrastructure work.
+license: MIT
 ---
 
 # Database Design
@@ -24,6 +25,12 @@ Model data to protect correctness under concurrency and real data volume, with i
 5. Handle concurrency and integrity: wrap multi-row writes in transactions; use atomic increments and conditional updates; choose optimistic locking/version columns where conflicts are possible; unique constraints enforce idempotency keys; use an outbox for reliable events where needed.
 6. Plan migrations: additive and backward-compatible where possible, batched backfills, expand-migrate-contract for renames, lock/timeout awareness, tested rollback or forward-fix, and timing against production-sized data.
 7. Plan retention, privacy, and operations: data classification, encryption, least-privilege database roles, backup schedule, tested restore, connection pooling, disk/autovacuum monitoring, and deletion/anonymization jobs.
+
+## Output, Handoff, and Stop
+
+- **Output:** schema, constraints, indexes, migration sequence, backup and restore plan, retention rules, and review notes.
+- **Handoff:** approved schema and migrations to `web-backend-api`, `web-devops-deployment`, and `web-application-security`.
+- **Stop:** money, identity, or tenant constraints are unclear; a destructive migration has no tested backup and rollback; retention or legal-hold rules are unresolved.
 
 ## Example
 

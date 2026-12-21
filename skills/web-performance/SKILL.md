@@ -1,6 +1,7 @@
 ---
 name: web-performance
-description: Use when setting performance budgets, diagnosing slow pages, or optimizing Core Web Vitals and frontend/backend latency.
+description: Use when setting performance budgets, diagnosing slow pages, or optimizing Core Web Vitals and frontend/backend latency. Skip for accessibility, SEO metadata, functional correctness, or capacity planning.
+license: MIT
 ---
 
 # Web Performance and Core Web Vitals
@@ -26,6 +27,12 @@ Measure first, fix the largest bottleneck, and verify improvements on real user 
 - Do not lazy-load the primary hero/LCP image or hide content behind scroll-triggered effects.
 - Do not load a heavy third-party script without an owner and a measurable purpose.
 - Lab scores are diagnostic; prioritize real-user p75 data when available.
+
+## Output, Handoff, and Stop
+
+- **Output:** performance budgets, field and lab baselines, bottleneck evidence, prioritized fixes, and before/after measurements.
+- **Handoff:** budgets and verified results to `web-frontend-engineering`, `web-backend-api`, `web-devops-deployment`, and `web-release-gates`.
+- **Stop:** the baseline or measurement method is missing, a critical journey breaches budget without an accepted mitigation, or a change improves speed while harming correctness or accessibility.
 
 ## Example
 

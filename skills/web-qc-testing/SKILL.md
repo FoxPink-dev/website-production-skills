@@ -1,6 +1,7 @@
 ---
 name: web-qc-testing
-description: Use when executing functional and regression website tests, designing test cases, reporting bugs, or signing off a build.
+description: Use when executing functional and regression website tests, designing test cases, reporting bugs, or signing off a build. Skip for QA planning, automation framework work, or release go/no-go.
+license: MIT
 ---
 
 # QC and Functional Testing
@@ -22,6 +23,12 @@ Execute risk-based testing on the built product, produce reproducible defect evi
 6. Log defects with unique ID, build/environment, preconditions, exact steps, expected/actual, evidence (screenshot/video/log/request ID), severity/priority, affected roles/data. Search for duplicates first. Update status after retest.
 7. Manage regression: keep a stable critical regression pack, add a test for every fixed severe bug, and rerun affected areas after changes.
 8. Report results honestly: scope tested, pass/fail, blocked/not-run items, defect summary, residual risks, evidence links. Recommend pass/fail; the accountable owner signs off.
+
+## Output, Handoff, and Stop
+
+- **Output:** executed test cases with evidence, severity-ranked bug reports, retest results, and a clear QC sign-off or rejection.
+- **Handoff:** verified build and open defects to `web-test-automation`, `web-release-gates`, and `web-devops-deployment`.
+- **Stop:** a critical or high defect is open, required regression evidence is missing, or the test environment differs from release without disclosure.
 
 ## Example
 

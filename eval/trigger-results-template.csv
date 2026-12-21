@@ -1,0 +1,3 @@
+case_id,type,agent,model,run,expected_skill,should_not_trigger,actual_skill,loaded_skills,pass,notes
+T-01P,positive,example-agent,example-model,1,web-accessibility,none,,,,copy this row and fill
+T-01N,negative,example-agent,example-model,1,none,web-accessibility,,,,copy this row and fill

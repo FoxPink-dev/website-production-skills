@@ -1,6 +1,7 @@
 ---
 name: web-analytics
-description: Use when defining KPIs, analytics event taxonomy, conversion tracking, consent-aware tags, UTM rules, or dashboards.
+description: Use when defining KPIs, event taxonomy, conversion tracking, consent-aware tags, UTM rules, or dashboards. Skip for privacy notices, DSAR handling, or reporting with no tracking design.
+license: MIT
 ---
 
 # Web Analytics and Measurement
@@ -23,6 +24,12 @@ Measure the journeys that matter with a clean, privacy-respecting event taxonomy
 5. Validate with `web-qc-testing`: use debug/real-time views, network requests, and test transactions to confirm event names, properties, counts, consent blocking, and cross-domain behavior. Define acceptance tests per event.
 6. Build dashboards for specific decisions: traffic/landing performance, journey funnel, device/geo/content breakdown, technical errors, and campaign ROI. Annotate deploys, campaigns, and outages.
 7. Set governance: analytics owner, property/access review, data retention settings, internal traffic exclusion, bot filtering, and quarterly taxonomy review.
+
+## Output, Handoff, and Stop
+
+- **Output:** KPI tree, event and UTM taxonomy, consent-gated tag plan, dashboard definitions, and validation evidence.
+- **Handoff:** measurement spec and verified events to `web-privacy-compliance`, `web-frontend-engineering`, `web-seo`, and `web-maintenance-handover`.
+- **Stop:** tags can fire before consent, event properties may capture personal data, or a KPI lacks an owner, baseline, or decision it will drive.
 
 ## Example
 

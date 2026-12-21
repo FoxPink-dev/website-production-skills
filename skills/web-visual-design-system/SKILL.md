@@ -1,6 +1,7 @@
 ---
 name: web-visual-design-system
-description: Use when setting visual direction, design tokens, component styles, responsive layouts, or reviewing UI for generic AI slop.
+description: Use when setting visual direction, design tokens, component styles, responsive layouts, or reviewing UI for generic AI slop. Skip for flow architecture, styling logic, or implementing an approved design system.
+license: MIT
 ---
 
 # Visual Design System
@@ -26,6 +27,12 @@ Create a coherent, accessible visual system with deliberate design choices inste
 - Every interactive element needs visible focus, disabled, loading, and error treatment where relevant.
 - Use real or representative content, never placeholder text, in reviews.
 - Brand expression comes from typography, composition, imagery, and tone; do not copy another brand's layout and assets.
+
+## Output, Handoff, and Stop
+
+- **Output:** art direction, design tokens, component states, responsive and accessibility rules, and a review record against generic AI-slop patterns.
+- **Handoff:** approved design system to `web-frontend-engineering`, `web-accessibility`, and `web-information-architecture`.
+- **Stop:** contrast, focus, or state rules fail, art direction is unapproved, or a component interaction is inaccessible.
 
 ## Example
 

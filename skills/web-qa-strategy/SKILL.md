@@ -1,6 +1,7 @@
 ---
 name: web-qa-strategy
-description: Use when planning quality assurance, test levels, environments, test data, risk coverage, or entry and exit criteria.
+description: Use when planning quality assurance, test levels, environments, test data, risk coverage, or entry and exit criteria. Skip for test execution, automation code, or release approval.
+license: MIT
 ---
 
 # QA Strategy and Test Planning
@@ -22,6 +23,12 @@ Plan quality activities around risk and critical journeys so the team knows what
 6. Select automation candidates: stable, high-value, frequent regression paths; leave exploratory and subjective checks manual. Ensure CI stages give fast feedback.
 7. Define reporting: scope covered, pass/fail counts, blocked tests, open defects by severity, risk changes, and evidence links. Track escaped defects and flaky tests after release to improve.
 8. Re-plan when scope or architecture changes; update the risk matrix and exit criteria.
+
+## Output, Handoff, and Stop
+
+- **Output:** risk-based test strategy with scope, test levels, environments, test data, entry and exit criteria, and ownership.
+- **Handoff:** approved strategy to `web-qc-testing`, `web-test-automation`, and `web-release-gates`.
+- **Stop:** a critical risk has no test owner, a safe production-like environment or test data is unavailable, or release authority and exit criteria are undefined.
 
 ## Example
 

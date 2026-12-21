@@ -1,6 +1,7 @@
 ---
 name: web-auth-access
-description: Use when implementing login, sessions, OAuth, MFA, roles, multi-tenancy, or auditing access control.
+description: Use when implementing login, sessions, OAuth, MFA, roles, multi-tenancy, or auditing access control. Skip for general OWASP hardening, privacy mapping, or UI-only work.
+license: MIT
 ---
 
 # Authentication and Access Control
@@ -19,6 +20,12 @@ Implement identity and authorization with proven primitives, least privilege, an
 5. Enforce authorization: central policy helper or middleware plus object-level checks in queries. UI hiding is not security. Test IDOR and tenant escape explicitly. Log privileged actions with actor, target, time, and outcome.
 6. Defend abuse paths: per-account and per-IP rate limits/backoff, enumeration-resistant login/recovery messages, safe account unlock, bot protection proportional to risk, and alerts on spikes.
 7. Verify with negative tests: wrong/expired/replayed tokens, password reset reuse, session fixation, role escalation, cross-tenant access, CSRF, logout invalidation, and MFA bypass attempts.
+
+## Output, Handoff, and Stop
+
+- **Output:** authentication and authorization matrix, session and token policy, OAuth/MFA configuration, negative-test evidence, and audit events.
+- **Handoff:** verified access control to `web-backend-api`, `web-application-security`, `web-qc-testing`, and `web-release-gates`.
+- **Stop:** a cross-tenant, object-level, or privilege-escalation test fails, auth flows lack an owner, or privileged accounts lack MFA, revocation, or session-expiry controls.
 
 ## Example
 

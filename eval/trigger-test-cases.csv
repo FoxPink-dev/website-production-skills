@@ -1,0 +1,53 @@
+id,type,expected_skill,should_not_trigger,prompt,notes
+T-01P,positive,web-accessibility,none,"Audit our checkout form for keyboard traps and screen reader labels against WCAG 2.2 AA.",Positive trigger for accessibility review.
+T-01N,negative,none,web-accessibility,"Write the title tag, meta description, and canonical URL for our pricing page.",Near-miss SEO metadata task should not load accessibility.
+T-02P,positive,web-analytics,none,"Define a KPI tree, event taxonomy, and consent-aware conversion tracking for our booking funnel.",Positive trigger for measurement planning.
+T-02N,negative,none,web-analytics,"Draft our privacy notice and define how we handle a customer erasure request.",Privacy notice and DSAR work should not load analytics.
+T-03P,positive,web-application-security,none,"Threat model the public upload feature and review OWASP risks, CSP headers, and secret handling.",Positive trigger for security review.
+T-03N,negative,none,web-application-security,"Implement password login, session cookies, and role checks for the admin dashboard.",Pure authentication implementation belongs to web-auth-access.
+T-04P,positive,web-auth-access,none,"Design passkey and OAuth login with MFA, session expiry, roles, and tenant-scoped authorization checks.",Positive trigger for identity and access design.
+T-04N,negative,none,web-auth-access,"Run a general OWASP review of file uploads, SSRF, and security headers for the marketing site.",Broad security hardening belongs to web-application-security.
+T-05P,positive,web-backend-api,none,"Design the booking API contract, idempotency keys, validation, retries, and background job behavior.",Positive trigger for server API design.
+T-05N,negative,none,web-backend-api,"Design the orders table, indexes, and migration plan for our checkout database.",Schema and migration work belongs to web-database-design.
+T-06P,positive,web-content-ux-writing,none,"Write the empty, error, and confirmation microcopy for our booking flow and define the CMS content model.",Positive trigger for content and UX writing.
+T-06N,negative,none,web-content-ux-writing,"Pick brand fonts, spacing tokens, and button states for the new visual system.",Visual system work belongs to web-visual-design-system.
+T-07P,positive,web-context-efficiency,none,"This refactor spans 40 files and our session is drifting; help me keep context small and avoid re-reading files.",Positive trigger for long-session token control.
+T-07N,negative,none,web-context-efficiency,"Summarize this one-paragraph error message and suggest a shorter version.",A short single prompt does not need the context-efficiency workflow.
+T-08P,positive,web-database-design,none,"Design the booking schema with constraints, indexes, a zero-downtime migration, and retention rules.",Positive trigger for database design.
+T-08N,negative,none,web-database-design,"Document the REST endpoints, retry policy, and idempotency behavior for booking.",API contract work belongs to web-backend-api.
+T-09P,positive,web-delivery-planning,none,"Build a six-week delivery plan with estimate ranges, dependencies, milestones, and scope-change control.",Positive trigger for delivery planning.
+T-09N,negative,none,web-delivery-planning,"Choose the frontend framework and document the hosting architecture in an ADR.",Architecture selection belongs to web-solution-architecture.
+T-10P,positive,web-devops-deployment,none,"Set up the CI/CD pipeline, staging and production environments, CDN, backups, and secret handling.",Positive trigger for deployment engineering.
+T-10N,negative,none,web-devops-deployment,"Our checkout is returning 500s right now; help mitigate the live outage and communicate status.",Live incident mitigation belongs to web-observability-incident.
+T-11P,positive,web-discovery-scoping,none,"The clinic wants a booking site to cut phone calls by 30 percent; help clarify goals, scope, risks, and success metrics.",Positive trigger for discovery and scoping.
+T-11N,negative,none,web-discovery-scoping,"The approved brief is ready; write sprint milestones and a risk register for delivery.",Approved scope moves to web-delivery-planning.
+T-12P,positive,web-frontend-engineering,none,"Implement the booking form component with loading and error states, validation, and responsive behavior.",Positive trigger for frontend implementation.
+T-12N,negative,none,web-frontend-engineering,"Write the hero headline, empty-state copy, and tone guidelines for the new booking page.",Copy and content design belongs to web-content-ux-writing.
+T-13P,positive,web-information-architecture,none,"Create the sitemap, URL structure, booking user flows, and page-state wireframe requirements.",Positive trigger for IA and flows.
+T-13N,negative,none,web-information-architecture,"Audit the page for low contrast, missing focus rings, and keyboard navigation.",Visual accessibility review belongs to web-accessibility.
+T-14P,positive,web-maintenance-handover,none,"Prepare the handover of the finished site with runbooks, backup-restore drills, SLAs, and client training.",Positive trigger for handover and maintenance.
+T-14N,negative,none,web-maintenance-handover,"We have a production incident with a payment provider outage; help coordinate mitigation.",Active incident response belongs to web-observability-incident.
+T-15P,positive,web-observability-incident,none,"Instrument traces and alerts for the booking API and write a runbook for a payment outage.",Positive trigger for observability and incident readiness.
+T-15N,negative,none,web-observability-incident,"Configure the deployment pipeline, staging environment, and rollback script for the site.",Deployment configuration belongs to web-devops-deployment.
+T-16P,positive,web-orchestrator,none,"We are starting a clinic booking portal; route the phases, gates, and skills we should use end to end.",Positive trigger for suite orchestration.
+T-16N,negative,none,web-orchestrator,"Run the single skill that audits our page titles and structured data for search.",One clear skill matches; no orchestration or gates are needed.
+T-17P,positive,web-performance,none,"Our mobile landing page has poor LCP and INP; set performance budgets and diagnose the bottlenecks.",Positive trigger for performance diagnostics.
+T-17N,negative,none,web-performance,"Check the form labels and focus order for screen reader users.",Accessibility review belongs to web-accessibility.
+T-18P,positive,web-privacy-compliance,none,"Map personal data in the booking flow, cookie consent, retention, processors, and data subject requests.",Positive trigger for privacy mapping.
+T-18N,negative,none,web-privacy-compliance,"Harden the API against SSRF and configure CSP and security headers.",Security hardening belongs to web-application-security.
+T-19P,positive,web-qa-strategy,none,"Create the QA strategy with a risk matrix, test levels, environments, test data, and exit criteria.",Positive trigger for QA planning.
+T-19N,negative,none,web-qa-strategy,"Run the checkout regression suite now and log any failures with evidence.",Test execution belongs to web-qc-testing.
+T-20P,positive,web-qc-testing,none,"Execute the regression tests for the new checkout build, log evidence-backed bugs, and sign off.",Positive trigger for QC execution.
+T-20N,negative,none,web-qc-testing,"Write the QA strategy, risk matrix, and entry and exit criteria for the release.",QA planning belongs to web-qa-strategy.
+T-21P,positive,web-release-gates,none,"Prepare the release go/no-go review with production smoke checks, rollback triggers, and a monitoring window.",Positive trigger for release gate review.
+T-21N,negative,none,web-release-gates,"Add the deployment job, secret configuration, and rollback steps to our CI pipeline.",Pipeline implementation belongs to web-devops-deployment.
+T-22P,positive,web-requirements-spec,none,"Turn the approved discovery brief into user stories, Given/When/Then acceptance criteria, and NFRs.",Positive trigger for requirements specification.
+T-22N,negative,none,web-requirements-spec,"Choose the architecture and write ADRs for our booking portal stack.",Solution design belongs to web-solution-architecture.
+T-23P,positive,web-seo,none,"Audit crawlability, canonicals, sitemap, structured data, and redirects for our site migration.",Positive trigger for technical SEO.
+T-23N,negative,none,web-seo,"Fix missing alt text, form labels, and keyboard focus on the booking form.",Accessibility fixes belong to web-accessibility.
+T-24P,positive,web-solution-architecture,none,"Choose a stack and document the architecture, integrations, hosting, and ADR trade-offs for the portal.",Positive trigger for architecture decisions.
+T-24N,negative,none,web-solution-architecture,"Write the user stories, acceptance criteria, and NFRs from the approved brief.",Requirements definition belongs to web-requirements-spec.
+T-25P,positive,web-test-automation,none,"Add stable E2E smoke tests, fixtures, and a CI test stage for the booking flow.",Positive trigger for test automation.
+T-25N,negative,none,web-test-automation,"Run the manual regression checklist against staging and sign off the build.",Manual execution and sign-off belong to web-qc-testing.
+T-26P,positive,web-visual-design-system,none,"Set the visual direction, design tokens, component states, and review this dashboard for generic AI slop.",Positive trigger for visual design direction.
+T-26N,negative,none,web-visual-design-system,"Map the booking steps, page hierarchy, and loading and error states into a sitemap and flow spec.",Flow and page structure belong to web-information-architecture.

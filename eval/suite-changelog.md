@@ -1,5 +1,36 @@
 # Changelog - Website Production Skills Suite
 
+## v1.1.0 - 2026-12-21
+
+### Added
+- Multi-agent installer profiles for 24 clients: universal `.agents/skills`, OpenCode, Claude Code, Codex, Kiro, Cursor, GitHub Copilot/VS Code, Gemini CLI, Qwen Code, Cline, Roo Code, Kilo Code, Factory Droid, Devin/Windsurf, Junie, Augment Code, Letta Code, Command Code, Amp, Goose, OpenHands, Mistral Vibe, Warp, and OpenClaw.
+- Installer options `--agent`, `--scope project|global`, `--list-agents`, `--dry-run`, and `--verify`; custom `--dest` remains available for unlisted clients.
+- Verified safe replacement: `--force` stages each skill, verifies every file, swaps atomically, re-verifies, and restores the backup on failure; existing folders are skipped without `--force`.
+- `docs/agent-compatibility.md` with verified project/global paths, aliases, per-client quirks, fallback guidance, and official source links.
+- `eval/trigger-test-cases.csv` with 52 trigger cases (26 positive + 26 negative/near-miss) and `eval/trigger-results-template.csv`.
+- `## Output, Handoff, and Stop` contract sections in all 26 skills, with explicit Output, Handoff, and Stop conditions.
+- `package.json` scripts (`npm test`, `npm run validate`, `npm run test:cli`, `npm run test:tools`, `npm run list`, `npm run list:agents`).
+- `.gitattributes` for consistent LF line endings and `.github/workflows/ci.yml` with a Node 20/22 matrix on Ubuntu, Windows, and macOS.
+- `scripts/test-suite-cli.mjs` with 13 functional installer tests and `eval/suite-cli-test.json` test report.
+
+### Changed
+- Hardened all 26 skill descriptions to start with `Use when ...` and include a concise `Skip when ...` or `Skip for ...` boundary; median description ~48 tokens, max ~56.
+- Updated `scripts/validate-suite.mjs` to require `license: MIT`, description skip boundaries, the Output/Handoff/Stop contract, trigger-case coverage, and English-only checks for new documentation and CSV templates.
+- Updated validator token and description thresholds: warn at >280 description characters or >60 description tokens; error at >1024 characters.
+- Updated `README.md`, `skills/README.md`, `docs/suite-blueprint.md`, and `eval/suite-eval-plan.md` for v1.1.0, multi-agent installation, trigger evaluation, and current token metrics.
+- Extended `.gitignore` so local trigger result sheets (`eval/trigger-results-<YYYYMMDD>.csv`) stay out of version control.
+- Version bumped to `1.1.0` across package metadata and suite documentation.
+
+### Verified
+- Static audit: PASS 26/26; 0 errors, 0 warnings; median ~983 tokens/SKILL.md; description median ~48 tokens (max ~56, total ~1,239); progressive 26/26; 52 trigger cases (26/26 skills); language check PASS.
+- Tool tests: 4/4 passed.
+- Installer CLI tests: 13/13 passed.
+- Installer profile map, global-scope resolution, and universal full-suite install are covered by the automated CLI tests in isolated temporary directories.
+
+### Not Yet Run
+- Live agent CLI integration with each profiled client was not executed in this environment; profile paths were verified against official documentation and covered by automated path-resolution tests in isolated directories.
+- L3/L4 real-model trigger evaluation (52 cases) and scenario A/B evaluation (26 scenarios) were not executed in this environment: no agent CLIs, credentials, or model-harness access were available. Procedures and templates are ready in `eval/suite-eval-plan.md`.
+
 ## v1.0.2 - 2026-12-21
 
 ### Added

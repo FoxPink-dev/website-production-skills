@@ -1,6 +1,7 @@
 ---
 name: web-privacy-compliance
-description: Use when mapping personal data, consent and cookies, retention, third parties, privacy notices, or data subject requests.
+description: Use when mapping personal data, consent and cookies, retention, third parties, privacy notices, or data subject requests. Skip for security hardening or tag implementation with no data-governance question.
+license: MIT
 ---
 
 # Privacy and Compliance for Websites
@@ -20,6 +21,12 @@ Map and minimize personal data, implement consent and retention controls, and pr
 5. Govern processors and transfers: due diligence, data processing agreements, subprocessor list, data location, security measures, breach notification terms, and safeguards for cross-border transfer.
 6. Implement data-subject rights and retention: access/export, correction, deletion, objection/opt-out, and consent withdrawal workflows with identity verification. Define retention schedules and automated deletion/anonymization, including backup expiry; handle legal holds explicitly.
 7. Establish governance: privacy impact assessment for high-risk processing, breach response, DSAR log, staff access review, and annual policy review. Escalate unclear legal requirements before implementation.
+
+## Output, Handoff, and Stop
+
+- **Output:** data inventory, lawful-basis and consent matrix, retention schedule, processor list, data-subject-request path, and notice requirements.
+- **Handoff:** approved data and consent rules to `web-analytics`, `web-backend-api`, `web-devops-deployment`, and `web-application-security`.
+- **Stop:** personal or sensitive data has no lawful basis or owner, consent tags fire before a choice, a regulated question needs counsel, or requests and retention cannot be fulfilled.
 
 ## Example
 

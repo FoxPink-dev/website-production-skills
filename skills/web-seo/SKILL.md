@@ -1,6 +1,7 @@
 ---
 name: web-seo
-description: Use when planning or auditing technical SEO, metadata, structured data, crawlability, or content indexation.
+description: Use when planning or auditing technical SEO, metadata, structured data, crawlability, or content indexation. Skip for accessibility, paid ads, visual copy editing, or redirect plumbing with no search impact.
+license: MIT
 ---
 
 # Technical and On-Page SEO
@@ -21,6 +22,12 @@ Make the site crawlable, understandable, and useful to search engines without sa
 6. Handle internationalization with correct `hreflang` and locale URLs, and ensure content quality per locale. Avoid machine-translated thin pages.
 7. Manage migrations: map old URLs to new, preserve redirects, update internal links and sitemaps, and monitor 404/5xx and index coverage after launch.
 8. Never use cloaking, hidden text, link schemes, fake reviews, or misleading schema.
+
+## Output, Handoff, and Stop
+
+- **Output:** crawl, index, on-page, and structured-data findings; redirect or migration map; and scanner results with manual review notes.
+- **Handoff:** approved fixes and metadata rules to `web-frontend-engineering`, `web-content-ux-writing`, and `web-analytics`; launch evidence to `web-release-gates`.
+- **Stop:** production pages are accidentally noindexed, the redirect map is incomplete, schema is misleading, or launch indexation lacks an owner.
 
 ## Example
 

@@ -1,6 +1,7 @@
 ---
 name: web-accessibility
-description: Use when designing, implementing, or auditing WCAG 2.2 AA accessibility for a website.
+description: Use when designing, implementing, or auditing WCAG 2.2 AA accessibility. Skip for SEO-only, visual-only, or backend-only work.
+license: MIT
 ---
 
 # Web Accessibility (WCAG 2.2 AA)
@@ -24,6 +25,12 @@ Find and remove barriers for keyboard, screen-reader, low-vision, cognitive, and
 - Do not use `aria-*` to paper over non-semantic HTML.
 - Do not disable zoom, hide focus outlines without a replacement, or auto-play media with sound.
 - Accessibility is part of definition of done, including third-party widgets you embed.
+
+## Output, Handoff, and Stop
+
+- **Output:** WCAG 2.2 AA findings or implementation notes, scanner output, and manual keyboard and assistive-technology evidence.
+- **Handoff:** verified fixes or remediation list to `web-frontend-engineering`, `web-qc-testing`, and `web-release-gates`.
+- **Stop:** a keyboard trap, missing accessible name or role, or inaccessible authentication or checkout flow remains; scanner output alone is not acceptable evidence for high-risk flows.
 
 ## Example
 

@@ -1,6 +1,7 @@
 ---
 name: web-solution-architecture
-description: Use when choosing a website stack, defining system boundaries, integrations, hosting, or recording architecture decisions.
+description: Use when choosing a website stack, defining system boundaries, integrations, hosting, or recording architecture decisions. Skip when requirements are not ready or the task is implementation inside an approved architecture.
+license: MIT
 ---
 
 # Web Solution Architecture
@@ -24,6 +25,12 @@ Choose the simplest architecture that satisfies the requirements and constraints
 - Include operational cost and who maintains it, not just license cost.
 - Design for failure: timeouts, retries, fallbacks, and degraded behavior for every third party.
 - Do not design microservices, queues, or multi-region for a small site without measured need.
+
+## Output, Handoff, and Stop
+
+- **Output:** decision record with options and trade-offs, component and data ownership, integration contracts, failure modes, environments, and operational ownership.
+- **Handoff:** approved architecture and constraints to `web-database-design`, `web-devops-deployment`, and `web-delivery-planning`.
+- **Stop:** critical runtime, backup, or recovery ownership is missing; data-residency or security constraints remain unresolved; cost or operations have no owner.
 
 ## Example
 

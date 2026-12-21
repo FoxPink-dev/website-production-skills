@@ -1,6 +1,7 @@
 ---
 name: web-devops-deployment
-description: Use when setting up environments, CI/CD pipelines, hosting, secrets, caching/CDN, backups, or deployment automation for a website.
+description: Use when setting up environments, CI/CD pipelines, hosting, secrets, caching/CDN, backups, or deployment automation. Skip for incident response, performance tuning, or release go/no-go.
+license: MIT
 ---
 
 # DevOps and Deployment
@@ -27,6 +28,12 @@ Make builds repeatable, environments consistent, secrets safe, and releases reve
 5. Protect data and state: encrypted managed database, automated backups with retention, periodic restore drill, object storage for uploads with lifecycle rules, queue workers and scheduled jobs monitored, secrets rotated.
 6. Operate securely: least-privilege deploy/CI tokens, MFA on provider accounts, audit trail, environment access review, cost alerts, and infrastructure as code where it reduces drift.
 7. Verify pipeline on a staging deploy: build, migration, deploy, health check, smoke test, rollback test. Record runbook and ownership.
+
+## Output, Handoff, and Stop
+
+- **Output:** reproducible pipeline and environment config, secret-handling rules, migration and rollback steps, smoke-test result, and deployment record.
+- **Handoff:** deployed release and runbook to `web-observability-incident`, `web-release-gates`, and `web-maintenance-handover`.
+- **Stop:** a migration or destructive change is untested, backup or rollback is missing, a secret is exposed, or the smoke test or monitoring window is absent.
 
 ## Example
 

@@ -1,6 +1,7 @@
 ---
 name: web-test-automation
-description: Use when adding automated tests, E2E smoke suites, CI test stages, fixtures, or reducing flaky tests for a website.
+description: Use when adding automated tests, E2E smoke suites, CI test stages, fixtures, or reducing flaky tests for a website. Skip for manual test execution, QA strategy, or release sign-off.
+license: MIT
 ---
 
 # Test Automation for Websites
@@ -25,6 +26,12 @@ Automate stable, high-value checks that protect critical journeys and give fast,
    - Save traces, screenshots, videos, and logs on failure as CI artifacts.
 7. Control flakiness: quarantine flaky tests with an owner and deadline, diagnose root cause, and allow at most one retry to detect flake. Never use retries to hide real failures.
 8. Track critical-journey coverage rather than a vanity coverage percentage. Add a regression test for every severe production bug where practical.
+
+## Output, Handoff, and Stop
+
+- **Output:** automated test suites, fixtures, CI stage, coverage and flake report, and reproducible run evidence.
+- **Handoff:** stable suites and CI signal to `web-qc-testing`, `web-release-gates`, and `web-devops-deployment`.
+- **Stop:** tests touch production or expose secrets, critical journeys are untested, or a failing or flaky suite blocks the release signal without an owner.
 
 ## Example
 

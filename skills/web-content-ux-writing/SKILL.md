@@ -1,6 +1,7 @@
 ---
 name: web-content-ux-writing
-description: Use when planning website content, UX microcopy, CMS content models, editorial workflows, or localisation.
+description: Use when planning website content, UX microcopy, CMS content models, editorial workflows, or localisation. Skip for visual styling, backend storage, or technical SEO crawling.
+license: MIT
 ---
 
 # Content Strategy and UX Writing
@@ -27,6 +28,12 @@ Make content complete, structured, and easy to use before it blocks design, buil
 - Error messages never blame the user and never expose internal errors or stack traces.
 - Do not keyword-stuff or write different copy for users versus search engines.
 - Alt text describes purpose/content; decorative images use empty alt.
+
+## Output, Handoff, and Stop
+
+- **Output:** content model, page copy and microcopy for normal, empty, error, and success states, plus localization notes and approval status.
+- **Handoff:** approved content and term rules to `web-information-architecture`, `web-seo`, and `web-accessibility`.
+- **Stop:** regulated or legal copy lacks approval, claims are unsupported, or the locale and translation owner is missing.
 
 ## Example
 

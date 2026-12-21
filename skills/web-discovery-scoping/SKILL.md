@@ -1,6 +1,7 @@
 ---
 name: web-discovery-scoping
-description: Use when clarifying a website idea, stakeholder goals, target users, scope, constraints, risks, or success metrics.
+description: Use when clarifying a website idea, stakeholder goals, target users, scope, constraints, risks, or success metrics. Skip when scope, goals, and sponsors are already approved for delivery planning.
+license: MIT
 ---
 
 # Website Discovery and Scoping
@@ -25,6 +26,12 @@ Turn an idea or request into a concise, signed brief that the rest of the delive
 - Mark every unverified statement as an assumption with an owner and needed by date.
 - State compliance needs as questions for qualified counsel, not as legal advice.
 - If a critical unknown blocks scope or estimate, stop and ask instead of guessing silently.
+
+## Output, Handoff, and Stop
+
+- **Output:** one-page brief with problem, measurable KPIs, users and journeys, in/out scope, constraints, risks, assumptions, open questions, and sign-off.
+- **Handoff:** approved brief to `web-requirements-spec` and `web-delivery-planning`.
+- **Stop:** sponsor, budget, success metric, or scope authority is missing; regulatory questions go to counsel instead of being guessed.
 
 ## Example
 
